@@ -1,0 +1,90 @@
+% UML sequence diagram of the Layer 1 authoring workflow (adapted from thesis Fig. 4.7)
+% Styled after the draw.io figures of the paper (Arial-like font, draw.io palette).
+% Compile: pdflatex sequence_layer1_paper.tex  ->  sequence_layer1_paper.pdf
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\usetikzlibrary{arrows.meta}
+% draw.io default palette
+\definecolor{ioYf}{HTML}{FFF2CC}\definecolor{ioYs}{HTML}{D6B656}
+\definecolor{ioRf}{HTML}{F8CECC}\definecolor{ioRs}{HTML}{B85450}
+\definecolor{ioOf}{HTML}{FFE6CC}\definecolor{ioOs}{HTML}{D79B00}
+\definecolor{ioBf}{HTML}{DAE8FC}\definecolor{ioBs}{HTML}{6C8EBF}
+\definecolor{ioGf}{HTML}{D5E8D4}\definecolor{ioGs}{HTML}{82B366}
+\definecolor{ioGray}{HTML}{F5F5F5}\definecolor{ioGrayS}{HTML}{666666}
+\begin{document}
+\begin{tikzpicture}[
+  font=\scriptsize,
+  head/.style={draw, rounded corners=2pt, line width=0.6pt, minimum width=1.55cm, minimum height=0.62cm, align=center, font=\scriptsize\bfseries, inner sep=1pt},
+  msg/.style={-{Triangle[length=1.6mm,width=1.3mm]}, line width=0.5pt},
+  ret/.style={msg, dashed},
+  lbl/.style={above=0.6pt, inner sep=0.8pt, fill=white, font=\tiny},
+]
+% lifeline x positions
+\def\xE{0}\def\xG{1.85}\def\xV{3.7}\def\xM{5.55}\def\xB{7.4}
+\def\ytop{0}\def\ybot{-13.72}
+% Engineer: UML actor (stick figure)
+\begin{scope}[shift={(\xE,0.22)}, draw=ioYs, line width=0.6pt]
+  \filldraw[fill=ioYf] (0,0.17) circle (0.085);
+  \draw (0,0.085) -- (0,-0.15);
+  \draw (-0.14,0.02) -- (0.14,0.02);
+  \draw (0,-0.15) -- (-0.11,-0.32);
+  \draw (0,-0.15) -- (0.11,-0.32);
+\end{scope}
+\node[font=\scriptsize\bfseries, inner sep=1pt] at (\xE,-0.2) {Engineer};
+% heads
+\node[head, fill=ioRf, draw=ioRs] at (\xG,\ytop) {Wizard\\GUI};
+\node[head, fill=ioOf, draw=ioOs] at (\xV,\ytop) {3D Viewport\\(PyVista)};
+\node[head, fill=ioBf, draw=ioBs] at (\xM,\ytop) {AAS Builder\\(BaSyx SDK)};
+\node[head, fill=ioGf, draw=ioGs] at (\xB,\ytop) {BaSyx\\Layer~2};
+% lifelines
+\draw[ioYs, dashed, line width=0.6pt] (\xE,-0.33) -- (\xE,\ybot);
+\foreach \x/\c in {\xG/ioRs,\xV/ioOs,\xM/ioBs,\xB/ioGs}
+  \draw[\c, dashed, line width=0.6pt] (\x,\ytop-0.33) -- (\x,\ybot);
+% step band: \step{y}{label}
+\newcommand{\step}[2]{%
+  \filldraw[fill=ioGray, draw=ioGrayS!40, line width=0.3pt] (-0.85,#1+0.12) rectangle (8.25,#1-0.2);
+  \node[anchor=west, font=\tiny\bfseries, inner sep=1pt] at (-0.85,#1-0.04) {#2};}
+% messages: \m{y}{from}{to}{label}, \rr = reply
+\newcommand{\m}[4]{\draw[msg] (#2,#1) -- node[lbl]{#4} (#3,#1);}
+\newcommand{\rr}[4]{\draw[ret] (#2,#1) -- node[lbl]{#4} (#3,#1);}
+% left-anchored label (long labels on short arrows)
+\newcommand{\ml}[4]{\draw[msg] (#2,#1) -- (#3,#1); \node[lbl, anchor=south west] at (#2+0.05,#1) {#4};}
+% self-call on one lifeline
+\newcommand{\selfm}[3]{\draw[msg] (#2,#1+0.05) -- ++(0.3,0) -- ++(0,-0.2) -- ++(-0.3,0); \node[anchor=west, font=\tiny, inner sep=1pt, fill=white] at (#2+0.34,#1-0.05) {#3};}
+
+\step{-0.75}{1\enspace Load model}
+\ml{-1.27}{\xE}{\xG}{select .glb file}
+\selfm{-1.64}{\xG}{load scene graph (Trimesh)}
+\m{-2.09}{\xG}{\xV}{render meshes and node tree}
+\step{-2.49}{2\enspace Identity, placement, endpoint}
+\ml{-3.01}{\xE}{\xG}{AAS ID, name, position, rotation, IP:port}
+\m{-3.38}{\xG}{\xV}{move model to placement}
+\selfm{-3.75}{\xG}{update JSON manifest}
+\step{-4.23}{3\enspace Sensors}
+\ml{-4.75}{\xE}{\xV}{click trigger volume (viewport or tree)}
+\rr{-5.12}{\xV}{\xG}{selected node}
+\ml{-5.49}{\xE}{\xG}{tag filter, polarity, PLC input, snap}
+\selfm{-5.86}{\xG}{update JSON manifest}
+\step{-6.34}{4\enspace Actuators}
+\ml{-6.86}{\xE}{\xV}{click moving sub-mesh}
+\rr{-7.23}{\xV}{\xG}{selected node}
+\ml{-7.60}{\xE}{\xG}{mechanism, axis, speed, PLC relay}
+\m{-7.97}{\xG}{\xV}{show motion-axis arrow}
+\selfm{-8.34}{\xG}{update JSON manifest}
+\step{-8.82}{5\enspace Review and deploy}
+\ml{-9.34}{\xE}{\xG}{review JSON manifest, deploy}
+\m{-9.71}{\xG}{\xM}{build submodels, embed GLB}
+\rr{-10.08}{\xM}{\xG}{.aasx (AASXWriter)}
+\m{-10.45}{\xG}{\xB}{POST :8081/upload}
+\rr{-10.82}{\xB}{\xG}{201 Created}
+\m{-11.19}{\xG}{\xB}{POST :8082/shell-descriptors}
+\rr{-11.56}{\xB}{\xG}{201 Created}
+\rr{-11.93}{\xG}{\xE}{success message}
+\step{-12.33}{6\enspace Rule editor (optional, after deployment)}
+\ml{-12.85}{\xE}{\xG}{compose sequences (no-code blocks)}
+\m{-13.22}{\xG}{\xB}{POST/PUT ControlLogic Rules (:8081)}
+\rr{-13.59}{\xB}{\xG}{OK}
+\end{tikzpicture}
+\end{document}
