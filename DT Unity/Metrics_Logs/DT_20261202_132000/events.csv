@@ -1,0 +1,10 @@
+t_ms,frame,event,detail
+3630.785,418,dt_hw_connected,
+5130.309,839,calibration_start,known_ports=18
+7629.700,1502,calibration_settled,
+7631.851,1502,startup_complete,DigitalTwin
+17651.933,3931,sequence_start,A->B;DT
+30191.756,7409,sequence_end,A->B;DT
+30191.988,7409,sequence_start,B->C;DT
+33448.487,8317,sequence_end,B->C;DT
+33448.672,8317,sequence_start,C->D;DT

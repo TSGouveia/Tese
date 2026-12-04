@@ -210,6 +210,7 @@ public class BaSyxManager : MonoBehaviour
                     yield return new WaitForSeconds(2.0f);
                 }
                 Debug.Log("[BaSyx] ⚡ Conexão Socket ao hardware estabelecida com sucesso!");
+                DTMetrics.Event("dt_hw_connected");
             }
 
             // Wait 1.5 seconds for Arduino telemetry burst (all 18 ports) to arrive
@@ -217,6 +218,8 @@ public class BaSyxManager : MonoBehaviour
 
             Debug.Log("[BaSyx] 🎯 Executing Initial Calibration across all kits based on AAS definitions and real hardware sensor states...");
             var allSensors = FindObjectsByType<AASSensorController>(FindObjectsSortMode.None);
+            int knownPorts = AASArduinoLink.Instance != null ? AASArduinoLink.Instance.GetAllLastKnownStates().Count : 0;
+            DTMetrics.Event("calibration_start", $"known_ports={knownPorts}");
             foreach (var s in allSensors)
             {
                 s.PerformInitialCalibration();
@@ -225,6 +228,7 @@ public class BaSyxManager : MonoBehaviour
             // Wait 2.5 seconds for workpiece snaps and PhysX stabilization to settle
             yield return new WaitForSeconds(2.5f);
             
+            DTMetrics.Event("calibration_settled");
             Debug.Log("[BaSyx] 🚀 Startup delay over: Initializing AAS Rule Engines in Digital Twin mode.");
             foreach (var p in pendingRules)
             {
@@ -239,6 +243,7 @@ public class BaSyxManager : MonoBehaviour
         }
 
         IsStartupComplete = true;
+        DTMetrics.Event("startup_complete", OperationModeManager.Current.ToString());
         if (startupStopwatch != null)
         {
             startupStopwatch.Stop();

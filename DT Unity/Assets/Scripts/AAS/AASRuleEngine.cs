@@ -202,7 +202,11 @@ public class AASRuleEngine : MonoBehaviour
         Debug.Log($"[RuleEngine] 🔗 DT skill invoke: {url}");
         using var req = UnityWebRequest.Get(url);
         req.timeout = 30;
+        int cmdId = DTMetrics.NextCommandId();
+        double tSend = DTMetrics.NowMs;
         yield return req.SendWebRequest();
+        DTMetrics.CommandResponse(cmdId, tSend, "skill", sequenceName, url, 1,
+            req.result == UnityWebRequest.Result.Success, req.responseCode, req.downloadHandler?.text);
         if (req.result == UnityWebRequest.Result.Success)
             Debug.Log($"[RuleEngine] ✅ Skill '{sequenceName}': {req.downloadHandler.text}");
         else
@@ -212,6 +216,7 @@ public class AASRuleEngine : MonoBehaviour
     private IEnumerator ExecuteDTSequenceWithSkillRoutine(string seqName, JArray steps)
     {
         activeSequences.Add(seqName);
+        DTMetrics.Event("sequence_start", seqName + ";DT");
         Debug.Log($"[RuleEngine] 🚀 Sequence '{seqName}' [DT Mode - Real + Simulator]");
 
         Coroutine skillCoroutine = null;
@@ -229,6 +234,7 @@ public class AASRuleEngine : MonoBehaviour
         if (skillCoroutine != null) yield return skillCoroutine;
         if (simCoroutine != null) yield return simCoroutine;
 
+        DTMetrics.Event("sequence_end", seqName + ";DT");
         Debug.Log($"[RuleEngine] ✅ Sequence complete on both Real and Simulator: '{seqName}'");
         activeSequences.Remove(seqName);
     }
@@ -236,9 +242,11 @@ public class AASRuleEngine : MonoBehaviour
     private IEnumerator ExecuteSequenceRoutine(string seqName, JArray steps, bool dtMode = false)
     {
         activeSequences.Add(seqName);
+        DTMetrics.Event("sequence_start", seqName + ";VC");
         Debug.Log($"[RuleEngine] 🚀 Sequence '{seqName}' [{(dtMode ? "DT-visual" : "VC-full")}]");
 
         yield return StartCoroutine(ExecuteBlockRoutine(seqName, steps, dtMode));
+        DTMetrics.Event("sequence_end", seqName + ";VC");
 
         Debug.Log($"[RuleEngine] ✅ Sequence complete: '{seqName}'");
         activeSequences.Remove(seqName);
@@ -313,6 +321,13 @@ public class AASRuleEngine : MonoBehaviour
                                              {
                                                  Rigidbody rb = prodGo.GetComponentInParent<Rigidbody>();
                                                  if (rb != null)
+                                                 {
+                                                     Vector3 tgt = new Vector3(resolvedSensorObj.transform.position.x, rb.position.y, resolvedSensorObj.transform.position.z);
+                                                     float ang = Quaternion.Angle(rb.rotation, Quaternion.Euler(0, resolvedSensorObj.transform.eulerAngles.y, 0));
+                                                     string trig = (condReal && condSim) ? "both" : (condReal ? "real" : "sim");
+                                                     DTMetrics.Snap("dt_sync", trig, kitName, sensorName, prodGo.name, rb.position, tgt, ang, !DTMetrics.SnapDisabled);
+                                                 }
+                                                 if (rb != null && !DTMetrics.SnapDisabled)
                                                  {
                                                      rb.position = new Vector3(resolvedSensorObj.transform.position.x, rb.position.y, resolvedSensorObj.transform.position.z);
                                                      rb.rotation = Quaternion.Euler(0, resolvedSensorObj.transform.eulerAngles.y, 0);
@@ -458,6 +473,7 @@ public class AASRuleEngine : MonoBehaviour
             
             using (UnityWebRequest req = new UnityWebRequest(url, method))
             {
+                int cmdId = DTMetrics.NextCommandId();
                 if (!string.IsNullOrEmpty(payload) && (method == "POST" || method == "PUT"))
                 {
                     byte[] bodyRaw = System.Text.Encoding.UTF8.GetBytes(payload);
@@ -471,7 +487,10 @@ public class AASRuleEngine : MonoBehaviour
                 }
 
                 req.timeout = 60;
+                double tSend = DTMetrics.NowMs;
                 yield return req.SendWebRequest();
+                DTMetrics.CommandResponse(cmdId, tSend, "http", seqName, url, attempt,
+                    req.result == UnityWebRequest.Result.Success, req.responseCode, req.downloadHandler?.text);
 
                 if (req.result == UnityWebRequest.Result.Success)
                 {

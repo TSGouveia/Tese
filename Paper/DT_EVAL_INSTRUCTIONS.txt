@@ -1,0 +1,256 @@
+INSTRUCTIONS FOR THE AI THAT WILL ANALYSE THE DT-MODE DATA AND UPDATE THE PAPER
+================================================================================
+
+*** UNITS WARNING (verified in the code) ***
+The scene is NOT in metres. The GLB models are in arbitrary Blender units, and the AAS
+applies Scale = 0.5 (e.g. Conveyor_Belt.glb is 4.48 units long -> 2.24 scene
+units; modules are spaced 4.5 units apart). err_pos_m / err_dx_m / err_dz_m are
+therefore in SCENE UNITS, despite the "_m" suffix. To convert to mm you need ONE
+real measurement: ask the user for the real length of one linear conveyor (or
+the workpiece diameter; Workpiece.glb = 1.155 units x 0.5 = 0.578 scene units).
+factor_mm = real_length_mm / scene_length. If the user cannot give it, report the
+errors relative to the module length (% of conveyor length), never in mm.
+Angles (deg) and times (ms) are unaffected.
+
+*** CURRENT PLAN (overrides the rest of this file where they conflict) ***
+Only ONE kind of run was done: a single long DT-mode run (run_label "long_run",
+several hours) with the circuit looping continuously, snapping ON, and no manual
+intervention. So:
+ - DO compute: T1 (command round trip, dispatch delay), T3 with snapping ON only
+   (error before correction at each station, from dt_sync/trigger=real rows),
+   T4 (report it as indicative, since snapping is on, see the note in T4), T5 (lost
+   transitions from raw_value_repeat), T7 using only the single startup at the
+   beginning of the run, and T8 (stability over the whole run: divergence episodes/h,
+   memory slope, fps, any disconnections that happened on their own).
+ - DO NOT report: the no-snap comparison, unplug/reconnection tests, multi-startup
+   success rates, the camera test, the signal-generator burst test. If a sentence in the
+   paper needs them, put them in future work instead.
+ - The table in section 3a then has about 6-7 rows: command RTT, RTT to first
+   relay, dispatch delay, arrival position error per segment (or the worst segment),
+   arrival-time offset, lost transitions, divergence episodes/h over X h. The
+   figure (optional) is the arrival error per segment (box plot) or the RTT CDF.
+ - Report the run duration and the number of completed transfers/cycles
+   (count sequence_end rows in events.csv).
+
+CONTEXT
+-------
+Paper: Paper/paper.tex (IEEE OJIES template, ieeeojies class). It compiles to
+EXACTLY 15 PAGES and 15 is the hard limit. Everything added below must be paid for
+with cuts (see section 5). Always recompile and check "Output written on paper.pdf
+(NN pages" in paper.log.
+
+A reviewer said the paper's main weakness is that every quantitative result was
+taken in Virtual Commissioning (VC) mode. FR4 (drift correction) and NFR1 (latency)
+were only checked "by inspection". The new data comes from real DT-mode runs on the
+physical bench (Industrial Shields M-DUINO PLC, wired Ethernet, raw TCP port 8888
+for telemetry, HTTP port 80 for skills). The goal is to turn FR4 and NFR1 into "T"
+(test) in Table II and to add one compact results subsection.
+
+The PLC firmware was NOT changed. Every timestamp comes from ONE clock (the PC,
+System.Diagnostics.Stopwatch, in ms). So one-way latency cannot be measured
+directly. Report the round trip and, if the camera test was done, the end-to-end
+value (see T1). Never claim a measured one-way latency.
+
+Code that produces the data: DT Unity/Assets/Scripts/DTMetrics.cs (+ hooks in
+AASArduinoLink.cs, AASSensorController.cs, AASRuleEngine.cs, BaSyxManager.cs).
+
+
+1. WHERE THE DATA IS
+--------------------
+DT Unity/Build/Metrics_Logs/DT_yyyyMMdd_HHmmss/   (run via run_dt_test.bat; one folder per run)
+(if run from the Editor instead: DT Unity/Metrics_Logs/...)
+(in a standalone build: <working dir>/Metrics_Logs/...)
+
+run_info.txt   start time, run_label (e.g. "T3_snap_1", "T3_nosnap_1", "T6_unplug",
+               "T7_start_05", "T8_soak"), snap_disabled, args
+Use run_label to know which test a folder belongs to. If the label is empty, ask the
+user.
+
+All times are t_*_ms = ms since app start (same clock across all files of a run).
+
+telemetry.csv     t_recv_ms,t_dispatch_ms,frame_recv,frame_dispatch,endpoint,port,
+                  value,raw_value_repeat,is_relay,is_skill_echo
+   One row per JSON message from the PLC. port = I0_0..I2_5 (inputs), R0_2..R2_8
+   (relays) or a skill name such as "AB" (the PLC echoes the skill when it starts it).
+   t_recv = full message read on the TCP thread. t_dispatch = handed to the Unity
+   main thread. raw_value_repeat = 1 when the same port arrived twice with the same
+   value. The PLC only sends changes, so this means a transition was lost. Ignore
+   repeats within ~2 s after a "connected" row in connection.csv (the PLC resends
+   all inputs on connect).
+
+commands.csv      cmd_id,t_send_ms,t_response_ms,frame_send,kind,sequence,url,attempt,
+                  success,http_code,response
+   One row per HTTP request to the PLC. kind = "http" (call_http_service step, e.g.
+   url .../passadeiras?skill=AB) or "skill" (generic /skills/<seq>). IMPORTANT: the
+   PLC answers the HTTP request only AFTER the skill has finished, so
+   t_response - t_send = skill execution time, NOT network latency.
+
+sensor_edges.csv  t_ms,frame,kit,pin,real_port,source,active,raw
+   source = "virtual" (Unity trigger volume changed) or "physical" (PLC input
+   changed). active is already polarity-corrected (ActiveLow handled).
+
+snaps.csv         t_ms,frame,source,trigger,kit,pin,product,err_pos_m,err_ang_deg,
+                  err_dx_m,err_dz_m,applied,snap_disabled
+   One row per snap decision, with the error BEFORE correction (horizontal plane,
+   SCENE UNITS, see the units warning, and yaw in degrees).
+   source = startup (initial calibration) | dt_sync (wait step released in DT mode)
+          | dt_virtual / vc_virtual (product entered a virtual sensor volume).
+   trigger = real | sim | both (only meaningful for dt_sync).
+   applied = 0 when below tolerance (2 cm / 2 deg) or when snapping was disabled.
+
+connection.csv    t_ms,endpoint,event,detail   (connected / disconnected / error)
+consistency.csv   t_ms,frame,mode,n_bindings,n_known,n_mismatch,mismatch_pins,fps,
+                  frame_ms,mem_mb,active_sequences,snap_disabled
+   1 Hz. n_mismatch = number of sensor pins whose virtual state differs from the
+   physical one at that instant.
+events.csv        t_ms,frame,event,detail
+   dt_hw_connected, calibration_start (known_ports=N), calibration_settled,
+   startup_complete, sequence_start/sequence_end (detail "AB;DT"), snap_toggled,
+   marker (F8 pressed by the operator), mode_changed.
+
+
+2. WHAT TO COMPUTE (one item per test)
+--------------------------------------
+Use Python (pandas + matplotlib). Put the script in Paper/tools/analyse_dt.py and
+the figures in Paper/figures/. For every metric report n, median, P95, P99, max (and
+mean +/- std where it helps). Use the same figure style as the existing plots
+(paper_eval_*.pdf, single column, \linewidth).
+
+T1  Command round trip (Unity -> PLC -> Unity), the main latency metric.
+    For each commands row with "skill=XX" in url: find the first telemetry row with
+    port == XX (skill echo) and t_recv >= t_send. rtt_ms = t_recv - t_send.
+    Also: first relay (is_relay=1) row after t_send -> rtt_relay_ms.
+    Main-thread dispatch delay = t_dispatch - t_recv (all telemetry rows).
+    Optionally report "skill duration" = t_response - t_send, per skill.
+    Interpretation for the paper: one-way telemetry latency <= RTT (bounded above).
+    The PLC side adds up to one input scan (~15 ms tick).
+    T1-B camera test (only if the user did it): a 240 fps video of the PLC input LED
+    and the screen overlay (F10). The user gives the frame counts, and
+    latency = frames / 240 s. Report it as "end-to-end (sensor to display)".
+
+T3  Spatial drift = the fidelity of the physics between sensors.
+    snaps.csv, source == dt_sync, trigger == real (the physical sensor fired first,
+    so err_pos_m is how far the virtual workpiece was from where the real one is).
+    Group by pin (= station / transfer segment). Report err_pos (converted to mm, see the units warning) and
+    err_ang_deg per segment.
+    Runs with snap_disabled=1 (T3_nosnap_*): the same rows show error that is NOT
+    reset. Plot err_pos vs transfer index along the circuit for snap vs nosnap.
+    This is the key figure showing why snapping is needed and how big the
+    correction is. Also report the share of transfers where trigger==sim (the
+    simulation arrived first).
+    Startup snaps (source == startup): report their magnitude separately.
+
+T4  Temporal drift (virtual vs physical arrival time).
+    sensor_edges.csv: for each kit+pin, pair each physical rising edge (active=1)
+    with the nearest virtual rising edge within +/-5 s. dt = t_virtual - t_physical
+    (positive = simulation late). Report per pin.
+    USE THE NOSNAP RUNS for this. With snapping on, a real-first arrival teleports the
+    product into the virtual sensor, which forces dt to about 0 and biases it. If
+    there are no nosnap runs, say so and report it as a lower bound.
+    A systematic dt per segment means a miscalibrated belt speed in BehaviorMapping.
+    Mention this as a calibration result in one sentence.
+
+T5  Event loss.
+    Count telemetry rows with raw_value_repeat == 1 (excluding post-connect bursts)
+    over all inputs. Report "lost transitions / total transitions". If the user did a
+    signal-generator burst test, they will give the generated edge counts per
+    frequency: loss = 1 - received/generated, and report the highest lossless
+    frequency.
+
+T6  Disconnection / resynchronisation (runs T6_*).
+    For each "disconnected" -> next "connected": outage duration. Resync time =
+    "connected" -> first consistency row with n_known == n_bindings and
+    n_mismatch == 0. Report the success rate and the median resync time.
+    NOTE: the runtime retries the TCP connection every 3 s, so expect up to ~3 s.
+
+T7  Startup synchronisation from random plant states (runs T7_start_*).
+    For each run: t(startup_complete) - t(dt_hw_connected), and n_mismatch in the
+    first consistency row after calibration_settled. Success = 0 mismatches.
+    Report "k/N startups consistent" and the median time.
+
+T8  Soak (run T8_soak, hours).
+    Divergence episode = n_mismatch > 0 for >= 3 consecutive 1 Hz samples. Short
+    mismatches during transfers are normal: they are the T4 delay. Report the
+    episodes per hour, the memory slope (MB/h, linear fit on mem_mb), and the fps
+    median. Report disconnections too.
+
+
+3. WHAT TO PUT IN THE PAPER
+---------------------------
+a) New subsection at the end of Section IV (after "Scalability Stress Testing",
+   before Section V), label sec:res_dt_mode, title "Digital Twin Mode Evaluation".
+   About 0.5-0.6 page MAX:
+   - 1 paragraph: setup (physical bench, wired Ethernet, laptop of Sec. IV, number
+     of transfers/cycles per test, single PC clock, no firmware changes).
+   - ONE table (single column), e.g. "DT-mode synchronization results": rows =
+     command RTT (skill echo), RTT to relay, main-thread dispatch delay, spatial
+     error at arrival (snap on / snap off), arrival-time offset |dt|, lost
+     transitions, resync after reconnection, consistent startups k/N, soak
+     divergence/h. Columns = median, P95, max (or a single value where that makes
+     more sense).
+   - At most ONE figure: the error vs transfer index, snap vs nosnap (T3), or a CDF
+     of RTT. If space is short, drop the figure and keep the table.
+   - 1 short paragraph of interpretation: is latency << transfer time (seconds)?
+     Does snapping bound the error to about the sensor tolerance? Any segment with
+     systematic offset?
+b) Table II (tab:requirements): FR4 -> "T, \ref{sec:res_dt_mode}",
+   NFR1 -> "T, \ref{sec:res_dt_mode}".
+c) Section IV intro: it says "All performance runs were executed in VC mode".
+   Change it to say that the frame-rate/startup runs were in VC mode and that DT mode
+   is evaluated in the new subsection.
+d) Sec. V-A (Verification): add one sentence on FR4/NFR1 with the numbers.
+e) Sec. V-B (Limitations): the sentence "All performance runs were executed in VC
+   mode" must go or be reworded. Keep: single workpiece per transfer, no
+   arbitration. Add: one-way latency bounded by the RTT, no synchronized clocks.
+f) Conclusion / future work: REMOVE the items now done ("the telemetry latency and
+   residual drift will be measured ...", "Snap magnitudes will be logged as a
+   fidelity measure"). Keep "snapping made optional for predictive VC" (it now
+   exists as a switch, so you may say so). Add one number to the conclusion's
+   summary sentence (e.g. median RTT and median arrival error).
+g) Abstract: append at most ~1 short clause with the key DT number (e.g. "...
+   and, in DT mode, a median command round trip of X ms with arrival errors below
+   Y mm"). The abstract must stay one paragraph and must not grow by more than
+   ~25 words.
+Write in the same style as the paper: no bullet lists in the text, IEEE units with
+\,, "DT mode"/"VC mode", and refer to the tests by what they measure, not by
+"T1/T3".
+
+
+4. HONESTY RULES
+----------------
+- Do not invent numbers. If a test was not run, leave it out of the table and
+  do not mention it, or put it in future work.
+- Do not call the RTT "latency". Call it "round trip", or "upper bound on telemetry
+  latency".
+- Report n for every number (cycles, transfers, runs).
+- If the results are bad (e.g. large drift on one segment), report them and explain
+  why. Do not hide them.
+
+
+5. HOW TO STAY AT 15 PAGES (cut in this order until it fits)
+------------------------------------------------------------
+New content is about 0.6 page. Candidate cuts (approx. savings):
+ 1. Remove Fig. fig:fms_timeseries (paper_fms_timeseries.pdf) and replace its
+    sentence with "frame times settle after instantiation" (~0.3 page).
+ 2. Delete the "frame cost per module" paragraph at the end of
+    sec:res_stress_testing (~0.12 page). Its conclusion is already in the
+    previous paragraphs.
+ 3. Shorten Related Work: in sec:rw_dt_vc, compress the Grieves/NASA/Kritzinger
+    history to 2 sentences. In sec:rw_automated_generation, compress the
+    data-driven + LLM paragraph to about 3 sentences (~0.2 page).
+ 4. Shorten sec:impl_layer0 (Layer 0) by half (~0.1 page).
+ 5. Shorten the sec:arch_requirements prose: the long justification paragraph
+    before Table II can lose about 1/3 (~0.1 page).
+ 6. Last resort: shrink fig:bench_layout to 0.8\linewidth.
+Do NOT remove: the requirements table, the comparison table, the architecture /
+data-model / implementation figures, or the Layer 1 GUI figure.
+Floats in this template move a lot. After every cut, recompile (pdflatex + bibtex
++ pdflatex x2) and check the page count. Also check that no table/figure lands
+after the bibliography or on a page of its own.
+
+6. AFTER THE PAPER
+------------------
+The paper links https://github.com/TSGouveia/AAS-DT-Framework. The public repo
+must receive the new DTMetrics.cs + the modified scripts from DT Unity/ (the
+local folder AAS-DT-Framework/ in Tese is OUTDATED; the public GitHub version
+matches DT Unity/). Remind the user. Do not push without asking.

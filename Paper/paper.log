@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (MiKTeX 26.5) (preloaded format=pdflatex 2026.8.25)  29 NOV 2026 23:10
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (MiKTeX 26.5) (preloaded format=pdflatex 2026.8.25)  29 NOV 2026 23:32
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -839,25 +839,28 @@ LaTeX Font Warning: Font shape `T1/pcr/n/n' undefined
 
 pdfTeX warning: pdflatex.exe (file ./figures/Implementacao_paper.drawio.pdf): P
 DF inclusion: found PDF version <1.7>, but at most version <1.5> allowed
-<figures/Implementacao_paper.drawio.pdf, id=389, 733.78137pt x 1212.44962pt>
+<figures/Implementacao_paper.drawio.pdf, id=390, 733.78137pt x 1212.44962pt>
 File: figures/Implementacao_paper.drawio.pdf Graphic file (type pdf)
 <use figures/Implementacao_paper.drawio.pdf>
 Package pdftex.def Info: figures/Implementacao_paper.drawio.pdf  used on input 
 line 234.
 (pdftex.def)             Requested size: 242.67355pt x 400.97913pt.
-<figures/fms_conveyor_sensors_closeup.jpg, id=391, 2037.86343pt x 2037.86343pt>
+<figures/fms_conveyor_sensors_closeup.jpg, id=392, 2037.86343pt x 2037.86343pt>
 
 File: figures/fms_conveyor_sensors_closeup.jpg Graphic file (type jpg)
 <use figures/fms_conveyor_sensors_closeup.jpg>
 Package pdftex.def Info: figures/fms_conveyor_sensors_closeup.jpg  used on inpu
 t line 250.
 (pdftex.def)             Requested size: 96.73732pt x 96.73732pt.
-<figures/blender_kLfhitpziL.png, id=392, 603.75563pt x 603.75563pt>
+<figures/blender_kLfhitpziL.png, id=393, 603.75563pt x 603.75563pt>
 File: figures/blender_kLfhitpziL.png Graphic file (type png)
 <use figures/blender_kLfhitpziL.png>
 Package pdftex.def Info: figures/blender_kLfhitpziL.png  used on input line 253
 .
 (pdftex.def)             Requested size: 96.73184pt x 96.73184pt.
+
+Underfull \vbox (badness 6842) has occurred while \output is active []
+
 Package epstopdf Info: Source file: <logo.eps>
 (epstopdf)                    date: 2019-09-11 14:20:42
 (epstopdf)                    size: 89567 bytes
@@ -913,6 +916,9 @@ Package pdftex.def Info: figures/paper_l1_rules_crop.png  used on input line 27
 7.
 (pdftex.def)             Requested size: 505.12177pt x 116.82869pt.
 
+Underfull \vbox (badness 1838) has occurred while \output is active []
+
+
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
 Package epstopdf Info: Source file: <logo.eps>
@@ -948,7 +954,7 @@ Underfull \hbox (badness 10000) has occurred while \output is active
 ng> <./figures/paper_l1_wizard_crop.png (PNG copy)> <./figures/paper_l1_sensors
 _crop.png (PNG copy)> <./figures/paper_l1_actuators_crop.png (PNG copy)> <./fig
 ures/paper_l1_rules_crop.png (PNG copy)>]
-<figures/sequence_layer1_paper.pdf, id=437, 263.22038pt x 408.4871pt>
+<figures/sequence_layer1_paper.pdf, id=438, 263.22038pt x 408.4871pt>
 File: figures/sequence_layer1_paper.pdf Graphic file (type pdf)
 <use figures/sequence_layer1_paper.pdf>
 Package pdftex.def Info: figures/sequence_layer1_paper.pdf  used on input line 
@@ -989,13 +995,13 @@ Underfull \hbox (badness 10000) has occurred while \output is active
  []
 
 [9 <./figures/sequence_layer1_paper.pdf>]
-<figures/fms_pilot_bench.jpg, id=460, 581.92406pt x 581.92406pt>
+<figures/fms_pilot_bench.jpg, id=461, 581.92406pt x 581.92406pt>
 File: figures/fms_pilot_bench.jpg Graphic file (type jpg)
 <use figures/fms_pilot_bench.jpg>
 Package pdftex.def Info: figures/fms_pilot_bench.jpg  used on input line 318.
 (pdftex.def)             Requested size: 206.27399pt x 206.26926pt.
 
-Underfull \vbox (badness 2922) has occurred while \output is active []
+Underfull \vbox (badness 1038) has occurred while \output is active []
 
 Package epstopdf Info: Source file: <logo.eps>
 (epstopdf)                    date: 2019-09-11 14:20:42
@@ -1027,7 +1033,7 @@ Underfull \hbox (badness 10000) has occurred while \output is active
  []
 
 [10 <./figures/fms_pilot_bench.jpg (PNG copy)>]
-<figures/5-unity_annotated.png, id=471, 1371.1225pt x 914.41624pt>
+<figures/5-unity_annotated.png, id=472, 1371.1225pt x 914.41624pt>
 File: figures/5-unity_annotated.png Graphic file (type png)
 <use figures/5-unity_annotated.png>
 Package pdftex.def Info: figures/5-unity_annotated.png  used on input line 341.
@@ -1063,7 +1069,7 @@ Underfull \hbox (badness 10000) has occurred while \output is active
  []
 
 [11 <./figures/5-unity_annotated.png (PNG copy)>]
-<figures/paper_fms_timeseries.pdf, id=482, 237.20589pt x 216.81784pt>
+<figures/paper_fms_timeseries.pdf, id=483, 237.20589pt x 216.81784pt>
 File: figures/paper_fms_timeseries.pdf Graphic file (type pdf)
 <use figures/paper_fms_timeseries.pdf>
 Package pdftex.def Info: figures/paper_fms_timeseries.pdf  used on input line 3
@@ -1075,23 +1081,18 @@ Underfull \hbox (badness 10000) in paragraph at lines 382--383
  \OMS/cmsy/m/n/10 2
  []
 
-<figures/teste_5_conveyors.pdf, id=485, 417.2388pt x 164.7756pt>
+<figures/teste_5_conveyors.pdf, id=486, 417.2388pt x 164.7756pt>
 File: figures/teste_5_conveyors.pdf Graphic file (type pdf)
 <use figures/teste_5_conveyors.pdf>
 Package pdftex.def Info: figures/teste_5_conveyors.pdf  used on input line 386.
 
 (pdftex.def)             Requested size: 242.67355pt x 95.83641pt.
-<figures/paper_eval_startup.pdf, id=487, 237.20589pt x 216.1676pt>
+<figures/paper_eval_startup.pdf, id=488, 237.20589pt x 216.1676pt>
 File: figures/paper_eval_startup.pdf Graphic file (type pdf)
 <use figures/paper_eval_startup.pdf>
 Package pdftex.def Info: figures/paper_eval_startup.pdf  used on input line 416
 .
 (pdftex.def)             Requested size: 242.67355pt x 221.151pt.
-<figures/paper_eval_fps.pdf, id=489, 255.91734pt x 172.8056pt>
-File: figures/paper_eval_fps.pdf Graphic file (type pdf)
-<use figures/paper_eval_fps.pdf>
-Package pdftex.def Info: figures/paper_eval_fps.pdf  used on input line 425.
-(pdftex.def)             Requested size: 242.67355pt x 163.86905pt.
 Package epstopdf Info: Source file: <logo.eps>
 (epstopdf)                    date: 2019-09-11 14:20:42
 (epstopdf)                    size: 89567 bytes
@@ -1100,11 +1101,11 @@ Package epstopdf Info: Source file: <logo.eps>
 (epstopdf)                    size: 6341 bytes
 (epstopdf)             Command: <miktex-epstopdf --outfile=logo-eps-converted-t
 o.pdf logo.eps>
-(epstopdf)             \includegraphics on input line 440.
+(epstopdf)             \includegraphics on input line 422.
 Package epstopdf Info: Output file is already uptodate.
 File: logo-eps-converted-to.pdf Graphic file (type pdf)
 <use logo-eps-converted-to.pdf>
-Package pdftex.def Info: logo-eps-converted-to.pdf  used on input line 440.
+Package pdftex.def Info: logo-eps-converted-to.pdf  used on input line 422.
 (pdftex.def)             Requested size: 24.11993pt x 17.47705pt.
 
 Overfull \hbox (505.12177pt too wide) has occurred while \output is active
@@ -1121,7 +1122,14 @@ Underfull \hbox (badness 10000) has occurred while \output is active
 []
  []
 
-[12 <./figures/paper_fms_timeseries.pdf> <./figures/teste_5_conveyors.pdf>]
+[12 <./figures/paper_fms_timeseries.pdf> <./figures/teste_5_conveyors.pdf> <./f
+igures/paper_eval_startup.pdf>]
+<figures/paper_eval_fps.pdf, id=532, 255.91734pt x 172.8056pt>
+File: figures/paper_eval_fps.pdf Graphic file (type pdf)
+<use figures/paper_eval_fps.pdf>
+Package pdftex.def Info: figures/paper_eval_fps.pdf  used on input line 425.
+(pdftex.def)             Requested size: 242.67355pt x 163.86905pt.
+
 Underfull \hbox (badness 1810) in paragraph at lines 446--447
 []\T1/ptm/n/n/10 Beyond these lim-i-ta-tions, the frame-work tar-gets dis-
  []
@@ -1155,8 +1163,7 @@ Underfull \hbox (badness 10000) has occurred while \output is active
 []
  []
 
-[13 <./figures/paper_eval_startup.pdf> <./figures/paper_eval_fps.pdf>]
-(paper.bbl
+[13 <./figures/paper_eval_fps.pdf>] (paper.bbl
 
 LaTeX Font Warning: Font shape `T1/ptm/n/it' undefined
 (Font)              using `T1/ptm/n/n' instead on input line 26.
@@ -1244,7 +1251,7 @@ LaTeX Font Info:    Calculating math sizes for size <7.61> on input line 280.
 Package hyperref Warning: The anchor of a bookmark and its parent's must not
 (hyperref)                be the same. Added a new anchor on input line 462.
 
-<figures/gouve.jpg, id=563, 178.266pt x 222.8325pt>
+<figures/gouve.jpg, id=564, 178.266pt x 222.8325pt>
 File: figures/gouve.jpg Graphic file (type jpg)
 <use figures/gouve.jpg>
 Package pdftex.def Info: figures/gouve.jpg  used on input line 462.
@@ -1258,7 +1265,7 @@ Underfull \hbox (badness 1910) in paragraph at lines 462--464
 []\T1/phv/m/n/8 TIAGO GOU-VEIA \T1/ptm/n/n/8 is cur-rently pur-su-ing the
  []
 
-<figures/freit.jpg, id=566, 60.7068pt x 75.8835pt>
+<figures/freit.jpg, id=567, 60.7068pt x 75.8835pt>
 File: figures/freit.jpg Graphic file (type jpg)
 <use figures/freit.jpg>
 Package pdftex.def Info: figures/freit.jpg  used on input line 466.
@@ -1267,7 +1274,7 @@ File: figures/freit.jpg Graphic file (type jpg)
 <use figures/freit.jpg>
 Package pdftex.def Info: figures/freit.jpg  used on input line 466.
 (pdftex.def)             Requested size: 72.26974pt x 90.3372pt.
-<figures/rocha.jpg, id=569, 48.18pt x 60.225pt>
+<figures/rocha.jpg, id=570, 48.18pt x 60.225pt>
 File: figures/rocha.jpg Graphic file (type jpg)
 <use figures/rocha.jpg>
 Package pdftex.def Info: figures/rocha.jpg  used on input line 470.
@@ -1351,9 +1358,9 @@ urw/helvetic/uhvro8a.pfb><C:/Users/LazyT/AppData/Local/Programs/MiKTeX/fonts/ty
 pe1/urw/times/utmb8a.pfb><C:/Users/LazyT/AppData/Local/Programs/MiKTeX/fonts/ty
 pe1/urw/times/utmr8a.pfb><C:/Users/LazyT/AppData/Local/Programs/MiKTeX/fonts/ty
 pe1/urw/times/utmri8a.pfb>
-Output written on paper.pdf (15 pages, 4709737 bytes).
+Output written on paper.pdf (15 pages, 4709962 bytes).
 PDF statistics:
- 684 PDF objects out of 1000 (max. 8388607)
+ 685 PDF objects out of 1000 (max. 8388607)
  111 named destinations out of 1000 (max. 500000)
  393 words of extra memory for PDF output out of 10000 (max. 10000000)
 

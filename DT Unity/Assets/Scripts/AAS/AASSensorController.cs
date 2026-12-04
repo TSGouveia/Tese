@@ -102,6 +102,9 @@ public class AASSensorController : MonoBehaviour
         return false;
     }
 
+    /// <summary>Bindings routed to a real PLC input (used by DTMetrics consistency sampling).</summary>
+    public IEnumerable<SensorBinding> GetDTBindings() => _portIdToBinding.Values;
+
     public bool HasSnapConfig(string sensorName)
     {
         foreach (var kvp in componentToSensor)
@@ -241,6 +244,7 @@ public class AASSensorController : MonoBehaviour
                             proxy.onStateChange += (state, isOverlapping, sensorObj, productObj) =>
                             {
                                 if (!isStabilized) return;
+                                DTMetrics.SensorEdge(gameObject.name, binding.pinId, binding.realPortId, "virtual", state, isOverlapping);
                                 
                                 // In both VC and DT mode runtime, the Unity virtual physics sensors drive the local simulation and snap
                                 StartCoroutine(UpdateAASPin(binding, state, isOverlapping, sensorObj, productObj));
@@ -415,6 +419,7 @@ public class AASSensorController : MonoBehaviour
     private void OnArduinoPortChanged(SensorBinding binding, bool value)
     {
         if (!_dtActive) return;
+        DTMetrics.SensorEdge(gameObject.name, binding.pinId, binding.realPortId, "physical", binding.activeLow ? !value : value, value);
         binding.realState = value;
         OnDTSensorStateChanged(binding, value);
     }
@@ -586,6 +591,7 @@ public class AASSensorController : MonoBehaviour
         float angle = Quaternion.Angle(targetRb.rotation, Quaternion.Euler(0, sensorTrans.eulerAngles.y, 0));
         Debug.Log($"[DT-LOG] DTSnap target pos: {snapPos}, current pos: {targetRb.position}, dist={dist:F4}, angle={angle:F2}");
  
+        DTMetrics.Snap("startup", "real", gameObject.name, binding.pinId, targetRb.name, targetRb.position, snapPos, angle, dist > 0.02f || angle > 2f);
         if (dist > 0.02f || angle > 2f)
         {
             targetRb.position = snapPos;
@@ -923,7 +929,10 @@ public class AASSensorController : MonoBehaviour
             float dist = Vector3.Distance(product.transform.position, unityPos);
             float angle = Quaternion.Angle(product.transform.rotation, Quaternion.Euler(0, sensorObj.transform.eulerAngles.y, 0));
             
-            if (dist > 0.02f || angle > 2f)
+            bool needSnap = dist > 0.02f || angle > 2f;
+            DTMetrics.Snap(OperationModeManager.Current == OperationMode.DigitalTwin ? "dt_virtual" : "vc_virtual", "sim",
+                           gameObject.name, pinId, product.name, product.transform.position, unityPos, angle, needSnap && !DTMetrics.SnapDisabled);
+            if (needSnap && !DTMetrics.SnapDisabled)
             {
                 product.transform.position = unityPos;
                 

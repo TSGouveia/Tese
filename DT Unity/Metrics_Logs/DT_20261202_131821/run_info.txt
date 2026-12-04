@@ -1,0 +1,8 @@
+start_local=2026-12-02T13:18:21.8802748+00:00
+run_label=long_run
+snap_disabled=False
+unity=6000.3.10f1
+platform=WindowsEditor
+fixed_dt=0.01999999
+mismatch_grace_ms=500
+args=C:\Unity\Editor\6000.3.10f1\Editor\Unity.exe -projectpath C:\Users\LazyT\Desktop\Tese\DT Unity -acceptSoftwareTermsForThisRunOnly -useHub -hubIPC -cloudEnvironment production -licensingIpc LicenseClient-LazyT -hubSessionId fba8a4e0-7700-4bb0-a5df-88dd85aef3cf -accessToken uVyldVZCsPq7BuGkahwv37cihoqHy87EwVw0Hnd1Svw006f

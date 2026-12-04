@@ -1,0 +1,4 @@
+cmd_id,t_send_ms,t_response_ms,frame_send,kind,sequence,url,attempt,success,http_code,response
+1,17659.071,30156.670,7400,http,A->B,http://192.168.10.1:80/passadeiras?skill=AB,1,1,200,skill AB done  
+2,30192.317,33430.385,8312,http,B->C,http://192.168.10.1:80/passadeiras?skill=BC,1,1,200,skill BC done  
+3,33449.017,36425.086,9139,http,C->D,http://192.168.10.1:80/passadeiras?skill=CD,1,1,200,skill CD done  
