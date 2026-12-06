@@ -57,6 +57,14 @@ public class AASSensorController : MonoBehaviour
 
     // portId (from hardware) → SensorBinding — built after LoadBindingsRoutine
     private Dictionary<string, SensorBinding> _portIdToBinding  = new Dictionary<string, SensorBinding>();
+
+    /// <summary>For DTMetrics: every binding with a real port, and whether the physical state is known yet.</summary>
+    public IEnumerable<(SensorBinding binding, bool known)> GetDTBindings()
+    {
+        foreach (var b in componentToSensor.Values)
+            if (b.realSensorEnabled && !string.IsNullOrEmpty(b.realPortId))
+                yield return (b, _syncedPorts.Contains(b.realPortId));
+    }
     private HashSet<string> _syncedPorts = new HashSet<string>();
     private float _dtConnectionTime = 0f;
     private bool _bindingsLoaded = false;
@@ -240,6 +248,7 @@ public class AASSensorController : MonoBehaviour
                             proxy.onStateChange += (state, isOverlapping, sensorObj, productObj) =>
                             {
                                 if (!isStabilized) return;
+                                DTMetrics.SensorEdge(gameObject.name, binding.pinId, binding.realPortId, "virtual", state, isOverlapping);
                                 
                                 // Only push virtual physics states to AAS if NOT in Digital Twin mode.
                                 // In DT mode, the real physical PLC updates the AAS.
@@ -425,6 +434,7 @@ public class AASSensorController : MonoBehaviour
     private void OnArduinoPortChanged(SensorBinding binding, bool value)
     {
         if (!_dtActive) return;
+        DTMetrics.SensorEdge(gameObject.name, binding.pinId, binding.realPortId, "physical", binding.activeLow ? !value : value, value);
         bool isFirstSync = _syncedPorts.Add(binding.realPortId);
         if (value != binding.realState || isFirstSync)
         {
@@ -526,6 +536,7 @@ public class AASSensorController : MonoBehaviour
         float dist = Vector3.Distance(targetRb.position, snapPos);
         float angle = Quaternion.Angle(targetRb.rotation, Quaternion.Euler(0, sensorTrans.eulerAngles.y, 0));
         Debug.Log($"[DT-LOG] DTSnap target pos: {snapPos}, current pos: {targetRb.position}, dist={dist:F4}, angle={angle:F2}");
+        DTMetrics.Snap("startup", "real", gameObject.name, binding.pinId, targetRb.name, targetRb.position, snapPos, angle, dist > 0.02f || angle > 2f);
  
         if (dist > 0.02f || angle > 2f)
         {

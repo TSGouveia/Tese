@@ -204,6 +204,7 @@ public class BaSyxManager : MonoBehaviour
                     yield return new WaitForSeconds(2.0f);
                 }
                 Debug.Log("[BaSyx] ⚡ Conexão Socket ao hardware estabelecida com sucesso!");
+                DTMetrics.Event("dt_hw_connected");
             }
 
             // Wait 4 seconds for snaps and initial sensor synchronization to finish
@@ -223,6 +224,7 @@ public class BaSyxManager : MonoBehaviour
         }
 
         IsStartupComplete = true;
+        DTMetrics.Event("startup_complete", OperationModeManager.Current.ToString());
         if (startupStopwatch != null)
         {
             startupStopwatch.Stop();

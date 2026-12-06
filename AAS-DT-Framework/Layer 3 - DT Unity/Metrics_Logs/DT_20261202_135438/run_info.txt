@@ -1,0 +1,9 @@
+start_local=2026-12-02T13:54:38.8673141+00:00
+run_label=long_run
+snap_disabled=False
+unity=6000.3.10f1
+platform=WindowsEditor
+fixed_dt=0.01999999
+mismatch_grace_ms=500
+start_delay_s=120
+args=C:\Unity\Editor\6000.3.10f1\Editor\Unity.exe -projectpath C:\Users\LazyT\Downloads\AAS-DT-Framework-main\AAS-DT-Framework-main\Layer 3 - DT Unity -acceptSoftwareTermsForThisRunOnly -useHub -hubIPC -cloudEnvironment production -licensingIpc LicenseClient-LazyT -hubSessionId fba8a4e0-7700-4bb0-a5df-88dd85aef3cf -accessToken UHIDnidzbBvnAP0RAOJFvrJM5pwwVTCZj9onWqAa_9U006f

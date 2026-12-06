@@ -118,7 +118,8 @@ public class AASArduinoLink : MonoBehaviour
     // -----------------------------------------------------------------------
     // Main-thread event queue (all connections enqueue here)
     // -----------------------------------------------------------------------
-    private readonly ConcurrentQueue<(string portId, bool value)> _queue = new();
+    private readonly ConcurrentQueue<(string portId, bool value, string endpoint, double tRecv, int frameRecv)> _queue = new();
+    private static volatile int _mainFrame; // main-thread frame number, read from the socket thread for metrics
 
     // -----------------------------------------------------------------------
     // Connection management
@@ -135,8 +136,9 @@ public class AASArduinoLink : MonoBehaviour
         {
             if (_connections.TryGetValue(key, out var existing))
             {
-                if (_allowConnections && !existing.running)
+                if ((_allowConnections || OperationModeManager.Current == OperationMode.DigitalTwin) && !existing.running)
                 {
+                    _allowConnections = true;
                     StartThread(existing);
                 }
                 return;
@@ -146,8 +148,10 @@ public class AASArduinoLink : MonoBehaviour
             _connections[key] = cs;
             Debug.Log($"[ArduinoLink] Registered connection endpoint for {key}");
             
-            if (_allowConnections)
+            // If already allowing connections, or if in Digital Twin mode, start connection thread immediately
+            if (_allowConnections || OperationModeManager.Current == OperationMode.DigitalTwin)
             {
+                _allowConnections = true;
                 StartThread(cs);
             }
         }
@@ -233,6 +237,7 @@ public class AASArduinoLink : MonoBehaviour
 
                 using var stream = cs.client.GetStream();
                 cs.isConnected = true;
+                DTMetrics.Connection(Key(cs.ip, cs.port), "connected");
                 Debug.Log($"[ArduinoLink-LOG] Connected successfully to {cs.ip}:{cs.port}");
 
                 var buf        = new StringBuilder();
@@ -250,13 +255,14 @@ public class AASArduinoLink : MonoBehaviour
 
                     if (braceDepth == 0 && buf.Length > 2)
                     {
-                        ParseAndEnqueue(buf.ToString());
+                        ParseAndEnqueue(buf.ToString(), Key(cs.ip, cs.port), DTMetrics.NowMs);
                         buf.Clear();
                     }
                 }
             }
             catch (Exception ex)
             {
+                DTMetrics.Connection(Key(cs.ip, cs.port), "error", ex.Message);
                 if (cs.running)
                 {
                     Debug.LogWarning($"[ArduinoLink-LOG] TCP error ({cs.ip}:{cs.port}): {ex.Message} - retrying in 3s");
@@ -265,6 +271,7 @@ public class AASArduinoLink : MonoBehaviour
             }
             finally
             {
+                if (cs.isConnected) DTMetrics.Connection(Key(cs.ip, cs.port), "disconnected");
                 cs.isConnected = false;
                 try { cs.client?.Close(); } catch { }
                 cs.client = null;
@@ -272,7 +279,7 @@ public class AASArduinoLink : MonoBehaviour
         }
     }
 
-    private void ParseAndEnqueue(string json)
+    private void ParseAndEnqueue(string json, string endpoint, double tRecv)
     {
         try
         {
@@ -303,7 +310,7 @@ public class AASArduinoLink : MonoBehaviour
                 if (id != null)
                 {
                     Debug.Log($"[ArduinoLink-LOG] Enqueuing event: Port='{id}', Value={val}");
-                    _queue.Enqueue((id, val));
+                    _queue.Enqueue((id, val, endpoint, tRecv, _mainFrame));
                 }
                 else
                 {
@@ -326,8 +333,10 @@ public class AASArduinoLink : MonoBehaviour
     // -----------------------------------------------------------------------
     void Update()
     {
+        _mainFrame = Time.frameCount;
         while (_queue.TryDequeue(out var evt))
         {
+            DTMetrics.TelemetryDispatched(evt.endpoint, evt.portId, evt.value, evt.tRecv, evt.frameRecv);
             List<Action<bool>> callbacks;
             lock (_regLock)
             {
