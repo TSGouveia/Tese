@@ -1,0 +1,299 @@
+PREPARAÇÃO PARA A DEFESA
+========================
+(rascunho de ideias, não é para entregar)
+
+
+1. NÚMEROS PARA SABER DE COR
+----------------------------
+- Arranque a frio da bancada: 2.79 s ± 0.04 (100 runs)
+- FPS bancada: ~490 médio, 1% low ~272, frame time 2.36 ms
+- DT 2 h (124 min): 888 transferências, 148 circuitos, 1036 pedidos de skill, 0 falhas,
+  4736 transições de input sem nenhuma perdida, 0 desconexões TCP
+- Atraso de dispatch no runtime: mediana 2.5 ms, P99 6.4 ms
+- Scan do PLC: 15 ms  -> mudança física chega ao gémeo em ~20 ms + rede
+- Rule engine: período de 100 ms
+- Fins de curso: |mediana| <= 110 ms ; sensores de peça P95 <= 322 ms
+- 12.7 % do tempo com algum pino desalinhado ; 13 desalinhamentos >= 3 s
+- Snap: correção mediana de 15 % do comprimento de um tapete
+- Escala: 800 runs, N = 5..1000 ; até 250 módulos -> 20.6 s, 254 FPS ;
+  500 -> 57 s, 93 FPS ; 1000 -> 417 s, 14 FPS
+- Custo por módulo no arranque: 522 ms (N=5) -> 82 ms (N=250)
+- Hardware: M-DUINO 57R+ (ATmega2560 + W5500), I0_0..I2_5, R0_2..R2_8, 24 V
+
+
+2. SLIDES EXTRA (BACKUP) A PREPARAR
+-----------------------------------
+Pôr depois do "Obrigado", só para mostrar se perguntarem.
+
+[B1] O CATÁLOGO IDTA CRESCEU: O QUE EXISTE HOJE vs OS MEUS 5 SUBMODELOS
+     O paper diz que a 3D e as interfaces "não existem" nos templates e só cita o
+     IDTA 02005. É quase certo que um júri atento pergunta por isto. Tabela sugerida:
+
+     Meu submodelo     | Template IDTA mais próximo                          | Cobre?
+     ------------------|-----------------------------------------------------|--------------------------
+     VisualStructure   | IDTA 02026 Provision of 3D Models (v1.0 jun/2024,   | Ficheiro 3D + formato,
+                       |   já há v1.0.3)                                     | sim. Pivots, nós móveis e
+                       |                                                     | volumes de sensor, não.
+     BehaviorMapping   | (nenhum direto) ; 02005 Simulation Models (FMU,     | Não: a FMU é caixa preta,
+                       |   v1.1.x)                                           | sem cinemática nem colisões
+     VirtualPins       | IDTA 02017 Asset Interfaces Description (AID)       | Parcial: descreve
+                       | + IDTA 02027 Asset Interfaces Mapping Config (AIMC) | interfaces e mapeamentos
+                       |                                                     | (Modbus/MQTT/HTTP/OPC UA);
+                       |                                                     | não liga ao 3D
+     ControlLogic      | (nenhum) ; 02020 Capability Description é o mais    | Não
+                       |   próximo em espírito (capacidades/skills)          |
+     NetworkEndpoint   | IDTA 02017 AID                                      | Quase totalmente
+     Identificação     | IDTA 02006 Digital Nameplate                        | Sim (devia usar)
+
+     Também recente e relevante para o contexto:
+     - IDTA 02075 Factory Automation Data for Plant Planning (v1.0, jun/2026): dados de
+       automação para o planeamento de fábrica e exportação de CAD para simulação. Está
+       muito perto do meu caso de uso.
+     - IDTA 02049 Quality Control for Machining (dez/2025): referencia geometria do 02026,
+       o que mostra que o 02026 já está a ser usado como base por outros templates.
+     - IDTA 02011 Hierarchical Structures (Bill of Material): pode ligar módulos a uma
+       linha.
+
+     Mensagem: "O meu esquema antecede ou complementa estes templates. O trabalho
+     futuro é migrar o que já é coberto (3D -> 02026, rede -> AID/AIMC,
+     identidade -> Nameplate) e propor à IDTA o que falta: cinemática, volumes de
+     sensor e lógica." (Isto já está no paper, no trabalho futuro.)
+     >>> VERIFICAR antes da defesa: versões e datas de 02017, 02027 e 02020 no GitHub
+         admin-shell-io/submodel-templates. As do 02026 e do 02075 confirmei-as.
+
+[B2] Porquê Unity? Comparação com Isaac Sim, Gazebo, Godot, NX MCD, Process Simulate,
+     Visual Components e FACTORY I/O (licença, carregamento em runtime, física, custo
+     para PMEs).
+[B3] Porquê TCP próprio e não OPC UA? Diagrama do firmware FreeRTOS
+     (figures/arduino_freertos_sequence.drawio.pdf) e as limitações do ATmega2560.
+[B4] Sequência da camada 1 (figures/sequence_layer1_paper.pdf).
+[B5] Sequência do runtime (figures/unity_runtime_sequence.pdf).
+[B6] Topologia Docker do BaSyx (figures/basyx_docker_topology.drawio.pdf).
+[B7] Distribuições da bancada (paper_fms_distributions.pdf) e a matriz de correlação
+     (eval_correlation_matrix.pdf).
+[B8] Como funciona o snapping, com um desenho passo a passo: o sensor real dispara,
+     a peça virtual salta para lá e a correção é medida.
+[B9] Tabela completa do estado da arte (a do paper).
+[B10] Exemplo de um AASX aberto no AASX Package Explorer, para mostrar que é AAS a
+      sério e não um formato inventado.
+[B11] O que acontece quando o BaSyx cai (NFR3): o runtime continua com o que já
+      carregou e o PLC continua a controlar.
+
+
+3. PERGUNTAS PROVÁVEIS + RESPOSTA CURTA
+---------------------------------------
+P: Porque não usaste os templates IDTA existentes (02026, 02017)?
+R: Quando comecei não cobriam o que preciso: pivots, eixos, volumes de sensor,
+   ligação pino<->mecanismo e lógica. Os elementos têm semântica própria e são
+   migráveis. Há um slide de backup com o mapeamento [B1].
+
+P: Isto é mesmo um gémeo digital ou uma sombra digital?
+R: É bidirecional: o gémeo pede skills ao PLC (1036 pedidos) e recebe telemetria.
+   O PLC continua a ser o executor final, por segurança.
+
+P: Quem decide quando o virtual e o físico discordam?
+R: Hoje o físico ganha, através do snapping. Não há arbitragem formal, e isso está
+   assumido como limitação antes de usar em equipamento com risco.
+
+P: Porquê low-poly? Isso não tira fidelidade?
+R: É um compromisso entre fidelidade e tempo de arranque. A L0 mantém o que importa
+   para a física: eixos, limites e sensores.
+
+P: O "no-code" foi validado?
+R: Não, só o demonstrei eu. O estudo de usabilidade está no trabalho futuro.
+
+P: Escala a uma fábrica real?
+R: Até 250 módulos em tempo real. O limite está na main thread do Unity, e as
+   soluções são DOTS, culling e cooking de colliders em threads.
+
+P: Mudar a ControlLogic obriga a recarregar a cena. Porquê?
+R: Por simplicidade e consistência de estado. O futuro é aplicar a alteração num
+   ponto seguro, com a máquina parada.
+
+P: Os 12.7 % de desalinhamento não são muito?
+R: Na maioria são transientes curtos, por diferenças de física, e o snapping
+   corrige-os. Só 13 duraram 3 s ou mais.
+
+P: Como mediste a latência? O relógio é o mesmo?
+R: Tudo foi carimbado no relógio do PC, por isso o atraso de rede não está
+   isolado. A medição one-way com relógio sincronizado está no trabalho futuro.
+
+P: Segurança das comunicações?
+R: TCP e HTTP não estão cifrados nem autenticados. Está nos trabalhos futuros.
+
+P: Processos contínuos?
+R: Estão fora do âmbito, porque a física de corpos rígidos não os representa.
+   Exigiriam co-simulação via FMI, ligando-os ao IDTA 02005.
+
+P: O que é novo face a Alexopoulos 2025 / Chowdhury 2025 / Schaper 2025 / Pajpach?
+R: Eles geram a cena a partir de AML/CAD ou fazem FMI, mas traduzem o modelo para
+   o simulador. Aqui o AAS mantém-se como fonte de verdade em runtime, a montagem
+   é em memória, e o mesmo modelo serve VC e DT.
+
+
+3b. MAIS PERGUNTAS
+-----------------
+--- Conceito / contribuição ---
+P: Qual é, numa frase, a tua contribuição?
+R: Um AAS por ativo que chega para simular e sincronizar esse ativo, e um runtime
+   que monta a cena a partir dele, sem compilar.
+
+P: "Procedural" quer dizer o quê aqui?
+R: A cena não existe em disco. É construída em memória, no arranque, a partir dos
+   descritores: nós, colliders, controladores e ligações de pinos.
+
+P: Porque é que o AAS ser "fonte de verdade em runtime" importa?
+R: Se o AAS for convertido em prefabs, cada alteração tem de ser propagada à mão e
+   os dois divergem. Assim, muda-se o AAS e a próxima carga já reflete a mudança.
+
+P: Isto não é só um importador de ficheiros?
+R: Um importador traz geometria. Aqui também vêm o comportamento, o I/O, a lógica
+   e a rede, com descoberta via registo e dois modos de execução.
+
+P: Porquê AAS e não AutomationML?
+R: O AML é um formato de engenharia em ficheiro, sem API de runtime nem registo.
+   O AAS tem REST, registo e é o padrão da I4.0. O AML pode entrar como fonte na L0/L1.
+
+P: E OPC UA? Não resolve isto?
+R: O OPC UA trata do transporte e do modelo de informação em tempo real, mas não
+   descreve a geometria nem a cinemática. São complementares: o OPC UA podia
+   substituir o meu TCP.
+
+--- Arquitetura / implementação ---
+P: Porque separar o repositório do registo?
+R: O registo é leve: diz o que existe com uma query barata. Os pacotes são pesados
+   e só se descarregam quando é preciso.
+
+P: Porque não passar a telemetria pelo servidor AAS?
+R: Por latência. O REST/HTTP acrescenta dezenas de ms e sobrecarrega o servidor.
+   A sincronização vai direta por TCP; o AAS só diz onde ligar (NetworkEndpoint).
+
+P: Como funciona o rule engine? É determinístico?
+R: Avalia as regras a cada 100 ms, por evento -> ação. É suficiente para tapetes,
+   mas não para controlo rápido. Saber explicar a ordem de avaliação.
+
+P: Em modo DT, quem corre a lógica?
+R: O PLC. O gémeo não executa a ControlLogic, só pede skills e espelha estados.
+   Em modo VC, a lógica corre localmente.
+
+P: Como garantes que os nomes dos pinos batem certo com o PLC?
+R: Os VirtualPins usam os mesmos identificadores físicos (I0_0, R0_2...). A
+   validação na L1 deteta erros de esquema, mas não erros de cablagem.
+
+P: O que acontece se o PLC desligar a meio?
+R: Saber o comportamento real (reconexão? congela?). Ver o código antes da defesa.
+
+P: E se dois ativos tiverem o mesmo ID ou a mesma posição?
+R: Saber a resposta (o registo rejeita duplicados? há sobreposição?).
+
+P: Como se posicionam os módulos na cena? Quem define o layout?
+R: Saber explicar: as coordenadas estão no AAS ou noutro sítio? E o snapping de
+   conexões entre tapetes?
+
+P: Porquê FreeRTOS no Arduino?
+R: Para separar tarefas (rede, I/O, skills) com tempos previsíveis no ATmega2560.
+
+P: O firmware do PLC também foi feito por ti? Muda por módulo?
+R: Saber a resposta. Se for genérico e configurado, é um ponto forte.
+
+--- Avaliação ---
+P: Porque é que o FPS é uma métrica relevante?
+R: Mostra que há folga para a física e a sincronização. O que importa mesmo é ficar
+   acima de 60 e o frame time estável (P95, P99).
+
+P: Os testes de escala usam módulos todos iguais. Isso é realista?
+R: É uma limitação. Meti um punção a cada 5 tapetes para haver heterogeneidade,
+   mas uma fábrica real seria mais variada.
+
+P: Que hardware usaste nos testes?
+R: Saber CPU, GPU, RAM, versão do Unity e versão do BaSyx de cor.
+
+P: Porque é que a 1000 módulos explode (417 s)?
+R: É super-linear: ingestão e cooking de colliders na main thread, e física com
+   muitos corpos. Saber se é memória, GC ou física.
+
+P: Porque é que o arranque é tão estável (σ = 0.04 s)?
+R: Tudo é local (BaSyx no mesmo PC/LAN) e determinístico. Com a rede real a
+   variância subiria.
+
+P: Os sensores de peça têm 322 ms de P95. Isso é aceitável?
+R: Para monitorização sim, porque o fim de curso, que é o que importa para a
+   lógica, está a menos de 110 ms. Vem da velocidade do tapete não estar calibrada,
+   e a calibração a partir dos logs está no trabalho futuro.
+
+P: Porque não comparaste com outra ferramenta (NX MCD, Visual Components)?
+R: São ferramentas de licença e com um fluxo diferente. A comparação com a
+   modelação manual está no trabalho futuro. Ter pelo menos uma estimativa qualitativa.
+
+P: Como sabes que 0 transições foram perdidas?
+R: Comparei a sequência esperada de inputs com a recebida. Saber explicar o método.
+
+--- Generalização / futuro ---
+P: Funciona para um robô de 6 eixos?
+R: Ainda não. O BehaviorMapping tem movimentos simples (linear e rotativo), sem
+   cinemática em cadeia. Teria de evoluir, ou ligar-se a um URDF ou ao 02026.
+
+P: E com outros PLCs (Siemens, Beckhoff)?
+R: Basta respeitar o protocolo do NetworkEndpoint. Com OPC UA ou o AID (02017)
+   seria genérico.
+
+P: Quem cria o AAS na vida real? O fabricante?
+R: Idealmente o fabricante entrega o AASX com a máquina, e o integrador só o
+   publica. É essa a visão da I4.0.
+
+P: Isto podia correr na cloud ou num browser?
+R: As camadas estão desacopladas, por isso o runtime pode ser outro motor (WebGL).
+   Ver o paper "From Signals to Geometry".
+
+P: Usarias IA/LLMs aqui?
+R: Ideia possível: gerar ControlLogic ou mapear pinos a partir da documentação.
+   Fica como trabalho futuro e não deve ser vendido como resultado.
+
+P: O que farias diferente se começasses hoje?
+R: Partir dos templates 02026, 02017 e Nameplate e só criar o que falta. Medir a
+   latência one-way desde o início.
+
+--- Perguntas "chatas" ---
+P: Qual é a parte mais fraca do trabalho?
+R: Ter de responder com honestidade. Por exemplo: a validação com uma só bancada e
+   sem utilizadores.
+
+P: Qual foi a maior dificuldade técnica?
+R: Escolher uma (sincronização e drift? colliders procedurais?) e ter uma história
+   curta pronta.
+
+P: O que é que tu fizeste e o que já existia?
+R: Saber separar com clareza: BaSyx, Unity e a bancada já existiam. O esquema, a
+   L1, o runtime, o firmware e a avaliação são teus (confirmar).
+
+
+4. PONTOS FRACOS A ASSUMIR ANTES QUE OS APONTEM
+-----------------------------------------------
+- Uma bancada, uma peça de cada vez, um PLC
+- Sem utilizadores no teste de no-code
+- Sem comparação quantitativa com a modelação manual (quanto tempo poupa?)
+  -> IDEIA: cronometrar eu próprio a criação de um módulo à mão no Unity e com a
+     L1, só para ter um número indicativo
+- Esquema próprio, não normalizado (ver [B1])
+
+
+5. COISAS A FAZER ANTES DO DIA
+------------------------------
+[ ] Gravar o vídeo de backup da demo
+[ ] Testar o pdfpc no portátil que vou usar, com o projetor
+[ ] Levar o adaptador HDMI/USB-C
+[ ] Se houver demo ao vivo: bancada, PLC, cabo de rede, IP fixo, BaSyx em Docker
+    a correr antes, e testar tudo no próprio dia
+[ ] Ensaiar 2-3 vezes com alguém a fazer perguntas
+[ ] Confirmar as versões dos templates IDTA (secção 2, [B1])
+[ ] Reler a secção de limitações do paper
+
+
+FONTES (IDTA)
+-------------
+- https://industrialdigitaltwin.org/wp-content/uploads/2024/06/IDTA_02026-1-0_Submodel_ProvisionOf3DModels.pdf
+- https://industrialdigitaltwin.org/en/wp-content/uploads/sites/2/2026/08/IDTA-02075_Submodel_FactoryAutomationDataForPlantPlanning.pdf
+- https://industrialdigitaltwin.org/wp-content/uploads/2025/12/IDTA-02049_Submodel_QualityControlForMachining.pdf
+- https://github.com/admin-shell-io/submodel-templates
+- https://dl.acm.org/doi/full/10.1145/3822516.3834876  ("From Signals to Geometry:
+  Web-Rendered Digital Twins over the AAS": trabalho relacionado recente, ler!)

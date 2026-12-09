@@ -1,0 +1,407 @@
+\documentclass[aspectratio=169,11pt]{beamer}
+% ---------- notas: compilar apresentacao_notas.tex para versão com guião ----------
+\ifdefined\withnotes
+  \usepackage{pgfpages}
+  \setbeameroption{show notes on second screen=right}
+\else
+  \setbeameroption{hide notes}
+\fi
+\usepackage[utf8]{inputenc}\usepackage[T1]{fontenc}\usepackage[portuguese]{babel}
+\usepackage{lmodern}\usepackage{booktabs}\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,shapes.misc}
+\graphicspath{{../Paper/figures/}{./}}
+
+% ---------- estilo ----------
+\definecolor{acc}{HTML}{0B5CAD}\definecolor{acc2}{HTML}{E07A1F}
+\definecolor{dark}{HTML}{1E2430}\definecolor{soft}{HTML}{EEF3F9}
+\usecolortheme[named=acc]{structure}
+\setbeamercolor{frametitle}{fg=dark,bg=white}
+\setbeamercolor{normal text}{fg=dark}
+\setbeamerfont{frametitle}{size=\Large,series=\bfseries}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{itemize items}{\color{acc}\rule[0.3ex]{0.5em}{0.5em}}
+\setbeamertemplate{frametitle}{\vspace{0.6em}\insertframetitle\par\vspace{-0.2em}{\color{acc}\rule{2.5cm}{2pt}}}
+\setbeamertemplate{footline}{\hfill{\color{gray}\scriptsize\insertframenumber\,/\,\inserttotalframenumber}\hspace{1em}\vspace{0.6em}}
+\setbeamertemplate{note page}{\vspace{1em}\hspace{1em}\begin{minipage}{0.85\paperwidth}\large\insertnote\end{minipage}}
+
+% placeholder para fotos/vídeos que ainda não existem
+\newcommand{\todo}[3][\textwidth]{%
+  \begin{tikzpicture}\node[draw=acc2,dashed,line width=1.2pt,fill=acc2!8,
+  minimum width=#1,minimum height=#2,align=center,text width=#1-1em,rounded corners]
+  {\color{acc2}\bfseries TODO\\[2pt]\normalfont\small #3};\end{tikzpicture}}
+\newcommand{\bignum}[1]{{\color{acc}\fontsize{30}{32}\selectfont\bfseries #1}}
+\newcommand{\secslide}[2]{\begin{frame}[plain]\vfill\hspace{1.5em}{\color{acc}\Huge\bfseries #1}\par\vspace{0.5em}\hspace{1.5em}{\Large #2}\vfill\note{Transição.}\end{frame}}
+
+\title{Procedural Digital Twins from Asset Administration Shells}
+\author{Tiago Gouveia}
+\date{Orientação: Nelson Freitas, André Dionísio Rocha}
+
+\begin{document}
+
+% =====================================================================
+\begin{frame}[plain]
+\begin{columns}[c]
+\column{0.55\textwidth}
+{\color{acc}\rule{3cm}{3pt}}\par\medskip
+{\LARGE\bfseries Procedural Digital Twins from Asset Administration Shells\par}
+\bigskip
+{\large Tiago Gouveia}\par
+{\small\color{gray} Orientação: Nelson Freitas, André Dionísio Rocha}
+\column{0.42\textwidth}
+\todo[0.95\textwidth]{5cm}{GIF/vídeo curto: bancada física e gémeo no Unity lado a lado, a mexer em simultâneo}
+\end{columns}
+\note{Bom dia. Sou o Tiago Gouveia e vou apresentar o meu trabalho sobre gémeos digitais gerados automaticamente a partir de Asset Administration Shells.\\[1em]
+O que estão a ver à direita é a ideia toda numa imagem: uma bancada real e o seu gémeo, a mexer ao mesmo tempo. A diferença é que ninguém desenhou esta cena à mão.}
+\end{frame}
+
+% =====================================================================
+\begin{frame}{O que vou contar}
+\begin{enumerate}\setlength\itemsep{0.8em}
+\item Porque é que isto é um problema
+\item O que já existe e o que falta
+\item A proposta: um AAS por ativo
+\item Como foi implementado (com demo)
+\item O que os testes mostram
+\item O que falta fazer
+\end{enumerate}
+\note{Vou seguir esta ordem: primeiro o problema, depois o que existe na literatura, a proposta, a implementação com uma pequena demonstração, os resultados e por fim limitações e trabalho futuro.}
+\end{frame}
+
+% =====================================================================
+\secslide{1}{O problema}
+
+\begin{frame}{As fábricas mudam cada vez mais depressa}
+\begin{columns}[c]
+\column{0.5\textwidth}
+\begin{itemize}\setlength\itemsep{0.7em}
+\item Lotes pequenos, muita variedade
+\item Linhas \textbf{reconfiguráveis}: módulos entram, saem, mudam de sítio
+\item Cada mudança $\Rightarrow$ novo comissionamento
+\end{itemize}
+\column{0.45\textwidth}
+\todo[0.95\textwidth]{4.5cm}{Ilustração: linha dedicada rígida \textit{vs.} linha modular reconfigurável (ícones simples)}
+\end{columns}
+\note{As fábricas já não produzem milhões de peças iguais. Há lotes pequenos e muita personalização, e por isso as linhas passam a ser modulares: tapetes, estações e robôs entram e saem conforme o produto.\\[1em]
+O problema é que cada reconfiguração obriga a voltar a comissionar a linha, e isso custa tempo de paragem.}
+\end{frame}
+
+\begin{frame}{Gémeo digital: o que é (e o que não é)}
+\centering
+\begin{tikzpicture}[node distance=0.6cm and 1.6cm,
+  b/.style={draw=acc,line width=1pt,rounded corners,minimum width=2.4cm,minimum height=1cm,fill=soft}]
+\foreach \y/\t/\a/\bb [count=\i] in {0/Modelo digital/manual/manual, -1.7/Sombra digital/auto/manual, -3.4/Gémeo digital/auto/auto}{
+  \node[b] (p\i) at (0,\y) {Físico};
+  \node[b] (v\i) at (6,\y) {Virtual};
+  \draw[-{Latex},thick] ([yshift=4pt]p\i.east) -- node[above,font=\scriptsize]{\a} ([yshift=4pt]v\i.west);
+  \draw[{Latex}-,thick] ([yshift=-4pt]p\i.east) -- node[below,font=\scriptsize]{\bb} ([yshift=-4pt]v\i.west);
+  \node[anchor=east,font=\bfseries] at (-1.6,\y) {\t};
+}
+\end{tikzpicture}
+\par\medskip
+{\small Usos: comissionamento virtual (VC), monitorização, validação de lógica de controlo}
+\note{Só para alinharmos vocabulário, segundo Kritzinger. Um modelo digital é só uma cópia, sem ligação automática. Uma sombra digital recebe dados do físico automaticamente, mas não manda nada de volta. Um gémeo digital tem as duas direções automáticas.\\[1em]
+Isto permite fazer comissionamento virtual, ou seja, testar a lógica antes de tocar na máquina, e depois monitorizar a linha real.}
+\end{frame}
+
+\begin{frame}{Hoje, construir um gémeo é trabalho manual}
+\begin{columns}[c]
+\column{0.55\textwidth}
+\begin{enumerate}\setlength\itemsep{0.7em}
+\item \textbf{Geometria}: CAD de fabrico não serve para simular (sem eixos, pivots, sensores)
+\item \textbf{Cena}: montada à mão num editor proprietário e compilada
+\item \textbf{I/O}: mapeamento ao PLC refeito a cada mudança
+\end{enumerate}
+\medskip
+{\color{acc2}\bfseries Mudar a linha = refazer o gémeo.}
+\column{0.42\textwidth}
+\todo[0.95\textwidth]{4.5cm}{Screenshot de um CAD pesado (montagem com parafusos, peças internas) ao lado da mesh limpa}
+\end{columns}
+\note{Hoje, fazer um destes gémeos é muito trabalho manual, e há três obstáculos.\\[1em]
+Primeiro, o CAD de fabrico tem parafusos e peças internas, e perde os eixos de movimento e a posição dos sensores.\\
+Segundo, a cena é montada à mão num editor e compilada.\\
+Terceiro, a ligação aos pinos do PLC é configurada à mão.\\[1em]
+Resultado: cada vez que a linha muda, o gémeo tem de ser refeito. Para uma PME isto não compensa.}
+\end{frame}
+
+\begin{frame}[plain]
+\vfill\centering
+{\color{gray}\large Research question}\par\bigskip
+\begin{minipage}{0.8\textwidth}\centering\LARGE
+How can standardized \textbf{\color{acc}Asset Administration Shells} be used to procedurally assemble and synchronize interactive, simulation-based Digital Twins \textbf{\color{acc}at runtime}?
+\end{minipage}
+\vfill
+\note{Daí a pergunta: será que conseguimos usar a norma da Indústria 4.0, o Asset Administration Shell, para descrever cada máquina uma vez e deixar o gémeo montar-se sozinho, em tempo de execução, sem recompilar nada?}
+\end{frame}
+
+\begin{frame}{Asset Administration Shell}
+\begin{columns}[c]
+\column{0.5\textwidth}
+\begin{itemize}\setlength\itemsep{0.6em}
+\item Norma IEC 63278 (RAMI 4.0, IDTA)
+\item ``Cartão de identidade digital'' de um ativo
+\item Organizado em \textbf{submodelos}
+\item Empacotado num ficheiro \texttt{.aasx}
+\item Servido por \textbf{Eclipse BaSyx} (open source)
+\end{itemize}
+\column{0.45\textwidth}
+\centering\includegraphics[width=\textwidth]{paper_basyx_ui.png}
+\end{columns}
+\note{O AAS é o formato padrão da Indústria 4.0 para descrever um ativo. Pensem nele como um cartão de identidade digital organizado em submodelos, por exemplo dados técnicos e documentação. Vai num pacote .aasx e é servido por um servidor; eu uso o Eclipse BaSyx, que é open source.\\[1em]
+Normalmente o AAS descreve propriedades. A ideia aqui é que também descreva como a máquina se mexe e se liga.}
+\end{frame}
+
+% =====================================================================
+\secslide{2}{O que já existe}
+
+\begin{frame}{Estado da arte: quatro lacunas}
+\begin{columns}[T]
+\column{0.5\textwidth}
+\textbf{\color{acc}1. Fragmentação}\\{\small 3D e cinemática de um lado, I/O e lógica do outro}\par\medskip
+\textbf{\color{acc}2. Fonte de verdade perdida}\\{\small o modelo normalizado é traduzido e esquecido}
+\column{0.5\textwidth}
+\textbf{\color{acc}3. Cenas compiladas}\\{\small novo ativo $\Rightarrow$ reconstruir}\par\medskip
+\textbf{\color{acc}4. VC $\neq$ DT}\\{\small modelos e drivers diferentes para cada modo}
+\end{columns}
+\vfill
+\centering\todo[0.85\textwidth]{2.2cm}{Tabela comparativa resumida: 5--6 trabalhos $\times$ 4 lacunas com \checkmark/$\times$ (tirar da Tabela do paper)}
+\note{Na literatura encontrei quatro lacunas.\\[1em]
+Uma: as ferramentas que tratam a geometria ignoram o I/O, e as ferramentas semânticas ignoram o 3D.\\
+Duas: quem usa AAS normalmente converte-o em prefabs do simulador e a partir daí o AAS deixa de mandar.\\
+Três: as cenas continuam a ser compiladas antes de correr.\\
+Quatro: o comissionamento virtual e o gémeo ligado à fábrica usam modelos diferentes.\\[1em]
+O meu trabalho ataca as quatro ao mesmo tempo.}
+\end{frame}
+
+% =====================================================================
+\secslide{3}{A proposta}
+
+\begin{frame}{Ideia central}
+\centering
+\begin{tikzpicture}[node distance=1.2cm,
+  b/.style={draw=acc,line width=1pt,rounded corners,minimum height=1.1cm,minimum width=2.6cm,fill=soft,align=center}]
+\node[b] (a) {Descrever\\o ativo \textbf{1 vez}};
+\node[b,right=of a] (r) {Publicar\\no registo};
+\node[b,right=of r] (u) {Runtime\\\textbf{monta a cena}};
+\node[b,right=of u,fill=acc!15] (d) {VC \textbf{ou}\\DT com PLC};
+\draw[-{Latex},thick] (a)--(r); \draw[-{Latex},thick] (r)--(u); \draw[-{Latex},thick] (u)--(d);
+\node[below=0.5cm of r,font=\small\color{gray}] {sem programar};
+\node[below=0.5cm of u,font=\small\color{gray}] {sem recompilar};
+\end{tikzpicture}
+\vfill
+{\Large Um AAS por ativo é a \textbf{\color{acc}única fonte de verdade}, também em execução.}
+\note{A ideia é simples. Cada máquina é descrita uma vez, num AAS, sem programar. Esse AAS é publicado num registo. O runtime pergunta ao registo que máquinas existem e monta a cena sozinho, sem recompilar. E a mesma cena serve tanto para comissionamento virtual como para gémeo ligado ao PLC real.\\[1em]
+O ponto chave é que o AAS continua a ser a fonte de verdade durante a execução; não é convertido e esquecido.}
+\end{frame}
+
+\begin{frame}{Cinco submodelos por ativo}
+\centering
+\resizebox{\textwidth}{!}{\begin{tikzpicture}[s/.style={draw=acc,fill=soft,rounded corners,minimum width=2.7cm,minimum height=2.6cm,align=center,text width=2.5cm,font=\small}]
+\node[s] at (0,0) {\textbf{VisualStructure}\\[4pt]mesh 3D e hierarquia};
+\node[s] at (3,0) {\textbf{BehaviorMapping}\\[4pt]eixos, limites, sensores};
+\node[s] at (6,0) {\textbf{VirtualPins}\\[4pt]I/O igual ao PLC};
+\node[s] at (9,0) {\textbf{ControlLogic}\\[4pt]regras evento $\rightarrow$ ação};
+\node[s] at (12,0) {\textbf{NetworkEndpoint}\\[4pt]IP, porta, protocolo};
+\end{tikzpicture}}
+\vfill
+{\small\color{gray}Contribuição: esquema unificado. Cada submodelo responde a uma pergunta: \textit{como é? como se mexe? como liga? o que faz? onde está?}}
+\note{Cada ativo tem cinco submodelos.\\
+VisualStructure: o aspeto, a mesh.\\
+BehaviorMapping: o que se mexe, em que eixo, até onde, e onde estão os sensores.\\
+VirtualPins: os pinos de entrada e saída, com os mesmos nomes do PLC.\\
+ControlLogic: regras simples do tipo ``quando este sensor ativa, liga este motor''.\\
+NetworkEndpoint: onde está o controlador na rede.\\[1em]
+Com isto, um único ficheiro chega para simular a máquina.}
+\end{frame}
+
+\begin{frame}{Modelo de dados}
+\centering\includegraphics[height=0.8\textheight,width=\textwidth,keepaspectratio]{modelo_dados.pdf}
+\note{Este é o modelo completo. Não vou entrar em todos os campos; o importante é ver que os pinos virtuais ligam o comportamento à lógica e à rede, e que é isso que permite trocar entre simulação e PLC real sem mudar nada.}
+\end{frame}
+
+\begin{frame}{Arquitetura em camadas}
+\begin{columns}[c]
+\column{0.58\textwidth}
+\includegraphics[width=\textwidth,height=0.8\textheight,keepaspectratio]{Arquitetura.drawio.pdf}
+\column{0.4\textwidth}\small
+\textbf{\color{acc}L0} Digitalização (opcional)\par\smallskip
+\textbf{\color{acc}L1} Modelação no-code $\rightarrow$ AASX\par\smallskip
+\textbf{\color{acc}L2} Repositório + registo (BaSyx)\par\smallskip
+\textbf{\color{acc}L3} Runtime Unity: VC / DT\par\bigskip
+{\color{gray}Camadas só falam por ficheiros ou APIs $\Rightarrow$ substituíveis}
+\end{columns}
+\note{A arquitetura tem três camadas mais uma opcional.\\
+Camada 0: se não houver modelo 3D, digitaliza-se e limpa-se em Blender.\\
+Camada 1: aplicação sem código onde se descreve o ativo e se gera o AASX.\\
+Camada 2: BaSyx guarda os pacotes e o registo diz que ativos existem.\\
+Camada 3: o runtime em Unity monta a cena e corre em modo simulação ou ligado ao PLC.\\[1em]
+As camadas só falam por ficheiros ou APIs, por isso posso trocar qualquer uma, por exemplo o Unity por outro motor, sem mexer nas outras.}
+\end{frame}
+
+\begin{frame}{Três fluxos de informação}
+\centering
+\begin{tikzpicture}[b/.style={draw=acc,fill=soft,rounded corners,minimum width=2.6cm,minimum height=1cm}]
+\node[b] (l1) at (0,0) {L1 Modelação};
+\node[b] (l2) at (5,0) {L2 BaSyx};
+\node[b] (l3) at (10,0) {L3 Runtime};
+\node[b] (plc) at (10,-2.6) {PLC};
+\draw[-{Latex},very thick,acc] (l1) -- node[above,font=\small]{publicação} node[below,font=\scriptsize\color{gray}]{design, pesado} (l2);
+\draw[-{Latex},very thick,acc] (l2) -- node[above,font=\small]{ingestão} node[below,font=\scriptsize\color{gray}]{arranque} (l3);
+\draw[{Latex}-{Latex},very thick,acc2] (l3) -- node[right,font=\small]{sincronização} node[left,font=\scriptsize\color{gray}]{TCP, ms} (plc);
+\end{tikzpicture}
+\note{Separei três fluxos porque têm necessidades diferentes. A publicação é pesada mas acontece uma vez. A ingestão acontece no arranque. A sincronização com o PLC é leve mas tem de ser rápida, na ordem dos milissegundos, e por isso não passa pelo servidor AAS: vai direta por TCP.}
+\end{frame}
+
+% =====================================================================
+\secslide{4}{Implementação}
+
+\begin{frame}{Stack tecnológico}
+\centering\includegraphics[height=0.78\textheight,width=\textwidth,keepaspectratio]{Implementacao_paper.drawio.pdf}
+\note{Em termos de tecnologia: Blender para a geometria, uma aplicação própria para modelar, BaSyx em Docker para o armazenamento, Unity para o runtime, e firmware FreeRTOS no PLC.}
+\end{frame}
+
+\begin{frame}{L0: do objeto real à mesh pronta a simular}
+\centering
+\includegraphics[height=0.55\textheight]{fms_conveyor_sensors_closeup.jpg}\hfill
+\includegraphics[height=0.55\textheight]{blender_kLfhitpziL.png}\hfill
+\todo[0.3\textwidth]{0.55\textheight}{Vídeo curto (timelapse) do processo no Blender: decimar, separar peça móvel, pôr volume de sensor}
+\note{Na camada 0 parte-se do equipamento real. Simplifica-se a geometria, separam-se as peças móveis com o pivot no eixo real e colocam-se volumes invisíveis onde estão os sensores físicos.}
+\end{frame}
+
+\begin{frame}{L1: modelação sem código}
+\centering
+\includegraphics[height=0.37\textheight]{paper_l1_wizard_crop.png}\hfill
+\includegraphics[height=0.37\textheight]{paper_l1_sensors_crop.png}\hfill
+\includegraphics[height=0.37\textheight]{paper_l1_actuators_crop.png}\par\vspace{6pt}
+\includegraphics[width=0.85\textwidth]{paper_l1_rules_crop.png}
+\note{Esta é a aplicação da camada 1. O engenheiro importa o modelo, dá identidade ao ativo, liga pinos de sensor aos volumes de deteção e pinos de atuador aos mecanismos, e escreve regras num editor visual. No fim exporta o AASX. Não há uma linha de código.}
+\end{frame}
+
+\begin{frame}{Bancada piloto}
+\begin{columns}[c]
+\column{0.5\textwidth}
+\includegraphics[width=\textwidth]{fms_pilot_bench.jpg}
+\column{0.47\textwidth}
+\begin{itemize}\setlength\itemsep{0.5em}
+\item fischertechnik, circuito fechado
+\item 3 tapetes lineares, 2 rotativos, 1 translação, 1 punção
+\item Sensores magnéticos + fins de curso, 24 V
+\item PLC Industrial Shields M-DUINO 57R+
+\end{itemize}
+\end{columns}
+\note{Validei numa bancada fischertechnik com seis tapetes e uma estação de punção, controlada por um PLC Industrial Shields. A peça circula em circuito fechado de A até F e volta a A.}
+\end{frame}
+
+\begin{frame}{O gémeo gerado}
+\centering\includegraphics[height=0.82\textheight,width=\textwidth,keepaspectratio]{5-unity_annotated.png}
+\note{E esta é a cena gerada. Ninguém a montou no editor: o runtime pediu os ativos ao BaSyx e construiu-a em menos de três segundos.}
+\end{frame}
+
+\begin{frame}[plain]
+\vfill\centering
+{\color{acc2}\Huge\bfseries DEMO}\par\bigskip
+\todo[0.75\textwidth]{4cm}{Demo ao vivo (ou vídeo de backup!): 1) runtime a correr com 6 módulos; 2) publicar novo AASX na L1; 3) módulo aparece na cena sem recompilar; 4) ligar ao PLC e mexer a peça}
+\vfill
+\note{Agora a demonstração. Tenho a cena com a bancada. Vou publicar um módulo novo a partir da aplicação de modelação... e aparece na cena, sem recompilar. Depois ligo ao PLC e vemos a peça a andar na bancada e no gémeo ao mesmo tempo.\\[1em]
+Se a demo falhar, passar logo para o vídeo de backup.}
+\end{frame}
+
+% =====================================================================
+\secslide{5}{Resultados}
+
+\begin{frame}{Bancada piloto: 100 arranques a frio}
+\begin{columns}[c]
+\column{0.35\textwidth}
+\centering
+\bignum{2.79 s}\par{\small arranque ($\sigma$ = 0.04 s)}\par\bigskip
+\bignum{490}\par{\small FPS médios}\par\bigskip
+\bignum{272}\par{\small FPS no 1\% pior}
+\column{0.62\textwidth}
+\includegraphics[width=\textwidth,height=0.75\textheight,keepaspectratio]{paper_fms_timeseries.pdf}
+\end{columns}
+\note{Primeiro teste: cem arranques a frio da bancada. Demora 2,79 segundos a construir a cena, com um desvio de apenas 4 centésimas, ou seja, é muito previsível. Depois corre a quase 500 FPS, e mesmo os piores frames ficam muito acima dos 60.}
+\end{frame}
+
+\begin{frame}{Sincronização: 2 horas ligado à bancada real}
+\begin{columns}[c]
+\column{0.4\textwidth}
+\bignum{888}\par{\small transferências, \textbf{0 falhas}}\par\medskip
+\bignum{0}\par{\small desconexões TCP}\par\medskip
+\bignum{2.5 ms}\par{\small atraso do runtime (P99 6.4 ms)}
+\column{0.58\textwidth}
+\includegraphics[width=\textwidth,height=0.75\textheight,keepaspectratio]{dt_sync_offsets.pdf}
+\end{columns}
+\note{O teste mais importante: duas horas ligado à bancada real, sem ninguém tocar. 888 transferências de peça, zero falhas, zero desconexões. O runtime só acrescenta 2,5 milissegundos.\\[1em]
+O gráfico mostra o desfasamento entre o evento real e o virtual. Os fins de curso estão alinhados a menos de 110 ms. Nos sensores de peça há mais desvio porque a física do Unity não é igual à realidade, e é aí que entra o snapping, que corrige a posição da peça quando o sensor real dispara.}
+\end{frame}
+
+\begin{frame}{Escalabilidade: 800 corridas, até 1000 módulos}
+\includegraphics[width=0.49\textwidth,height=0.62\textheight,keepaspectratio]{paper_eval_startup.pdf}\hfill
+\includegraphics[width=0.49\textwidth,height=0.62\textheight,keepaspectratio]{paper_eval_fps.pdf}
+\vfill
+\centering Tempo real estável até \textbf{\color{acc}250 módulos} (20.6 s de arranque, 254 FPS)
+\note{Para ver até onde escala, gerei layouts de 5 a 1000 módulos, cada um com o seu AASX completo. Até 250 módulos, que já é uma fábrica grande, arranca em 20 segundos e corre a 250 FPS. A partir de 500 degrada, e com 1000 deixa de ser tempo real. O custo por módulo até desce com o tamanho, porque o custo fixo do motor se dilui.}
+\end{frame}
+
+\begin{frame}{Requisitos: verificados?}
+\small\centering
+\begin{tabular}{llc}\toprule
+& Requisito & \\\midrule
+FR1 & Novos ativos sem recompilar & \checkmark \\
+FR2 & Tudo num só AAS & \checkmark \\
+FR3 & Cena procedural a partir do registo & \checkmark \\
+FR4 & Sincronização + correção de drift & \checkmark \\
+NFR1 & Baixa latência & \checkmark \\
+NFR2 & Escala & \checkmark\ (até 250) \\
+NFR3 & Camadas desacopladas & \checkmark \\
+NFR4 & Sem programar & {\color{acc2}parcial} \\\bottomrule
+\end{tabular}
+\note{Voltando aos requisitos: todos cumpridos, com duas ressalvas. A escala está garantida até 250 módulos, e o ``sem programar'' só foi demonstrado por mim, não testado com utilizadores.}
+\end{frame}
+
+% =====================================================================
+\secslide{6}{Conclusões}
+
+\begin{frame}{Limitações (honestas)}
+\begin{itemize}\setlength\itemsep{0.7em}
+\item No-code não validado com utilizadores reais
+\item Uma bancada, um PLC, um protocolo (TCP próprio)
+\item 12.7\% do tempo com algum pino desalinhado (física $\neq$ realidade)
+\item Arranque super-linear acima de 250 módulos
+\end{itemize}
+\note{Há limitações. Não fiz estudo de usabilidade. Só testei numa bancada e com um tipo de PLC. Durante cerca de 13\% do tempo há algum pino que não bate certo, quase sempre por instantes, por causa das diferenças entre a física simulada e a real. E acima de 250 módulos o arranque cresce mais do que linearmente.}
+\end{frame}
+
+\begin{frame}{Conclusões e trabalho futuro}
+\begin{columns}[T]
+\column{0.48\textwidth}
+\textbf{\color{acc}Conclusões}
+\begin{itemize}
+\item AAS pode ser a fonte de verdade \emph{em execução}
+\item Gémeo montado sozinho, sem recompilar
+\item Mesmo modelo para VC e DT
+\end{itemize}
+\column{0.48\textwidth}
+\textbf{\color{acc}Futuro}
+\begin{itemize}
+\item OPC UA / outros PLCs
+\item Estudo de usabilidade
+\item Robôs e ativos mais complexos
+\item Arranque incremental / paralelo
+\end{itemize}
+\end{columns}
+\vfill\centering
+\todo[0.6\textwidth]{1.5cm}{QR code para repositório / vídeo da demo}
+\note{Para concluir: mostrei que o AAS pode ser mais do que documentação, pode ser o que o gémeo executa. O gémeo monta-se sozinho e o mesmo modelo serve para simular e para acompanhar a fábrica real.\\[1em]
+Como trabalho futuro: suportar OPC UA e outros PLCs, testar com utilizadores, modelar ativos mais complexos como robôs, e acelerar o arranque.}
+\end{frame}
+
+\begin{frame}[plain]
+\vfill\centering
+{\color{acc}\Huge\bfseries Obrigado}\par\bigskip
+{\Large Perguntas?}\par\vfill
+{\small\color{gray}Tiago Gouveia}
+\note{Obrigado. Fico disponível para perguntas.\\[1em]
+Perguntas prováveis: porquê Unity e não Isaac/Gazebo? Porquê não OPC UA? Como se compara com o Siemens NX MCD / Process Simulate? O que acontece se o BaSyx cair durante a execução?}
+\end{frame}
+
+\end{document}

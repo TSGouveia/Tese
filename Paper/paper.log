@@ -1,11 +1,11 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (MiKTeX 26.5) (preloaded format=pdflatex 2026.9.29)  4 DEC 2026 14:08
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (MiKTeX 26.5) (preloaded format=pdflatex 2026.8.25)  6 DEC 2026 12:35
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
 **./paper.tex
 (paper.tex
 LaTeX2e <2026-06-01>
-L3 programming layer <2026-06-18>
+L3 programming layer <2026-07-20>
 (ieeeojies.cls (IEEEtran.cls
 Document Class: IEEEtran 2015/08/26 V1.8b by Michael Shell
 -- See the "IEEEtran_HOWTO" manual for usage information.
@@ -500,7 +500,7 @@ Package uniquecounter Info: New unique counter `rerunfilecheck' on input line 2
 )
 (C:\Users\LazyT\AppData\Local\Programs\MiKTeX\tex/latex/l3backend\l3backend-pdf
 tex.def
-File: l3backend-pdftex.def 2026-02-18 L3 backend support: PDF output (pdfTeX)
+File: l3backend-pdftex.def 2026-07-20 L3 backend support: PDF output (pdfTeX)
 \l__color_backend_stack_int=\count336
 ) (paper.aux)
 \openout1 = `paper.aux'.
@@ -604,10 +604,10 @@ Underfull \hbox (badness 10000) in paragraph at lines 63--64
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
 Package epstopdf Info: Source file: <logo.eps>
-(epstopdf)                    date: 2026-11-10 18:30:23
-(epstopdf)                    size: 90907 bytes
+(epstopdf)                    date: 2019-09-11 14:20:42
+(epstopdf)                    size: 89567 bytes
 (epstopdf)             Output file: <logo-eps-converted-to.pdf>
-(epstopdf)                    date: 2026-11-10 18:30:23
+(epstopdf)                    date: 2026-10-06 14:38:18
 (epstopdf)                    size: 6341 bytes
 (epstopdf)             Command: <miktex-epstopdf --outfile=logo-eps-converted-t
 o.pdf logo.eps>
@@ -648,10 +648,10 @@ Underfull \hbox (badness 10000) has occurred while \output is active
 
  <./logo-eps-converted-to.pdf>]
 Package epstopdf Info: Source file: <logo.eps>
-(epstopdf)                    date: 2026-11-10 18:30:23
-(epstopdf)                    size: 90907 bytes
+(epstopdf)                    date: 2019-09-11 14:20:42
+(epstopdf)                    size: 89567 bytes
 (epstopdf)             Output file: <logo-eps-converted-to.pdf>
-(epstopdf)                    date: 2026-11-10 18:30:23
+(epstopdf)                    date: 2026-10-06 14:38:18
 (epstopdf)                    size: 6341 bytes
 (epstopdf)             Command: <miktex-epstopdf --outfile=logo-eps-converted-t
 o.pdf logo.eps>
@@ -680,10 +680,10 @@ Underfull \hbox (badness 10000) has occurred while \output is active
 Underfull \vbox (badness 5563) has occurred while \output is active []
 
 Package epstopdf Info: Source file: <logo.eps>
-(epstopdf)                    date: 2026-11-10 18:30:23
-(epstopdf)                    size: 90907 bytes
+(epstopdf)                    date: 2019-09-11 14:20:42
+(epstopdf)                    size: 89567 bytes
 (epstopdf)             Output file: <logo-eps-converted-to.pdf>
-(epstopdf)                    date: 2026-11-10 18:30:23
+(epstopdf)                    date: 2026-10-06 14:38:18
 (epstopdf)                    size: 6341 bytes
 (epstopdf)             Command: <miktex-epstopdf --outfile=logo-eps-converted-t
 o.pdf logo.eps>
@@ -724,10 +724,10 @@ Package pdftex.def Info: figures/Arquitetura.drawio.pdf  used on input line 181
 .
 (pdftex.def)             Requested size: 242.67355pt x 286.3323pt.
 Package epstopdf Info: Source file: <logo.eps>
-(epstopdf)                    date: 2026-11-10 18:30:23
-(epstopdf)                    size: 90907 bytes
+(epstopdf)                    date: 2019-09-11 14:20:42
+(epstopdf)                    size: 89567 bytes
 (epstopdf)             Output file: <logo-eps-converted-to.pdf>
-(epstopdf)                    date: 2026-11-10 18:30:23
+(epstopdf)                    date: 2026-10-06 14:38:18
 (epstopdf)                    size: 6341 bytes
 (epstopdf)             Command: <miktex-epstopdf --outfile=logo-eps-converted-t
 o.pdf logo.eps>
@@ -754,10 +754,10 @@ Underfull \hbox (badness 10000) has occurred while \output is active
 
 [4]
 Package epstopdf Info: Source file: <logo.eps>
-(epstopdf)                    date: 2026-11-10 18:30:23
-(epstopdf)                    size: 90907 bytes
+(epstopdf)                    date: 2019-09-11 14:20:42
+(epstopdf)                    size: 89567 bytes
 (epstopdf)             Output file: <logo-eps-converted-to.pdf>
-(epstopdf)                    date: 2026-11-10 18:30:23
+(epstopdf)                    date: 2026-10-06 14:38:18
 (epstopdf)                    size: 6341 bytes
 (epstopdf)             Command: <miktex-epstopdf --outfile=logo-eps-converted-t
 o.pdf logo.eps>
@@ -798,10 +798,10 @@ LaTeX Font Info:    Font shape `T1/phv/m/it' in size <7> not available
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
 Package epstopdf Info: Source file: <logo.eps>
-(epstopdf)                    date: 2026-11-10 18:30:23
-(epstopdf)                    size: 90907 bytes
+(epstopdf)                    date: 2019-09-11 14:20:42
+(epstopdf)                    size: 89567 bytes
 (epstopdf)             Output file: <logo-eps-converted-to.pdf>
-(epstopdf)                    date: 2026-11-10 18:30:23
+(epstopdf)                    date: 2026-10-06 14:38:18
 (epstopdf)                    size: 6341 bytes
 (epstopdf)             Command: <miktex-epstopdf --outfile=logo-eps-converted-t
 o.pdf logo.eps>
@@ -861,10 +861,10 @@ Package pdftex.def Info: figures/blender_kLfhitpziL.png  used on input line 253
 .
 (pdftex.def)             Requested size: 96.73184pt x 96.73184pt.
 Package epstopdf Info: Source file: <logo.eps>
-(epstopdf)                    date: 2026-11-10 18:30:23
-(epstopdf)                    size: 90907 bytes
+(epstopdf)                    date: 2019-09-11 14:20:42
+(epstopdf)                    size: 89567 bytes
 (epstopdf)             Output file: <logo-eps-converted-to.pdf>
-(epstopdf)                    date: 2026-11-10 18:30:23
+(epstopdf)                    date: 2026-10-06 14:38:18
 (epstopdf)                    size: 6341 bytes
 (epstopdf)             Command: <miktex-epstopdf --outfile=logo-eps-converted-t
 o.pdf logo.eps>
@@ -926,10 +926,10 @@ Underfull \hbox (badness 3679) in paragraph at lines 296--297
  []
 
 Package epstopdf Info: Source file: <logo.eps>
-(epstopdf)                    date: 2026-11-10 18:30:23
-(epstopdf)                    size: 90907 bytes
+(epstopdf)                    date: 2019-09-11 14:20:42
+(epstopdf)                    size: 89567 bytes
 (epstopdf)             Output file: <logo-eps-converted-to.pdf>
-(epstopdf)                    date: 2026-11-10 18:30:23
+(epstopdf)                    date: 2026-10-06 14:38:18
 (epstopdf)                    size: 6341 bytes
 (epstopdf)             Command: <miktex-epstopdf --outfile=logo-eps-converted-t
 o.pdf logo.eps>
@@ -962,10 +962,10 @@ Underfull \vbox (badness 10000) has occurred while \output is active []
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
 Package epstopdf Info: Source file: <logo.eps>
-(epstopdf)                    date: 2026-11-10 18:30:23
-(epstopdf)                    size: 90907 bytes
+(epstopdf)                    date: 2019-09-11 14:20:42
+(epstopdf)                    size: 89567 bytes
 (epstopdf)             Output file: <logo-eps-converted-to.pdf>
-(epstopdf)                    date: 2026-11-10 18:30:23
+(epstopdf)                    date: 2026-10-06 14:38:18
 (epstopdf)                    size: 6341 bytes
 (epstopdf)             Command: <miktex-epstopdf --outfile=logo-eps-converted-t
 o.pdf logo.eps>
@@ -999,10 +999,10 @@ File: figures/fms_pilot_bench.jpg Graphic file (type jpg)
 Package pdftex.def Info: figures/fms_pilot_bench.jpg  used on input line 318.
 (pdftex.def)             Requested size: 206.27399pt x 206.26926pt.
 Package epstopdf Info: Source file: <logo.eps>
-(epstopdf)                    date: 2026-11-10 18:30:23
-(epstopdf)                    size: 90907 bytes
+(epstopdf)                    date: 2019-09-11 14:20:42
+(epstopdf)                    size: 89567 bytes
 (epstopdf)             Output file: <logo-eps-converted-to.pdf>
-(epstopdf)                    date: 2026-11-10 18:30:23
+(epstopdf)                    date: 2026-10-06 14:38:18
 (epstopdf)                    size: 6341 bytes
 (epstopdf)             Command: <miktex-epstopdf --outfile=logo-eps-converted-t
 o.pdf logo.eps>
@@ -1036,10 +1036,10 @@ Package pdftex.def Info: figures/5-unity_annotated.png  used on input line 341.
 
 (pdftex.def)             Requested size: 242.67355pt x 161.83911pt.
 Package epstopdf Info: Source file: <logo.eps>
-(epstopdf)                    date: 2026-11-10 18:30:23
-(epstopdf)                    size: 90907 bytes
+(epstopdf)                    date: 2019-09-11 14:20:42
+(epstopdf)                    size: 89567 bytes
 (epstopdf)             Output file: <logo-eps-converted-to.pdf>
-(epstopdf)                    date: 2026-11-10 18:30:23
+(epstopdf)                    date: 2026-10-06 14:38:18
 (epstopdf)                    size: 6341 bytes
 (epstopdf)             Command: <miktex-epstopdf --outfile=logo-eps-converted-t
 o.pdf logo.eps>
@@ -1070,22 +1070,22 @@ Underfull \hbox (badness 10000) in paragraph at lines 413--414
  \OMS/cmsy/m/n/10 2
  []
 
-<figures/paper_eval_startup.pdf, id=488, 237.20589pt x 216.1676pt>
+<figures/paper_eval_startup.pdf, id=489, 237.20589pt x 216.1676pt>
 File: figures/paper_eval_startup.pdf Graphic file (type pdf)
 <use figures/paper_eval_startup.pdf>
-Package pdftex.def Info: figures/paper_eval_startup.pdf  used on input line 440
+Package pdftex.def Info: figures/paper_eval_startup.pdf  used on input line 442
 .
 (pdftex.def)             Requested size: 242.45628pt x 220.9531pt.
-<figures/paper_eval_fps.pdf, id=489, 255.91734pt x 172.8056pt>
+<figures/paper_eval_fps.pdf, id=490, 255.91734pt x 172.8056pt>
 File: figures/paper_eval_fps.pdf Graphic file (type pdf)
 <use figures/paper_eval_fps.pdf>
-Package pdftex.def Info: figures/paper_eval_fps.pdf  used on input line 443.
+Package pdftex.def Info: figures/paper_eval_fps.pdf  used on input line 445.
 (pdftex.def)             Requested size: 242.45628pt x 163.72139pt.
 Package epstopdf Info: Source file: <logo.eps>
-(epstopdf)                    date: 2026-11-10 18:30:23
-(epstopdf)                    size: 90907 bytes
+(epstopdf)                    date: 2019-09-11 14:20:42
+(epstopdf)                    size: 89567 bytes
 (epstopdf)             Output file: <logo-eps-converted-to.pdf>
-(epstopdf)                    date: 2026-11-10 18:30:23
+(epstopdf)                    date: 2026-10-06 14:38:18
 (epstopdf)                    size: 6341 bytes
 (epstopdf)             Command: <miktex-epstopdf --outfile=logo-eps-converted-t
 o.pdf logo.eps>
@@ -1119,10 +1119,10 @@ Underfull \hbox (badness 1810) in paragraph at lines 467--468
 Underfull \vbox (badness 1546) has occurred while \output is active []
 
 Package epstopdf Info: Source file: <logo.eps>
-(epstopdf)                    date: 2026-11-10 18:30:23
-(epstopdf)                    size: 90907 bytes
+(epstopdf)                    date: 2019-09-11 14:20:42
+(epstopdf)                    size: 89567 bytes
 (epstopdf)             Output file: <logo-eps-converted-to.pdf>
-(epstopdf)                    date: 2026-11-10 18:30:23
+(epstopdf)                    date: 2026-10-06 14:38:18
 (epstopdf)                    size: 6341 bytes
 (epstopdf)             Command: <miktex-epstopdf --outfile=logo-eps-converted-t
 o.pdf logo.eps>
@@ -1190,10 +1190,10 @@ ICE-
  []
 
 Package epstopdf Info: Source file: <logo.eps>
-(epstopdf)                    date: 2026-11-10 18:30:23
-(epstopdf)                    size: 90907 bytes
+(epstopdf)                    date: 2019-09-11 14:20:42
+(epstopdf)                    size: 89567 bytes
 (epstopdf)             Output file: <logo-eps-converted-to.pdf>
-(epstopdf)                    date: 2026-11-10 18:30:23
+(epstopdf)                    date: 2026-10-06 14:38:18
 (epstopdf)                    size: 6341 bytes
 (epstopdf)             Command: <miktex-epstopdf --outfile=logo-eps-converted-t
 o.pdf logo.eps>
@@ -1269,10 +1269,10 @@ File: figures/rocha.jpg Graphic file (type jpg)
 Package pdftex.def Info: figures/rocha.jpg  used on input line 491.
 (pdftex.def)             Requested size: 72.27077pt x 90.33847pt.
 Package epstopdf Info: Source file: <logo.eps>
-(epstopdf)                    date: 2026-11-10 18:30:23
-(epstopdf)                    size: 90907 bytes
+(epstopdf)                    date: 2019-09-11 14:20:42
+(epstopdf)                    size: 89567 bytes
 (epstopdf)             Output file: <logo-eps-converted-to.pdf>
-(epstopdf)                    date: 2026-11-10 18:30:23
+(epstopdf)                    date: 2026-10-06 14:38:18
 (epstopdf)                    size: 6341 bytes
 (epstopdf)             Command: <miktex-epstopdf --outfile=logo-eps-converted-t
 o.pdf logo.eps>
@@ -1301,7 +1301,7 @@ Underfull \hbox (badness 10000) has occurred while \output is active
 (paper.aux)
  ***********
 LaTeX2e <2026-06-01>
-L3 programming layer <2026-06-18>
+L3 programming layer <2026-07-20>
  ***********
 
 
@@ -1311,10 +1311,10 @@ Package rerunfilecheck Info: File `paper.out' has not changed.
 (rerunfilecheck)             Checksum: DFDC7A26DE8F1121E0F8B48A6AC6DD33;6781.
  ) 
 Here is how much of TeX's memory you used:
- 13142 strings out of 467510
- 213309 string characters out of 5408794
- 649402 words of memory out of 5000000
- 42061 multiletter control sequences out of 15000+600000
+ 13141 strings out of 467501
+ 213297 string characters out of 5408550
+ 649711 words of memory out of 5000000
+ 42069 multiletter control sequences out of 15000+600000
  728281 words of font info for 185 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
  74i,13n,117p,2321b,634s stack positions out of 10000i,1000n,20000p,200000b,200000s
@@ -1342,7 +1342,7 @@ vetic/uhvro8a.pfb><C:/Users/LazyT/AppData/Local/Programs/MiKTeX/fonts/type1/urw
 /times/utmb8a.pfb><C:/Users/LazyT/AppData/Local/Programs/MiKTeX/fonts/type1/urw
 /times/utmr8a.pfb><C:/Users/LazyT/AppData/Local/Programs/MiKTeX/fonts/type1/urw
 /times/utmri8a.pfb>
-Output written on paper.pdf (15 pages, 4729848 bytes).
+Output written on paper.pdf (15 pages, 4729877 bytes).
 PDF statistics:
  671 PDF objects out of 1000 (max. 8388607)
  112 named destinations out of 1000 (max. 500000)
