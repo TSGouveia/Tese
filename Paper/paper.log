@@ -1,9 +1,10 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (MiKTeX 26.5) (preloaded format=pdflatex 2026.9.29)  4 DEC 2026 14:08
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (MiKTeX 26.5) (preloaded format=pdflatex 2026.9.29)  8 DEC 2026 16:00
 entering extended mode
  restricted \write18 enabled.
+ file:line:error style messages enabled.
  %&-line parsing enabled.
-**./paper.tex
-(paper.tex
+**c:/Users/LazyT/Documents/Tese/Paper/paper.tex
+(c:/Users/LazyT/Documents/Tese/Paper/paper.tex
 LaTeX2e <2026-06-01>
 L3 programming layer <2026-06-18>
 (ieeeojies.cls (IEEEtran.cls
@@ -17,8 +18,7 @@ Document Class: IEEEtran 2015/08/26 V1.8b by Michael Shell
 \@IEEEtrantmpcountB=\count277
 \@IEEEtrantmpcountC=\count278
 \@IEEEtrantmptoksA=\toks17
-LaTeX Font Info:    Trying to load font information for OT1+ptm on input line 5
-03.
+LaTeX Font Info:    Trying to load font information for OT1+ptm on input line 503.
 (C:\Users\LazyT\AppData\Local\Programs\MiKTeX\tex/latex/psnfss\ot1ptm.fd
 File: ot1ptm.fd 2001/06/04 font definitions for OT1/ptm.
 )
@@ -26,8 +26,7 @@ File: ot1ptm.fd 2001/06/04 font definitions for OT1/ptm.
 -- Using PDF output.
 \@IEEEnormalsizeunitybaselineskip=\dimen153
 -- This is a 10 point document.
-LaTeX Encoding Info:    Redeclaring text command \textunderscore (encoding ?) o
-n input line 937.
+LaTeX Encoding Info:    Redeclaring text command \textunderscore (encoding ?) on input line 937.
 \CLASSINFOnormalsizebaselineskip=\dimen154
 \CLASSINFOnormalsizeunitybaselineskip=\dimen155
 \IEEEnormaljot=\dimen156
@@ -35,52 +34,42 @@ LaTeX Font Info:    Font shape `OT1/ptm/bx/n' in size <5> not available
 (Font)              Font shape `OT1/ptm/b/n' tried instead on input line 1090.
 LaTeX Font Info:    Font shape `OT1/ptm/bx/it' in size <5> not available
 (Font)              Font shape `OT1/ptm/b/it' tried instead on input line 1090.
-
 LaTeX Font Info:    Font shape `OT1/ptm/bx/n' in size <7> not available
 (Font)              Font shape `OT1/ptm/b/n' tried instead on input line 1090.
 LaTeX Font Info:    Font shape `OT1/ptm/bx/it' in size <7> not available
 (Font)              Font shape `OT1/ptm/b/it' tried instead on input line 1090.
-
 LaTeX Font Info:    Font shape `OT1/ptm/bx/n' in size <8> not available
 (Font)              Font shape `OT1/ptm/b/n' tried instead on input line 1090.
 LaTeX Font Info:    Font shape `OT1/ptm/bx/it' in size <8> not available
 (Font)              Font shape `OT1/ptm/b/it' tried instead on input line 1090.
-
 LaTeX Font Info:    Font shape `OT1/ptm/bx/n' in size <9> not available
 (Font)              Font shape `OT1/ptm/b/n' tried instead on input line 1090.
 LaTeX Font Info:    Font shape `OT1/ptm/bx/it' in size <9> not available
 (Font)              Font shape `OT1/ptm/b/it' tried instead on input line 1090.
-
 LaTeX Font Info:    Font shape `OT1/ptm/bx/n' in size <10> not available
 (Font)              Font shape `OT1/ptm/b/n' tried instead on input line 1090.
 LaTeX Font Info:    Font shape `OT1/ptm/bx/it' in size <10> not available
 (Font)              Font shape `OT1/ptm/b/it' tried instead on input line 1090.
-
 LaTeX Font Info:    Font shape `OT1/ptm/bx/n' in size <11> not available
 (Font)              Font shape `OT1/ptm/b/n' tried instead on input line 1090.
 LaTeX Font Info:    Font shape `OT1/ptm/bx/it' in size <11> not available
 (Font)              Font shape `OT1/ptm/b/it' tried instead on input line 1090.
-
 LaTeX Font Info:    Font shape `OT1/ptm/bx/n' in size <12> not available
 (Font)              Font shape `OT1/ptm/b/n' tried instead on input line 1090.
 LaTeX Font Info:    Font shape `OT1/ptm/bx/it' in size <12> not available
 (Font)              Font shape `OT1/ptm/b/it' tried instead on input line 1090.
-
 LaTeX Font Info:    Font shape `OT1/ptm/bx/n' in size <17> not available
 (Font)              Font shape `OT1/ptm/b/n' tried instead on input line 1090.
 LaTeX Font Info:    Font shape `OT1/ptm/bx/it' in size <17> not available
 (Font)              Font shape `OT1/ptm/b/it' tried instead on input line 1090.
-
 LaTeX Font Info:    Font shape `OT1/ptm/bx/n' in size <20> not available
 (Font)              Font shape `OT1/ptm/b/n' tried instead on input line 1090.
 LaTeX Font Info:    Font shape `OT1/ptm/bx/it' in size <20> not available
 (Font)              Font shape `OT1/ptm/b/it' tried instead on input line 1090.
-
 LaTeX Font Info:    Font shape `OT1/ptm/bx/n' in size <24> not available
 (Font)              Font shape `OT1/ptm/b/n' tried instead on input line 1090.
 LaTeX Font Info:    Font shape `OT1/ptm/bx/it' in size <24> not available
 (Font)              Font shape `OT1/ptm/b/it' tried instead on input line 1090.
-
 \IEEEquantizedlength=\dimen157
 \IEEEquantizedlengthdiff=\dimen158
 \IEEEquantizedtextheightdiff=\dimen159
@@ -117,45 +106,35 @@ LaTeX Font Info:    Font shape `OT1/ptm/bx/it' in size <24> not available
 \@IEEEtranrubishbin=\box54
 ) (C:\Users\LazyT\AppData\Local\Programs\MiKTeX\tex/generic/iftex\ifpdf.sty
 Package: ifpdf 2019/10/25 v3.4 ifpdf legacy package. Use iftex instead.
-
-(C:\Users\LazyT\AppData\Local\Programs\MiKTeX\tex/generic/iftex\iftex.sty
+ (C:\Users\LazyT\AppData\Local\Programs\MiKTeX\tex/generic/iftex\iftex.sty
 Package: iftex 2024/12/12 v1.0g TeX engine tests
-))
-(C:\Users\LazyT\AppData\Local\Programs\MiKTeX\tex/latex/xkeyval\xkeyval.sty
+)) (C:\Users\LazyT\AppData\Local\Programs\MiKTeX\tex/latex/xkeyval\xkeyval.sty
 Package: xkeyval 2022/06/16 v2.9 package option processing (HA)
-
-(C:\Users\LazyT\AppData\Local\Programs\MiKTeX\tex/generic/xkeyval\xkeyval.tex
-(C:\Users\LazyT\AppData\Local\Programs\MiKTeX\tex/generic/xkeyval\xkvutils.tex
+ (C:\Users\LazyT\AppData\Local\Programs\MiKTeX\tex/generic/xkeyval\xkeyval.tex (C:\Users\LazyT\AppData\Local\Programs\MiKTeX\tex/generic/xkeyval\xkvutils.tex
 \XKV@toks=\toks18
 \XKV@tempa@toks=\toks19
-
-(C:\Users\LazyT\AppData\Local\Programs\MiKTeX\tex/generic/xkeyval\keyval.tex))
+ (C:\Users\LazyT\AppData\Local\Programs\MiKTeX\tex/generic/xkeyval\keyval.tex))
 \XKV@depth=\count291
 File: xkeyval.tex 2014/12/03 v2.7a key=value parser (HA)
 )){C:/Users/LazyT/AppData/Local/MiKTeX/fonts/map/pdftex/pdftex.map}
 
-pdfTeX warning: pdflatex.exe (file t1-times.map): cannot open font map file
+pdfTeX warning: pdflatex (file t1-times.map): cannot open font map file
 
 
-pdfTeX warning: pdflatex.exe (file t1-formata.map): cannot open font map file
+pdfTeX warning: pdflatex (file t1-formata.map): cannot open font map file
 
 
-pdfTeX warning: pdflatex.exe (file t1-giovannistd.map): cannot open font map fi
-le
+pdfTeX warning: pdflatex (file t1-giovannistd.map): cannot open font map file
 \@draftversionrule=\dimen174
 (C:\Users\LazyT\AppData\Local\Programs\MiKTeX\tex/latex/graphics\color.sty
 Package: color 2026-05-17 v1.3f Standard LaTeX Color (DPC)
-
-(C:\Users\LazyT\AppData\Local\Programs\MiKTeX\tex/latex/graphics-cfg\color.cfg
+ (C:\Users\LazyT\AppData\Local\Programs\MiKTeX\tex/latex/graphics-cfg\color.cfg
 File: color.cfg 2016/01/02 v1.6 sample color configuration
 )
 Package color Info: Driver file: pdftex.def on input line 149.
-
-(C:\Users\LazyT\AppData\Local\Programs\MiKTeX\tex/latex/graphics-def\pdftex.def
+ (C:\Users\LazyT\AppData\Local\Programs\MiKTeX\tex/latex/graphics-def\pdftex.def
 File: pdftex.def 2025/09/29 v1.2d Graphics/color driver for pdftex
-)
-(C:\Users\LazyT\AppData\Local\Programs\MiKTeX\tex/latex/graphics\mathcolor.ltx)
-)
+) (C:\Users\LazyT\AppData\Local\Programs\MiKTeX\tex/latex/graphics\mathcolor.ltx))
 Package color Info: Redefining color black on input line 135.
 \figbox=\box55
 \titlewidth=\skip52
@@ -172,25 +151,21 @@ Package color Info: Redefining color black on input line 135.
 LaTeX Info: Redefining \cite on input line 302.
 LaTeX Info: Redefining \nocite on input line 332.
 Package: cite 2015/02/27  v 5.5
-)
-(C:\Users\LazyT\AppData\Local\Programs\MiKTeX\tex/latex/amsmath\amsmath.sty
+) (C:\Users\LazyT\AppData\Local\Programs\MiKTeX\tex/latex/amsmath\amsmath.sty
 Package: amsmath 2026/05/19 v2.18d AMS math features
 \@mathmargin=\skip55
 
 For additional information on amsmath, use the `?' option.
 (C:\Users\LazyT\AppData\Local\Programs\MiKTeX\tex/latex/amsmath\amstext.sty
 Package: amstext 2024/11/17 v2.01 AMS text
-
-(C:\Users\LazyT\AppData\Local\Programs\MiKTeX\tex/latex/amsmath\amsgen.sty
+ (C:\Users\LazyT\AppData\Local\Programs\MiKTeX\tex/latex/amsmath\amsgen.sty
 File: amsgen.sty 1999/11/30 v2.0 generic functions
 \@emptytoks=\toks20
 \ex@=\dimen177
-))
-(C:\Users\LazyT\AppData\Local\Programs\MiKTeX\tex/latex/amsmath\amsbsy.sty
+)) (C:\Users\LazyT\AppData\Local\Programs\MiKTeX\tex/latex/amsmath\amsbsy.sty
 Package: amsbsy 1999/11/29 v1.2d Bold Symbols
 \pmbraise@=\dimen178
-)
-(C:\Users\LazyT\AppData\Local\Programs\MiKTeX\tex/latex/amsmath\amsopn.sty
+) (C:\Users\LazyT\AppData\Local\Programs\MiKTeX\tex/latex/amsmath\amsopn.sty
 Package: amsopn 2022/04/08 v2.04 operator names
 )
 \inf@bad=\count294
@@ -240,20 +215,16 @@ LaTeX Info: Redefining \Relbar on input line 970.
 \mathdisplay@stack=\toks24
 LaTeX Info: Redefining \[ on input line 2965.
 LaTeX Info: Redefining \] on input line 2966.
-)
-(C:\Users\LazyT\AppData\Local\Programs\MiKTeX\tex/latex/amsfonts\amssymb.sty
+) (C:\Users\LazyT\AppData\Local\Programs\MiKTeX\tex/latex/amsfonts\amssymb.sty
 Package: amssymb 2013/01/14 v3.01 AMS font symbols
-
-(C:\Users\LazyT\AppData\Local\Programs\MiKTeX\tex/latex/amsfonts\amsfonts.sty
+ (C:\Users\LazyT\AppData\Local\Programs\MiKTeX\tex/latex/amsfonts\amsfonts.sty
 Package: amsfonts 2013/01/14 v3.01 Basic AMSFonts support
 \symAMSa=\mathgroup4
 \symAMSb=\mathgroup5
 LaTeX Font Info:    Redeclaring math symbol \hbar on input line 98.
 LaTeX Font Info:    Overwriting math alphabet `\mathfrak' in version `bold'
 (Font)                  U/euf/m/n --> U/euf/b/n on input line 106.
-))
-(C:\Users\LazyT\AppData\Local\Programs\MiKTeX\tex/latex/algorithms\algorithmic.
-sty
+)) (C:\Users\LazyT\AppData\Local\Programs\MiKTeX\tex/latex/algorithms\algorithmic.sty
 Package: algorithmic 2009/08/24 v0.1 Document Style `algorithmic'
  (C:\Users\LazyT\AppData\Local\Programs\MiKTeX\tex/latex/base\ifthen.sty
 Package: ifthen 2024/03/16 v1.1e Standard LaTeX ifthen package (DPC)
@@ -264,18 +235,13 @@ Package: ifthen 2024/03/16 v1.1e Standard LaTeX ifthen package (DPC)
 \c@ALC@depth=\count309
 \ALC@tlm=\skip58
 \algorithmicindent=\skip59
-)
-(C:\Users\LazyT\AppData\Local\Programs\MiKTeX\tex/latex/graphics\graphicx.sty
+) (C:\Users\LazyT\AppData\Local\Programs\MiKTeX\tex/latex/graphics\graphicx.sty
 Package: graphicx 2026-05-17 v1.2e Enhanced LaTeX Graphics (DPC,SPQR)
-
-(C:\Users\LazyT\AppData\Local\Programs\MiKTeX\tex/latex/graphics\graphics.sty
+ (C:\Users\LazyT\AppData\Local\Programs\MiKTeX\tex/latex/graphics\graphics.sty
 Package: graphics 2026-05-17 v1.4h Standard LaTeX Graphics (DPC,SPQR)
-
-(C:\Users\LazyT\AppData\Local\Programs\MiKTeX\tex/latex/graphics\trig.sty
+ (C:\Users\LazyT\AppData\Local\Programs\MiKTeX\tex/latex/graphics\trig.sty
 Package: trig 2023/12/02 v1.11 sin cos tan (DPC)
-)
-(C:\Users\LazyT\AppData\Local\Programs\MiKTeX\tex/latex/graphics-cfg\graphics.c
-fg
+) (C:\Users\LazyT\AppData\Local\Programs\MiKTeX\tex/latex/graphics-cfg\graphics.cfg
 File: graphics.cfg 2016/06/04 v1.11 sample graphics configuration
 )
 Package graphics Info: Driver file: pdftex.def on input line 106.
@@ -305,8 +271,7 @@ Package: booktabs 2020/01/12 v1.61803398 Publication quality tables
 \@thisrulewidth=\dimen256
 ) (C:\Users\LazyT\AppData\Local\Programs\MiKTeX\tex/latex/tools\tabularx.sty
 Package: tabularx 2023/12/11 v2.12a `tabularx' package (DPC)
-
-(C:\Users\LazyT\AppData\Local\Programs\MiKTeX\tex/latex/tools\array.sty
+ (C:\Users\LazyT\AppData\Local\Programs\MiKTeX\tex/latex/tools\array.sty
 Package: array 2026/02/24 v2.7b Tabular extension package (FMi)
 \col@sep=\dimen257
 \ar@mcellbox=\box61
@@ -323,11 +288,9 @@ Package: array 2026/02/24 v2.7b Tabular extension package (FMi)
 \TX@delta=\dimen263
 \TX@cols=\count314
 \TX@ftn=\toks26
-)
-(C:\Users\LazyT\AppData\Local\Programs\MiKTeX\tex/latex/subfig\subfig.sty
+) (C:\Users\LazyT\AppData\Local\Programs\MiKTeX\tex/latex/subfig\subfig.sty
 Package: subfig 2005/06/28 ver: 1.3 subfig package
-
-(C:\Users\LazyT\AppData\Local\Programs\MiKTeX\tex/latex/caption\caption3.sty
+ (C:\Users\LazyT\AppData\Local\Programs\MiKTeX\tex/latex/caption\caption3.sty
 Package: caption3 2023/07/31 v2.4d caption3 kernel (AR)
 \caption@tempdima=\dimen264
 \captionmargin=\dimen265
@@ -339,14 +302,7 @@ Package: caption3 2023/07/31 v2.4d caption3 kernel (AR)
 \caption@hangindent=\dimen271
 Package caption Info: Unknown document class (or package),
 (caption)             standard defaults will be used.
-Package caption Info: \@makecaption = \long macro:#1#2->\ifx \@captype \@IEEEta
-blestring \begin {flushleft} \vspace *{5pt} {\vss \color {ojiescolor}\tablecaph
-eadfont #1. \ }{\raggedright \tablecapfont #2\vss }\end {flushleft} \@IEEEtable
-captionsepspace \else \@IEEEfigurecaptionsepspace \setbox \@tempboxa \hbox {\st
-rut {\color {ojiescolor}\figcapheadfont #1. \ }\raggedright \figcapfont #2\stru
-t }\setbox \@tempboxa \hbox {{\color {ojiescolor}\figcapheadfont #1. \ }}{\vss 
-\raggedright \noindent \unhbox \@tempboxa \figcapfont #2\vss }\fi \vskip 1pt pl
-us 1pt minus 1pt on input line 1175.
+Package caption Info: \@makecaption = \long macro:#1#2->\ifx \@captype \@IEEEtablestring \begin {flushleft} \vspace *{5pt} {\vss \color {ojiescolor}\tablecapheadfont #1. \ }{\raggedright \tablecapfont #2\vss }\end {flushleft} \@IEEEtablecaptionsepspace \else \@IEEEfigurecaptionsepspace \setbox \@tempboxa \hbox {\strut {\color {ojiescolor}\figcapheadfont #1. \ }\raggedright \figcapfont #2\strut }\setbox \@tempboxa \hbox {{\color {ojiescolor}\figcapheadfont #1. \ }}{\vss \raggedright \noindent \unhbox \@tempboxa \figcapfont #2\vss }\fi \vskip 1pt plus 1pt minus 1pt on input line 1175.
 )
 \c@KVtest=\count315
 \sf@farskip=\skip62
@@ -361,73 +317,48 @@ us 1pt minus 1pt on input line 1175.
 \c@lotdepth=\count321
 \sf@top=\skip65
 \sf@bottom=\skip66
-)
-(C:\Users\LazyT\AppData\Local\Programs\MiKTeX\tex/latex/url\url.sty
+) (C:\Users\LazyT\AppData\Local\Programs\MiKTeX\tex/latex/url\url.sty
 \Urlmuskip=\muskip18
 Package: url 2013/09/16  ver 3.4  Verb mode for urls, etc.
-)
-(C:\Users\LazyT\AppData\Local\Programs\MiKTeX\tex/latex/sttools\stfloats.sty
-Package: stfloats 2025/06/18 v3.4 Improve float mechanism and baselineskip sett
-ings
+) (C:\Users\LazyT\AppData\Local\Programs\MiKTeX\tex/latex/sttools\stfloats.sty
+Package: stfloats 2025/06/18 v3.4 Improve float mechanism and baselineskip settings
 \@dblbotnum=\count322
 \c@dblbotnumber=\count323
-)
-(C:\Users\LazyT\AppData\Local\Programs\MiKTeX\tex/latex/hyperref\hyperref.sty
+) (C:\Users\LazyT\AppData\Local\Programs\MiKTeX\tex/latex/hyperref\hyperref.sty
 Package: hyperref 2026-06-17 v7.01r Hypertext links for LaTeX
-
-(C:\Users\LazyT\AppData\Local\Programs\MiKTeX\tex/latex/kvsetkeys\kvsetkeys.sty
+ (C:\Users\LazyT\AppData\Local\Programs\MiKTeX\tex/latex/kvsetkeys\kvsetkeys.sty
 Package: kvsetkeys 2022-10-05 v1.19 Key value parser (HO)
-)
-(C:\Users\LazyT\AppData\Local\Programs\MiKTeX\tex/generic/kvdefinekeys\kvdefine
-keys.sty
+) (C:\Users\LazyT\AppData\Local\Programs\MiKTeX\tex/generic/kvdefinekeys\kvdefinekeys.sty
 Package: kvdefinekeys 2019-12-19 v1.6 Define keys (HO)
-)
-(C:\Users\LazyT\AppData\Local\Programs\MiKTeX\tex/generic/pdfescape\pdfescape.s
-ty
+) (C:\Users\LazyT\AppData\Local\Programs\MiKTeX\tex/generic/pdfescape\pdfescape.sty
 Package: pdfescape 2019/12/09 v1.15 Implements pdfTeX's escape features (HO)
-
-(C:\Users\LazyT\AppData\Local\Programs\MiKTeX\tex/generic/ltxcmds\ltxcmds.sty
+ (C:\Users\LazyT\AppData\Local\Programs\MiKTeX\tex/generic/ltxcmds\ltxcmds.sty
 Package: ltxcmds 2023-12-04 v1.26 LaTeX kernel commands for general use (HO)
-)
-(C:\Users\LazyT\AppData\Local\Programs\MiKTeX\tex/generic/pdftexcmds\pdftexcmds
-.sty
-Package: pdftexcmds 2020-06-27 v0.33 Utility functions of pdfTeX for LuaTeX (HO
-)
-
-(C:\Users\LazyT\AppData\Local\Programs\MiKTeX\tex/generic/infwarerr\infwarerr.s
-ty
+) (C:\Users\LazyT\AppData\Local\Programs\MiKTeX\tex/generic/pdftexcmds\pdftexcmds.sty
+Package: pdftexcmds 2020-06-27 v0.33 Utility functions of pdfTeX for LuaTeX (HO)
+ (C:\Users\LazyT\AppData\Local\Programs\MiKTeX\tex/generic/infwarerr\infwarerr.sty
 Package: infwarerr 2019/12/03 v1.5 Providing info/warning/error messages (HO)
 )
 Package pdftexcmds Info: \pdf@primitive is available.
 Package pdftexcmds Info: \pdf@ifprimitive is available.
 Package pdftexcmds Info: \pdfdraftmode found.
-))
-(C:\Users\LazyT\AppData\Local\Programs\MiKTeX\tex/latex/hycolor\hycolor.sty
+)) (C:\Users\LazyT\AppData\Local\Programs\MiKTeX\tex/latex/hycolor\hycolor.sty
 Package: hycolor 2020-01-27 v1.10 Color options for hyperref/bookmark (HO)
-)
-(C:\Users\LazyT\AppData\Local\Programs\MiKTeX\tex/latex/hyperref\nameref.sty
+) (C:\Users\LazyT\AppData\Local\Programs\MiKTeX\tex/latex/hyperref\nameref.sty
 Package: nameref 2026-01-29 v2.58 Cross-referencing by name of section
-
-(C:\Users\LazyT\AppData\Local\Programs\MiKTeX\tex/latex/refcount\refcount.sty
+ (C:\Users\LazyT\AppData\Local\Programs\MiKTeX\tex/latex/refcount\refcount.sty
 Package: refcount 2019/12/15 v3.6 Data extraction from label references (HO)
-)
-(C:\Users\LazyT\AppData\Local\Programs\MiKTeX\tex/generic/gettitlestring\gettit
-lestring.sty
+) (C:\Users\LazyT\AppData\Local\Programs\MiKTeX\tex/generic/gettitlestring\gettitlestring.sty
 Package: gettitlestring 2019/12/15 v1.6 Cleanup title references (HO)
-
-(C:\Users\LazyT\AppData\Local\Programs\MiKTeX\tex/latex/kvoptions\kvoptions.sty
+ (C:\Users\LazyT\AppData\Local\Programs\MiKTeX\tex/latex/kvoptions\kvoptions.sty
 Package: kvoptions 2022-06-15 v3.15 Key value format for package options (HO)
 ))
 \c@section@level=\count324
-)
-(C:\Users\LazyT\AppData\Local\Programs\MiKTeX\tex/latex/etoolbox\etoolbox.sty
+) (C:\Users\LazyT\AppData\Local\Programs\MiKTeX\tex/latex/etoolbox\etoolbox.sty
 Package: etoolbox 2025/10/02 v2.5m e-TeX tools for LaTeX (JAW)
 \etb@tempcnta=\count325
-)
-(C:\Users\LazyT\AppData\Local\Programs\MiKTeX\tex/generic/stringenc\stringenc.s
-ty
-Package: stringenc 2019/11/29 v1.12 Convert strings between diff. encodings (HO
-)
+) (C:\Users\LazyT\AppData\Local\Programs\MiKTeX\tex/generic/stringenc\stringenc.sty
+Package: stringenc 2019/11/29 v1.12 Convert strings between diff. encodings (HO)
 )
 \@linkdim=\dimen273
 \Hy@linkcounter=\count326
@@ -455,14 +386,10 @@ Package hyperref Info: Bookmarks ON on input line 4466.
 \c@Hy@tempcnt=\count329
 LaTeX Info: Redefining \url on input line 4805.
 \XeTeXLinkMargin=\dimen274
-
-(C:\Users\LazyT\AppData\Local\Programs\MiKTeX\tex/generic/bitset\bitset.sty
+ (C:\Users\LazyT\AppData\Local\Programs\MiKTeX\tex/generic/bitset\bitset.sty
 Package: bitset 2019/12/09 v1.3 Handle bit-vector datatype (HO)
-
-(C:\Users\LazyT\AppData\Local\Programs\MiKTeX\tex/generic/bigintcalc\bigintcalc
-.sty
-Package: bigintcalc 2019/12/15 v1.5 Expandable calculations on big integers (HO
-)
+ (C:\Users\LazyT\AppData\Local\Programs\MiKTeX\tex/generic/bigintcalc\bigintcalc.sty
+Package: bigintcalc 2019/12/15 v1.5 Expandable calculations on big integers (HO)
 ))
 \Fld@menulength=\count330
 \Field@Width=\dimen275
@@ -479,27 +406,19 @@ Package hyperref Info: PDF/A mode OFF on input line 6121.
 \c@Hfootnote=\count333
 )
 Package hyperref Info: Driver (autodetected): hpdftex.
-
-(C:\Users\LazyT\AppData\Local\Programs\MiKTeX\tex/latex/hyperref\hpdftex.def
+ (C:\Users\LazyT\AppData\Local\Programs\MiKTeX\tex/latex/hyperref\hpdftex.def
 File: hpdftex.def 2026-06-17 v7.01r Hyperref driver for pdfTeX
 \Fld@listcount=\count334
 \c@bookmark@seq@number=\count335
-
-(C:\Users\LazyT\AppData\Local\Programs\MiKTeX\tex/latex/rerunfilecheck\rerunfil
-echeck.sty
+ (C:\Users\LazyT\AppData\Local\Programs\MiKTeX\tex/latex/rerunfilecheck\rerunfilecheck.sty
 Package: rerunfilecheck 2025-06-21 v1.11 Rerun checks for auxiliary files (HO)
-
-(C:\Users\LazyT\AppData\Local\Programs\MiKTeX\tex/generic/uniquecounter\uniquec
-ounter.sty
+ (C:\Users\LazyT\AppData\Local\Programs\MiKTeX\tex/generic/uniquecounter\uniquecounter.sty
 Package: uniquecounter 2019/12/15 v1.4 Provide unlimited unique counter (HO)
 )
-Package uniquecounter Info: New unique counter `rerunfilecheck' on input line 2
-84.
+Package uniquecounter Info: New unique counter `rerunfilecheck' on input line 284.
 )
 \Hy@SectionHShift=\skip67
-)
-(C:\Users\LazyT\AppData\Local\Programs\MiKTeX\tex/latex/l3backend\l3backend-pdf
-tex.def
+) (C:\Users\LazyT\AppData\Local\Programs\MiKTeX\tex/latex/l3backend\l3backend-pdftex.def
 File: l3backend-pdftex.def 2026-02-18 L3 backend support: PDF output (pdfTeX)
 \l__color_backend_stack_int=\count336
 ) (paper.aux)
@@ -525,8 +444,7 @@ LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 25.
 LaTeX Font Info:    ... okay on input line 25.
 
 -- Lines per column: 56 (exact).
-LaTeX Font Info:    Trying to load font information for T1+ptm on input line 25
-.
+LaTeX Font Info:    Trying to load font information for T1+ptm on input line 25.
 (C:\Users\LazyT\AppData\Local\Programs\MiKTeX\tex/latex/psnfss\t1ptm.fd
 File: t1ptm.fd 2001/06/04 font definitions for T1/ptm.
 )
@@ -534,9 +452,7 @@ File: t1ptm.fd 2001/06/04 font definitions for T1/ptm.
 LaTeX Font Warning: Font shape `T1/ptm/n/n' undefined
 (Font)              using `T1/ptm/m/n' instead on input line 25.
 
-
-(C:\Users\LazyT\AppData\Local\Programs\MiKTeX\tex/context/base/mkii\supp-pdf.mk
-ii
+(C:\Users\LazyT\AppData\Local\Programs\MiKTeX\tex/context/base/mkii\supp-pdf.mkii
 [Loading MPS to PDF converter (version 2006.09.02).]
 \scratchcounter=\count337
 \scratchdimen=\dimen277
@@ -549,15 +465,10 @@ ii
 \MPnumerator=\count341
 \makeMPintoPDFobject=\count342
 \everyMPtoPDFconversion=\toks28
-)
-(C:\Users\LazyT\AppData\Local\Programs\MiKTeX\tex/latex/epstopdf-pkg\epstopdf-b
-ase.sty
+) (C:\Users\LazyT\AppData\Local\Programs\MiKTeX\tex/latex/epstopdf-pkg\epstopdf-base.sty
 Package: epstopdf-base 2020-01-24 v2.11 Base part for package epstopdf
-Package epstopdf-base Info: Redefining graphics rule for `.eps' on input line 4
-85.
-
-(C:\Users\LazyT\AppData\Local\Programs\MiKTeX\tex/latex/00miktex\epstopdf-sys.c
-fg
+Package epstopdf-base Info: Redefining graphics rule for `.eps' on input line 485.
+ (C:\Users\LazyT\AppData\Local\Programs\MiKTeX\tex/latex/00miktex\epstopdf-sys.cfg
 File: epstopdf-sys.cfg 2021/03/18 v2.0 Configuration of epstopdf for MiKTeX
 ))
 Package caption Info: Begin \AtBeginDocument code.
@@ -568,10 +479,8 @@ Package hyperref Info: Link coloring OFF on input line 25.
 \@outlinefile=\write3
 \openout3 = `paper.out'.
 
-LaTeX Font Info:    Trying to load font information for T1+phv on input line 42
-.
-
-(C:\Users\LazyT\AppData\Local\Programs\MiKTeX\tex/latex/psnfss\t1phv.fd
+LaTeX Font Info:    Trying to load font information for T1+phv on input line 42.
+ (C:\Users\LazyT\AppData\Local\Programs\MiKTeX\tex/latex/psnfss\t1phv.fd
 File: t1phv.fd 2020/03/25 scalable font definitions for T1/phv.
 )
 
@@ -580,25 +489,17 @@ LaTeX Font Warning: Font shape `T1/phv/n/n' undefined
 
 LaTeX Font Info:    Calculating math sizes for size <9.9> on input line 53.
 LaTeX Font Info:    Trying to load font information for U+msa on input line 53.
-
 (C:\Users\LazyT\AppData\Local\Programs\MiKTeX\tex/latex/amsfonts\umsa.fd
 File: umsa.fd 2013/01/14 v3.01 AMS symbols A
 )
 LaTeX Font Info:    Trying to load font information for U+msb on input line 53.
-
-
-(C:\Users\LazyT\AppData\Local\Programs\MiKTeX\tex/latex/amsfonts\umsb.fd
+ (C:\Users\LazyT\AppData\Local\Programs\MiKTeX\tex/latex/amsfonts\umsb.fd
 File: umsb.fd 2013/01/14 v3.01 AMS symbols B
 )
 LaTeX Font Info:    Calculating math sizes for size <6.6> on input line 53.
 LaTeX Font Info:    Calculating math sizes for size <7.7> on input line 53.
 
 Underfull \vbox (badness 2409) has occurred while \output is active []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 63--64
-[]\T1/ptm/n/n/10 Despite these promises, build-ing and main-tain-ing
- []
 
 
 Underfull \vbox (badness 10000) has occurred while \output is active []
@@ -609,8 +510,7 @@ Package epstopdf Info: Source file: <logo.eps>
 (epstopdf)             Output file: <logo-eps-converted-to.pdf>
 (epstopdf)                    date: 2026-11-10 18:30:23
 (epstopdf)                    size: 6341 bytes
-(epstopdf)             Command: <miktex-epstopdf --outfile=logo-eps-converted-t
-o.pdf logo.eps>
+(epstopdf)             Command: <miktex-epstopdf --outfile=logo-eps-converted-to.pdf logo.eps>
 (epstopdf)             \includegraphics on input line 64.
 Package epstopdf Info: Output file is already uptodate.
 <logo-eps-converted-to.pdf, id=150, 138.5175pt x 100.375pt>
@@ -653,13 +553,12 @@ Package epstopdf Info: Source file: <logo.eps>
 (epstopdf)             Output file: <logo-eps-converted-to.pdf>
 (epstopdf)                    date: 2026-11-10 18:30:23
 (epstopdf)                    size: 6341 bytes
-(epstopdf)             Command: <miktex-epstopdf --outfile=logo-eps-converted-t
-o.pdf logo.eps>
-(epstopdf)             \includegraphics on input line 90.
+(epstopdf)             Command: <miktex-epstopdf --outfile=logo-eps-converted-to.pdf logo.eps>
+(epstopdf)             \includegraphics on input line 94.
 Package epstopdf Info: Output file is already uptodate.
 File: logo-eps-converted-to.pdf Graphic file (type pdf)
 <use logo-eps-converted-to.pdf>
-Package pdftex.def Info: logo-eps-converted-to.pdf  used on input line 90.
+Package pdftex.def Info: logo-eps-converted-to.pdf  used on input line 94.
 (pdftex.def)             Requested size: 24.11993pt x 17.47705pt.
 
 Overfull \hbox (505.12177pt too wide) has occurred while \output is active
@@ -685,13 +584,12 @@ Package epstopdf Info: Source file: <logo.eps>
 (epstopdf)             Output file: <logo-eps-converted-to.pdf>
 (epstopdf)                    date: 2026-11-10 18:30:23
 (epstopdf)                    size: 6341 bytes
-(epstopdf)             Command: <miktex-epstopdf --outfile=logo-eps-converted-t
-o.pdf logo.eps>
-(epstopdf)             \includegraphics on input line 111.
+(epstopdf)             Command: <miktex-epstopdf --outfile=logo-eps-converted-to.pdf logo.eps>
+(epstopdf)             \includegraphics on input line 115.
 Package epstopdf Info: Output file is already uptodate.
 File: logo-eps-converted-to.pdf Graphic file (type pdf)
 <use logo-eps-converted-to.pdf>
-Package pdftex.def Info: logo-eps-converted-to.pdf  used on input line 111.
+Package pdftex.def Info: logo-eps-converted-to.pdf  used on input line 115.
 (pdftex.def)             Requested size: 24.11993pt x 17.47705pt.
 
 Overfull \hbox (505.12177pt too wide) has occurred while \output is active
@@ -709,19 +607,17 @@ Underfull \hbox (badness 10000) has occurred while \output is active
  []
 
 [3]
-Underfull \hbox (badness 10000) in alignment at lines 132--132
+Underfull \hbox (badness 10000) in alignment at lines 136--136
 [][][][][][] 
  []
 
 
 
-pdfTeX warning: pdflatex.exe (file ./figures/Arquitetura.drawio.pdf): PDF inclu
-sion: found PDF version <1.7>, but at most version <1.5> allowed
-<figures/Arquitetura.drawio.pdf, id=342, 436.5108pt x 515.04419pt>
+pdfTeX warning: pdflatex (file ./figures/Arquitetura.drawio.pdf): PDF inclusion: found PDF version <1.7>, but at most version <1.5> allowed
+<figures/Arquitetura.drawio.pdf, id=343, 436.5108pt x 515.04419pt>
 File: figures/Arquitetura.drawio.pdf Graphic file (type pdf)
 <use figures/Arquitetura.drawio.pdf>
-Package pdftex.def Info: figures/Arquitetura.drawio.pdf  used on input line 181
-.
+Package pdftex.def Info: figures/Arquitetura.drawio.pdf  used on input line 185.
 (pdftex.def)             Requested size: 242.67355pt x 286.3323pt.
 Package epstopdf Info: Source file: <logo.eps>
 (epstopdf)                    date: 2026-11-10 18:30:23
@@ -729,13 +625,12 @@ Package epstopdf Info: Source file: <logo.eps>
 (epstopdf)             Output file: <logo-eps-converted-to.pdf>
 (epstopdf)                    date: 2026-11-10 18:30:23
 (epstopdf)                    size: 6341 bytes
-(epstopdf)             Command: <miktex-epstopdf --outfile=logo-eps-converted-t
-o.pdf logo.eps>
-(epstopdf)             \includegraphics on input line 189.
+(epstopdf)             Command: <miktex-epstopdf --outfile=logo-eps-converted-to.pdf logo.eps>
+(epstopdf)             \includegraphics on input line 193.
 Package epstopdf Info: Output file is already uptodate.
 File: logo-eps-converted-to.pdf Graphic file (type pdf)
 <use logo-eps-converted-to.pdf>
-Package pdftex.def Info: logo-eps-converted-to.pdf  used on input line 189.
+Package pdftex.def Info: logo-eps-converted-to.pdf  used on input line 193.
 (pdftex.def)             Requested size: 24.11993pt x 17.47705pt.
 
 Overfull \hbox (505.12177pt too wide) has occurred while \output is active
@@ -759,13 +654,12 @@ Package epstopdf Info: Source file: <logo.eps>
 (epstopdf)             Output file: <logo-eps-converted-to.pdf>
 (epstopdf)                    date: 2026-11-10 18:30:23
 (epstopdf)                    size: 6341 bytes
-(epstopdf)             Command: <miktex-epstopdf --outfile=logo-eps-converted-t
-o.pdf logo.eps>
-(epstopdf)             \includegraphics on input line 200.
+(epstopdf)             Command: <miktex-epstopdf --outfile=logo-eps-converted-to.pdf logo.eps>
+(epstopdf)             \includegraphics on input line 204.
 Package epstopdf Info: Output file is already uptodate.
 File: logo-eps-converted-to.pdf Graphic file (type pdf)
 <use logo-eps-converted-to.pdf>
-Package pdftex.def Info: logo-eps-converted-to.pdf  used on input line 200.
+Package pdftex.def Info: logo-eps-converted-to.pdf  used on input line 204.
 (pdftex.def)             Requested size: 24.11993pt x 17.47705pt.
 
 Overfull \hbox (505.12177pt too wide) has occurred while \output is active
@@ -784,16 +678,14 @@ Underfull \hbox (badness 10000) has occurred while \output is active
 
 [5 <./figures/Arquitetura.drawio.pdf>]
 
-pdfTeX warning: pdflatex.exe (file ./figures/Modelo de Dados.drawio.pdf): PDF i
-nclusion: found PDF version <1.7>, but at most version <1.5> allowed
+pdfTeX warning: pdflatex (file ./figures/Modelo de Dados.drawio.pdf): PDF inclusion: found PDF version <1.7>, but at most version <1.5> allowed
 <figures/Modelo de Dados.drawio.pdf, id=371, 788.9475pt x 475.7775pt>
 File: figures/Modelo de Dados.drawio.pdf Graphic file (type pdf)
 <use figures/Modelo de Dados.drawio.pdf>
-Package pdftex.def Info: figures/Modelo de Dados.drawio.pdf  used on input line
- 207.
+Package pdftex.def Info: figures/Modelo de Dados.drawio.pdf  used on input line 211.
 (pdftex.def)             Requested size: 464.71109pt x 280.24165pt.
 LaTeX Font Info:    Font shape `T1/phv/m/it' in size <7> not available
-(Font)              Font shape `T1/phv/m/sl' tried instead on input line 208.
+(Font)              Font shape `T1/phv/m/sl' tried instead on input line 212.
 
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
@@ -803,13 +695,12 @@ Package epstopdf Info: Source file: <logo.eps>
 (epstopdf)             Output file: <logo-eps-converted-to.pdf>
 (epstopdf)                    date: 2026-11-10 18:30:23
 (epstopdf)                    size: 6341 bytes
-(epstopdf)             Command: <miktex-epstopdf --outfile=logo-eps-converted-t
-o.pdf logo.eps>
-(epstopdf)             \includegraphics on input line 217.
+(epstopdf)             Command: <miktex-epstopdf --outfile=logo-eps-converted-to.pdf logo.eps>
+(epstopdf)             \includegraphics on input line 221.
 Package epstopdf Info: Output file is already uptodate.
 File: logo-eps-converted-to.pdf Graphic file (type pdf)
 <use logo-eps-converted-to.pdf>
-Package pdftex.def Info: logo-eps-converted-to.pdf  used on input line 217.
+Package pdftex.def Info: logo-eps-converted-to.pdf  used on input line 221.
 (pdftex.def)             Requested size: 24.11993pt x 17.47705pt.
 
 Overfull \hbox (505.12177pt too wide) has occurred while \output is active
@@ -827,52 +718,47 @@ Underfull \hbox (badness 10000) has occurred while \output is active
  []
 
 [6 <./figures/Modelo de Dados.drawio.pdf>]
-LaTeX Font Info:    Trying to load font information for T1+pcr on input line 23
-0.
-
-(C:\Users\LazyT\AppData\Local\Programs\MiKTeX\tex/latex/psnfss\t1pcr.fd
+LaTeX Font Info:    Trying to load font information for T1+pcr on input line 234.
+ (C:\Users\LazyT\AppData\Local\Programs\MiKTeX\tex/latex/psnfss\t1pcr.fd
 File: t1pcr.fd 2001/06/04 font definitions for T1/pcr.
 )
 
 LaTeX Font Warning: Font shape `T1/pcr/n/n' undefined
-(Font)              using `T1/pcr/m/n' instead on input line 230.
+(Font)              using `T1/pcr/m/n' instead on input line 234.
 
 
 
-pdfTeX warning: pdflatex.exe (file ./figures/Implementacao_paper.drawio.pdf): P
-DF inclusion: found PDF version <1.7>, but at most version <1.5> allowed
+pdfTeX warning: pdflatex (file ./figures/Implementacao_paper.drawio.pdf): PDF inclusion: found PDF version <1.7>, but at most version <1.5> allowed
 <figures/Implementacao_paper.drawio.pdf, id=394, 733.78137pt x 1212.44962pt>
 File: figures/Implementacao_paper.drawio.pdf Graphic file (type pdf)
 <use figures/Implementacao_paper.drawio.pdf>
-Package pdftex.def Info: figures/Implementacao_paper.drawio.pdf  used on input 
-line 234.
+Package pdftex.def Info: figures/Implementacao_paper.drawio.pdf  used on input line 238.
 (pdftex.def)             Requested size: 242.67355pt x 400.97913pt.
 <figures/fms_conveyor_sensors_closeup.jpg, id=396, 2037.86343pt x 2037.86343pt>
-
 File: figures/fms_conveyor_sensors_closeup.jpg Graphic file (type jpg)
 <use figures/fms_conveyor_sensors_closeup.jpg>
-Package pdftex.def Info: figures/fms_conveyor_sensors_closeup.jpg  used on inpu
-t line 250.
+Package pdftex.def Info: figures/fms_conveyor_sensors_closeup.jpg  used on input line 254.
 (pdftex.def)             Requested size: 96.73732pt x 96.73732pt.
 <figures/blender_kLfhitpziL.png, id=397, 603.75563pt x 603.75563pt>
 File: figures/blender_kLfhitpziL.png Graphic file (type png)
 <use figures/blender_kLfhitpziL.png>
-Package pdftex.def Info: figures/blender_kLfhitpziL.png  used on input line 253
-.
+Package pdftex.def Info: figures/blender_kLfhitpziL.png  used on input line 257.
 (pdftex.def)             Requested size: 96.73184pt x 96.73184pt.
+
+Underfull \vbox (badness 6842) has occurred while \output is active []
+
 Package epstopdf Info: Source file: <logo.eps>
 (epstopdf)                    date: 2026-11-10 18:30:23
 (epstopdf)                    size: 90907 bytes
 (epstopdf)             Output file: <logo-eps-converted-to.pdf>
 (epstopdf)                    date: 2026-11-10 18:30:23
 (epstopdf)                    size: 6341 bytes
-(epstopdf)             Command: <miktex-epstopdf --outfile=logo-eps-converted-t
-o.pdf logo.eps>
-(epstopdf)             \includegraphics on input line 256.
+(epstopdf)             Command: <miktex-epstopdf --outfile=logo-eps-converted-to.pdf logo.eps>
+(epstopdf)             \includegraphics on input line 266.
 Package epstopdf Info: Output file is already uptodate.
 File: logo-eps-converted-to.pdf Graphic file (type pdf)
 <use logo-eps-converted-to.pdf>
-Package pdftex.def Info: logo-eps-converted-to.pdf  used on input line 256.
+Package pdftex.def Info: logo-eps-converted-to.pdf  used on input line 266.
 (pdftex.def)             Requested size: 24.11993pt x 17.47705pt.
 
 Overfull \hbox (505.12177pt too wide) has occurred while \output is active
@@ -893,35 +779,68 @@ Underfull \hbox (badness 10000) has occurred while \output is active
 <figures/paper_l1_wizard_crop.png, id=418, 1565.85pt x 988.69376pt>
 File: figures/paper_l1_wizard_crop.png Graphic file (type png)
 <use figures/paper_l1_wizard_crop.png>
-Package pdftex.def Info: figures/paper_l1_wizard_crop.png  used on input line 2
-67.
+Package pdftex.def Info: figures/paper_l1_wizard_crop.png  used on input line 271.
 (pdftex.def)             Requested size: 225.3102pt x 142.26378pt.
 <figures/paper_l1_sensors_crop.png, id=419, 461.725pt x 507.8975pt>
 File: figures/paper_l1_sensors_crop.png Graphic file (type png)
 <use figures/paper_l1_sensors_crop.png>
-Package pdftex.def Info: figures/paper_l1_sensors_crop.png  used on input line 
-270.
+Package pdftex.def Info: figures/paper_l1_sensors_crop.png  used on input line 274.
 (pdftex.def)             Requested size: 129.33144pt x 142.26378pt.
 <figures/paper_l1_actuators_crop.png, id=420, 445.665pt x 455.7025pt>
 File: figures/paper_l1_actuators_crop.png Graphic file (type png)
 <use figures/paper_l1_actuators_crop.png>
-Package pdftex.def Info: figures/paper_l1_actuators_crop.png  used on input lin
-e 273.
+Package pdftex.def Info: figures/paper_l1_actuators_crop.png  used on input line 277.
 (pdftex.def)             Requested size: 139.13396pt x 142.26378pt.
 <figures/paper_l1_rules_crop.png, id=421, 1475.5125pt x 341.275pt>
 File: figures/paper_l1_rules_crop.png Graphic file (type png)
 <use figures/paper_l1_rules_crop.png>
-Package pdftex.def Info: figures/paper_l1_rules_crop.png  used on input line 27
-7.
+Package pdftex.def Info: figures/paper_l1_rules_crop.png  used on input line 281.
 (pdftex.def)             Requested size: 505.12177pt x 116.82869pt.
-<figures/sequence_layer1_paper.pdf, id=427, 263.22038pt x 408.4871pt>
+
+Underfull \vbox (badness 1838) has occurred while \output is active []
+
+
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+Package epstopdf Info: Source file: <logo.eps>
+(epstopdf)                    date: 2026-11-10 18:30:23
+(epstopdf)                    size: 90907 bytes
+(epstopdf)             Output file: <logo-eps-converted-to.pdf>
+(epstopdf)                    date: 2026-11-10 18:30:23
+(epstopdf)                    size: 6341 bytes
+(epstopdf)             Command: <miktex-epstopdf --outfile=logo-eps-converted-to.pdf logo.eps>
+(epstopdf)             \includegraphics on input line 289.
+Package epstopdf Info: Output file is already uptodate.
+File: logo-eps-converted-to.pdf Graphic file (type pdf)
+<use logo-eps-converted-to.pdf>
+Package pdftex.def Info: logo-eps-converted-to.pdf  used on input line 289.
+(pdftex.def)             Requested size: 24.11993pt x 17.47705pt.
+
+Overfull \hbox (505.12177pt too wide) has occurred while \output is active
+[]
+ []
+
+
+Overfull \hbox (505.12177pt too wide) has occurred while \output is active
+[]
+ []
+
+
+Underfull \hbox (badness 10000) has occurred while \output is active
+[]
+ []
+
+[8 <./figures/fms_conveyor_sensors_closeup.jpg> <./figures/blender_kLfhitpziL.png> <./figures/paper_l1_wizard_crop.png (PNG copy)> <./figures/paper_l1_sensors_crop.png (PNG copy)> <./figures/paper_l1_actuators_crop.png (PNG copy)> <./figures/paper_l1_rules_crop.png (PNG copy)>]
+<figures/sequence_layer1_paper.pdf, id=442, 263.22038pt x 408.4871pt>
 File: figures/sequence_layer1_paper.pdf Graphic file (type pdf)
 <use figures/sequence_layer1_paper.pdf>
-Package pdftex.def Info: figures/sequence_layer1_paper.pdf  used on input line 
-288.
+Package pdftex.def Info: figures/sequence_layer1_paper.pdf  used on input line 292.
 (pdftex.def)             Requested size: 242.67355pt x 376.59805pt.
 
-Underfull \hbox (badness 3679) in paragraph at lines 296--297
+Underfull \vbox (badness 1320) has occurred while \output is active []
+
+
+Underfull \hbox (badness 3679) in paragraph at lines 300--301
 \T1/ptm/n/n/10 Layer 2 is the Eclipse BaSyx v2 stack or-ches-trated
  []
 
@@ -931,13 +850,12 @@ Package epstopdf Info: Source file: <logo.eps>
 (epstopdf)             Output file: <logo-eps-converted-to.pdf>
 (epstopdf)                    date: 2026-11-10 18:30:23
 (epstopdf)                    size: 6341 bytes
-(epstopdf)             Command: <miktex-epstopdf --outfile=logo-eps-converted-t
-o.pdf logo.eps>
-(epstopdf)             \includegraphics on input line 304.
+(epstopdf)             Command: <miktex-epstopdf --outfile=logo-eps-converted-to.pdf logo.eps>
+(epstopdf)             \includegraphics on input line 310.
 Package epstopdf Info: Output file is already uptodate.
 File: logo-eps-converted-to.pdf Graphic file (type pdf)
 <use logo-eps-converted-to.pdf>
-Package pdftex.def Info: logo-eps-converted-to.pdf  used on input line 304.
+Package pdftex.def Info: logo-eps-converted-to.pdf  used on input line 310.
 (pdftex.def)             Requested size: 24.11993pt x 17.47705pt.
 
 Overfull \hbox (505.12177pt too wide) has occurred while \output is active
@@ -954,63 +872,27 @@ Underfull \hbox (badness 10000) has occurred while \output is active
 []
  []
 
-[8 <./figures/fms_conveyor_sensors_closeup.jpg> <./figures/blender_kLfhitpziL.p
-ng>]
-Underfull \vbox (badness 10000) has occurred while \output is active []
-
-
-Underfull \vbox (badness 10000) has occurred while \output is active []
-
-Package epstopdf Info: Source file: <logo.eps>
-(epstopdf)                    date: 2026-11-10 18:30:23
-(epstopdf)                    size: 90907 bytes
-(epstopdf)             Output file: <logo-eps-converted-to.pdf>
-(epstopdf)                    date: 2026-11-10 18:30:23
-(epstopdf)                    size: 6341 bytes
-(epstopdf)             Command: <miktex-epstopdf --outfile=logo-eps-converted-t
-o.pdf logo.eps>
-(epstopdf)             \includegraphics on input line 308.
-Package epstopdf Info: Output file is already uptodate.
-File: logo-eps-converted-to.pdf Graphic file (type pdf)
-<use logo-eps-converted-to.pdf>
-Package pdftex.def Info: logo-eps-converted-to.pdf  used on input line 308.
-(pdftex.def)             Requested size: 24.11993pt x 17.47705pt.
-
-Overfull \hbox (505.12177pt too wide) has occurred while \output is active
-[]
- []
-
-
-Overfull \hbox (505.12177pt too wide) has occurred while \output is active
-[]
- []
-
-
-Underfull \hbox (badness 10000) has occurred while \output is active
-[]
- []
-
-[9 <./figures/paper_l1_wizard_crop.png (PNG copy)> <./figures/paper_l1_sensors_
-crop.png (PNG copy)> <./figures/paper_l1_actuators_crop.png (PNG copy)> <./figu
-res/paper_l1_rules_crop.png (PNG copy)>]
-<figures/fms_pilot_bench.jpg, id=452, 581.92406pt x 581.92406pt>
+[9 <./figures/sequence_layer1_paper.pdf>]
+<figures/fms_pilot_bench.jpg, id=465, 581.92406pt x 581.92406pt>
 File: figures/fms_pilot_bench.jpg Graphic file (type jpg)
 <use figures/fms_pilot_bench.jpg>
-Package pdftex.def Info: figures/fms_pilot_bench.jpg  used on input line 318.
+Package pdftex.def Info: figures/fms_pilot_bench.jpg  used on input line 322.
 (pdftex.def)             Requested size: 206.27399pt x 206.26926pt.
+
+Underfull \vbox (badness 1005) has occurred while \output is active []
+
 Package epstopdf Info: Source file: <logo.eps>
 (epstopdf)                    date: 2026-11-10 18:30:23
 (epstopdf)                    size: 90907 bytes
 (epstopdf)             Output file: <logo-eps-converted-to.pdf>
 (epstopdf)                    date: 2026-11-10 18:30:23
 (epstopdf)                    size: 6341 bytes
-(epstopdf)             Command: <miktex-epstopdf --outfile=logo-eps-converted-t
-o.pdf logo.eps>
-(epstopdf)             \includegraphics on input line 324.
+(epstopdf)             Command: <miktex-epstopdf --outfile=logo-eps-converted-to.pdf logo.eps>
+(epstopdf)             \includegraphics on input line 328.
 Package epstopdf Info: Output file is already uptodate.
 File: logo-eps-converted-to.pdf Graphic file (type pdf)
 <use logo-eps-converted-to.pdf>
-Package pdftex.def Info: logo-eps-converted-to.pdf  used on input line 324.
+Package pdftex.def Info: logo-eps-converted-to.pdf  used on input line 328.
 (pdftex.def)             Requested size: 24.11993pt x 17.47705pt.
 
 Overfull \hbox (505.12177pt too wide) has occurred while \output is active
@@ -1027,13 +909,11 @@ Underfull \hbox (badness 10000) has occurred while \output is active
 []
  []
 
-[10 <./figures/sequence_layer1_paper.pdf> <./figures/fms_pilot_bench.jpg (PNG c
-opy)>]
+[10 <./figures/fms_pilot_bench.jpg (PNG copy)>]
 <figures/5-unity_annotated.png, id=476, 1371.1225pt x 914.41624pt>
 File: figures/5-unity_annotated.png Graphic file (type png)
 <use figures/5-unity_annotated.png>
-Package pdftex.def Info: figures/5-unity_annotated.png  used on input line 341.
-
+Package pdftex.def Info: figures/5-unity_annotated.png  used on input line 345.
 (pdftex.def)             Requested size: 242.67355pt x 161.83911pt.
 Package epstopdf Info: Source file: <logo.eps>
 (epstopdf)                    date: 2026-11-10 18:30:23
@@ -1041,13 +921,12 @@ Package epstopdf Info: Source file: <logo.eps>
 (epstopdf)             Output file: <logo-eps-converted-to.pdf>
 (epstopdf)                    date: 2026-11-10 18:30:23
 (epstopdf)                    size: 6341 bytes
-(epstopdf)             Command: <miktex-epstopdf --outfile=logo-eps-converted-t
-o.pdf logo.eps>
-(epstopdf)             \includegraphics on input line 371.
+(epstopdf)             Command: <miktex-epstopdf --outfile=logo-eps-converted-to.pdf logo.eps>
+(epstopdf)             \includegraphics on input line 376.
 Package epstopdf Info: Output file is already uptodate.
 File: logo-eps-converted-to.pdf Graphic file (type pdf)
 <use logo-eps-converted-to.pdf>
-Package pdftex.def Info: logo-eps-converted-to.pdf  used on input line 371.
+Package pdftex.def Info: logo-eps-converted-to.pdf  used on input line 376.
 (pdftex.def)             Requested size: 24.11993pt x 17.47705pt.
 
 Overfull \hbox (505.12177pt too wide) has occurred while \output is active
@@ -1065,35 +944,37 @@ Underfull \hbox (badness 10000) has occurred while \output is active
  []
 
 [11 <./figures/5-unity_annotated.png (PNG copy)>]
-Underfull \hbox (badness 10000) in paragraph at lines 413--414
-\T1/ptm/n/n/10 A para-met-ric bench-mark was ex-e-cuted for $\OML/cmm/m/it/10 N
- \OMS/cmsy/m/n/10 2
+Underfull \hbox (badness 10000) in paragraph at lines 419--420
+\T1/ptm/n/n/10 A para-met-ric bench-mark was ex-e-cuted for $\OML/cmm/m/it/10 N \OMS/cmsy/m/n/10 2
  []
 
 <figures/paper_eval_startup.pdf, id=488, 237.20589pt x 216.1676pt>
 File: figures/paper_eval_startup.pdf Graphic file (type pdf)
 <use figures/paper_eval_startup.pdf>
-Package pdftex.def Info: figures/paper_eval_startup.pdf  used on input line 440
-.
+Package pdftex.def Info: figures/paper_eval_startup.pdf  used on input line 446.
 (pdftex.def)             Requested size: 242.45628pt x 220.9531pt.
 <figures/paper_eval_fps.pdf, id=489, 255.91734pt x 172.8056pt>
 File: figures/paper_eval_fps.pdf Graphic file (type pdf)
 <use figures/paper_eval_fps.pdf>
-Package pdftex.def Info: figures/paper_eval_fps.pdf  used on input line 443.
+Package pdftex.def Info: figures/paper_eval_fps.pdf  used on input line 449.
 (pdftex.def)             Requested size: 242.45628pt x 163.72139pt.
+
+Underfull \hbox (badness 3000) in paragraph at lines 454--455
+[]\T1/ptm/n/n/10 Startup time grows mod-er-ately up to 250 mod-ules
+ []
+
 Package epstopdf Info: Source file: <logo.eps>
 (epstopdf)                    date: 2026-11-10 18:30:23
 (epstopdf)                    size: 90907 bytes
 (epstopdf)             Output file: <logo-eps-converted-to.pdf>
 (epstopdf)                    date: 2026-11-10 18:30:23
 (epstopdf)                    size: 6341 bytes
-(epstopdf)             Command: <miktex-epstopdf --outfile=logo-eps-converted-t
-o.pdf logo.eps>
-(epstopdf)             \includegraphics on input line 453.
+(epstopdf)             Command: <miktex-epstopdf --outfile=logo-eps-converted-to.pdf logo.eps>
+(epstopdf)             \includegraphics on input line 467.
 Package epstopdf Info: Output file is already uptodate.
 File: logo-eps-converted-to.pdf Graphic file (type pdf)
 <use logo-eps-converted-to.pdf>
-Package pdftex.def Info: logo-eps-converted-to.pdf  used on input line 453.
+Package pdftex.def Info: logo-eps-converted-to.pdf  used on input line 467.
 (pdftex.def)             Requested size: 24.11993pt x 17.47705pt.
 
 Overfull \hbox (505.12177pt too wide) has occurred while \output is active
@@ -1111,11 +992,6 @@ Underfull \hbox (badness 10000) has occurred while \output is active
  []
 
 [12]
-Underfull \hbox (badness 1810) in paragraph at lines 467--468
-[]\T1/ptm/n/n/10 Beyond these lim-i-ta-tions, the frame-work tar-gets dis-
- []
-
-
 Underfull \vbox (badness 1546) has occurred while \output is active []
 
 Package epstopdf Info: Source file: <logo.eps>
@@ -1124,13 +1000,12 @@ Package epstopdf Info: Source file: <logo.eps>
 (epstopdf)             Output file: <logo-eps-converted-to.pdf>
 (epstopdf)                    date: 2026-11-10 18:30:23
 (epstopdf)                    size: 6341 bytes
-(epstopdf)             Command: <miktex-epstopdf --outfile=logo-eps-converted-t
-o.pdf logo.eps>
-(epstopdf)             \includegraphics on input line 475.
+(epstopdf)             Command: <miktex-epstopdf --outfile=logo-eps-converted-to.pdf logo.eps>
+(epstopdf)             \includegraphics on input line 481.
 Package epstopdf Info: Output file is already uptodate.
 File: logo-eps-converted-to.pdf Graphic file (type pdf)
 <use logo-eps-converted-to.pdf>
-Package pdftex.def Info: logo-eps-converted-to.pdf  used on input line 475.
+Package pdftex.def Info: logo-eps-converted-to.pdf  used on input line 481.
 (pdftex.def)             Requested size: 24.11993pt x 17.47705pt.
 
 Overfull \hbox (505.12177pt too wide) has occurred while \output is active
@@ -1147,46 +1022,39 @@ Underfull \hbox (badness 10000) has occurred while \output is active
 []
  []
 
-[13 <./figures/paper_eval_startup.pdf> <./figures/paper_eval_fps.pdf>]
-(paper.bbl
+[13 <./figures/paper_eval_startup.pdf> <./figures/paper_eval_fps.pdf>] (paper.bbl
 
 LaTeX Font Warning: Font shape `T1/ptm/n/it' undefined
 (Font)              using `T1/ptm/n/n' instead on input line 26.
 
 
 Underfull \hbox (badness 2644) in paragraph at lines 43--47
-[]\T1/ptm/n/it/7.61 B. A. Talkhes-tani, T. Jung, B. Lin-de-mann, N. Sahlab, N. 
-Jazdi,
+[]\T1/ptm/n/it/7.61 B. A. Talkhes-tani, T. Jung, B. Lin-de-mann, N. Sahlab, N. Jazdi,
  []
 
 
 Underfull \hbox (badness 3568) in paragraph at lines 65--71
-\T1/ptm/n/it/7.61 In-ter-na-tional Con-fer-ence on Elec-tri-cal, Com-puter, Com
--mu-ni-ca-tions
+\T1/ptm/n/it/7.61 In-ter-na-tional Con-fer-ence on Elec-tri-cal, Com-puter, Com-mu-ni-ca-tions
  []
 
 
 Underfull \hbox (badness 2941) in paragraph at lines 105--110
-\T1/ptm/n/it/7.61 dus-try 4.0 as-set ad-min-is-tra-tion shells with data from e
-n-gi-neer-ing
+\T1/ptm/n/it/7.61 dus-try 4.0 as-set ad-min-is-tra-tion shells with data from en-gi-neer-ing
  []
 
 
 Underfull \hbox (badness 2617) in paragraph at lines 105--110
-\T1/ptm/n/it/7.61 data lo-gis-tics,'' IEEE In-ter-na-tional Con-fer-ence on Eme
-rg-ing Tech-
+\T1/ptm/n/it/7.61 data lo-gis-tics,'' IEEE In-ter-na-tional Con-fer-ence on Emerg-ing Tech-
  []
 
 
 Underfull \hbox (badness 4531) in paragraph at lines 163--167
-\T1/ptm/n/it/7.61 opc ua, and aml,'' In-ter-na-tional Con-fer-ence on Elec-tri-
-cal, Com-
+\T1/ptm/n/it/7.61 opc ua, and aml,'' In-ter-na-tional Con-fer-ence on Elec-tri-cal, Com-
  []
 
 
 Underfull \hbox (badness 1642) in paragraph at lines 163--167
-\T1/ptm/n/it/7.61 puter, and En-ergy Tech-nolo-gies, ICE-CET 2024, DOI 10.1109/
-ICE-
+\T1/ptm/n/it/7.61 puter, and En-ergy Tech-nolo-gies, ICE-CET 2024, DOI 10.1109/ICE-
  []
 
 Package epstopdf Info: Source file: <logo.eps>
@@ -1195,13 +1063,12 @@ Package epstopdf Info: Source file: <logo.eps>
 (epstopdf)             Output file: <logo-eps-converted-to.pdf>
 (epstopdf)                    date: 2026-11-10 18:30:23
 (epstopdf)                    size: 6341 bytes
-(epstopdf)             Command: <miktex-epstopdf --outfile=logo-eps-converted-t
-o.pdf logo.eps>
-(epstopdf)             \includegraphics on input line 180.
+(epstopdf)             Command: <miktex-epstopdf --outfile=logo-eps-converted-to.pdf logo.eps>
+(epstopdf)             \includegraphics on input line 186.
 Package epstopdf Info: Output file is already uptodate.
 File: logo-eps-converted-to.pdf Graphic file (type pdf)
 <use logo-eps-converted-to.pdf>
-Package pdftex.def Info: logo-eps-converted-to.pdf  used on input line 180.
+Package pdftex.def Info: logo-eps-converted-to.pdf  used on input line 186.
 (pdftex.def)             Requested size: 24.11993pt x 17.47705pt.
 
 Overfull \hbox (505.12177pt too wide) has occurred while \output is active
@@ -1220,67 +1087,69 @@ Underfull \hbox (badness 10000) has occurred while \output is active
 
 [14]
 Underfull \hbox (badness 3601) in paragraph at lines 202--206
-[]\T1/ptm/m/n/7.61 M. Pa-j-pach, P. Dra-hos, R. Pribis, and E. Kucera, ``Educat
-ional-
+[]\T1/ptm/m/n/7.61 M. Pa-j-pach, P. Dra-hos, R. Pribis, and E. Kucera, ``Educational-
  []
 
 
 Underfull \hbox (badness 1668) in paragraph at lines 238--243
-\T1/ptm/m/n/7.61 er-a-tion of sim-u-la-tion mod-els for dig-i-tal twins from st
-ate-of-the-art
+\T1/ptm/m/n/7.61 er-a-tion of sim-u-la-tion mod-els for dig-i-tal twins from state-of-the-art
  []
 
 LaTeX Font Info:    Calculating math sizes for size <7.61> on input line 280.
 )
 
 Package hyperref Warning: The anchor of a bookmark and its parent's must not
-(hyperref)                be the same. Added a new anchor on input line 483.
+(hyperref)                be the same. Added a new anchor on input line 489.
 
 <figures/gouve.jpg, id=554, 178.266pt x 222.8325pt>
 File: figures/gouve.jpg Graphic file (type jpg)
 <use figures/gouve.jpg>
-Package pdftex.def Info: figures/gouve.jpg  used on input line 483.
+Package pdftex.def Info: figures/gouve.jpg  used on input line 489.
 (pdftex.def)             Requested size: 72.27077pt x 90.33847pt.
 File: figures/gouve.jpg Graphic file (type jpg)
 <use figures/gouve.jpg>
-Package pdftex.def Info: figures/gouve.jpg  used on input line 483.
+Package pdftex.def Info: figures/gouve.jpg  used on input line 489.
 (pdftex.def)             Requested size: 72.27077pt x 90.33847pt.
 
-Underfull \hbox (badness 1910) in paragraph at lines 483--485
+Underfull \hbox (badness 1910) in paragraph at lines 489--491
 []\T1/phv/m/n/8 TIAGO GOU-VEIA \T1/ptm/n/n/8 is cur-rently pur-su-ing the
  []
 
 <figures/freit.jpg, id=557, 60.7068pt x 75.8835pt>
 File: figures/freit.jpg Graphic file (type jpg)
 <use figures/freit.jpg>
-Package pdftex.def Info: figures/freit.jpg  used on input line 487.
+Package pdftex.def Info: figures/freit.jpg  used on input line 493.
 (pdftex.def)             Requested size: 72.26974pt x 90.3372pt.
 File: figures/freit.jpg Graphic file (type jpg)
 <use figures/freit.jpg>
-Package pdftex.def Info: figures/freit.jpg  used on input line 487.
+Package pdftex.def Info: figures/freit.jpg  used on input line 493.
 (pdftex.def)             Requested size: 72.26974pt x 90.3372pt.
 <figures/rocha.jpg, id=560, 178.266pt x 222.8325pt>
 File: figures/rocha.jpg Graphic file (type jpg)
 <use figures/rocha.jpg>
-Package pdftex.def Info: figures/rocha.jpg  used on input line 491.
+Package pdftex.def Info: figures/rocha.jpg  used on input line 497.
 (pdftex.def)             Requested size: 72.27077pt x 90.33847pt.
 File: figures/rocha.jpg Graphic file (type jpg)
 <use figures/rocha.jpg>
-Package pdftex.def Info: figures/rocha.jpg  used on input line 491.
+Package pdftex.def Info: figures/rocha.jpg  used on input line 497.
 (pdftex.def)             Requested size: 72.27077pt x 90.33847pt.
+
+Underfull \hbox (badness 1708) in paragraph at lines 497--499
+\T1/ptm/n/n/8 IEEE) re-ceived the M.Sc. and Ph.D. de-grees
+ []
+
 Package epstopdf Info: Source file: <logo.eps>
 (epstopdf)                    date: 2026-11-10 18:30:23
 (epstopdf)                    size: 90907 bytes
 (epstopdf)             Output file: <logo-eps-converted-to.pdf>
 (epstopdf)                    date: 2026-11-10 18:30:23
 (epstopdf)                    size: 6341 bytes
-(epstopdf)             Command: <miktex-epstopdf --outfile=logo-eps-converted-t
-o.pdf logo.eps>
-(epstopdf)             \includegraphics on input line 497.
+(epstopdf)             Command: <miktex-epstopdf --outfile=logo-eps-converted-to.pdf logo.eps>
+(epstopdf)             \includegraphics on input line 503.
 Package epstopdf Info: Output file is already uptodate.
 File: logo-eps-converted-to.pdf Graphic file (type pdf)
 <use logo-eps-converted-to.pdf>
-Package pdftex.def Info: logo-eps-converted-to.pdf  used on input line 497.
+Package pdftex.def Info: logo-eps-converted-to.pdf  used on input line 503.
 (pdftex.def)             Requested size: 24.11993pt x 17.47705pt.
 
 Overfull \hbox (505.12177pt too wide) has occurred while \output is active
@@ -1297,8 +1166,7 @@ Underfull \hbox (badness 10000) has occurred while \output is active
 []
  []
 
-[15 <./figures/gouve.jpg> <./figures/freit.jpg> <./figures/rocha.jpg>]
-(paper.aux)
+[15 <./figures/gouve.jpg> <./figures/freit.jpg> <./figures/rocha.jpg>] (paper.aux)
  ***********
 LaTeX2e <2026-06-01>
 L3 programming layer <2026-06-18>
@@ -1311,38 +1179,18 @@ Package rerunfilecheck Info: File `paper.out' has not changed.
 (rerunfilecheck)             Checksum: DFDC7A26DE8F1121E0F8B48A6AC6DD33;6781.
  ) 
 Here is how much of TeX's memory you used:
- 13142 strings out of 467510
- 213309 string characters out of 5408794
- 649402 words of memory out of 5000000
- 42061 multiletter control sequences out of 15000+600000
- 728281 words of font info for 185 fonts, out of 8000000 for 9000
+ 13147 strings out of 467510
+ 213478 string characters out of 5408794
+ 649401 words of memory out of 5000000
+ 42063 multiletter control sequences out of 15000+600000
+ 729440 words of font info for 186 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 74i,13n,117p,2321b,634s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 74i,12n,117p,2355b,636s stack positions out of 10000i,1000n,20000p,200000b,200000s
 
-pdfTeX warning (dest): name{section*.1} has been referenced but does not exist,
- replaced by a fixed one
+pdfTeX warning (dest): name{section*.1} has been referenced but does not exist, replaced by a fixed one
 
-<C:/Users/LazyT/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cm
-mi10.pfb><C:/Users/LazyT/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfo
-nts/cm/cmmi7.pfb><C:/Users/LazyT/AppData/Local/Programs/MiKTeX/fonts/type1/publ
-ic/amsfonts/cm/cmmi8.pfb><C:/Users/LazyT/AppData/Local/Programs/MiKTeX/fonts/ty
-pe1/public/amsfonts/cm/cmr10.pfb><C:/Users/LazyT/AppData/Local/Programs/MiKTeX/
-fonts/type1/public/amsfonts/cm/cmr8.pfb><C:/Users/LazyT/AppData/Local/Programs/
-MiKTeX/fonts/type1/public/amsfonts/cm/cmsy10.pfb><C:/Users/LazyT/AppData/Local/
-Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy5.pfb><C:/Users/LazyT/AppDat
-a/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy6.pfb><C:/Users/Lazy
-T/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy7.pfb><C:/Us
-ers/LazyT/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy8.pf
-b><C:/Users/LazyT/AppData/Local/Programs/MiKTeX/fonts/type1/urw/courier/ucrr8a.
-pfb><C:/Users/LazyT/AppData/Local/Programs/MiKTeX/fonts/type1/urw/helvetic/uhvb
-8a.pfb><C:/Users/LazyT/AppData/Local/Programs/MiKTeX/fonts/type1/urw/helvetic/u
-hvbo8a.pfb><C:/Users/LazyT/AppData/Local/Programs/MiKTeX/fonts/type1/urw/helvet
-ic/uhvr8a.pfb><C:/Users/LazyT/AppData/Local/Programs/MiKTeX/fonts/type1/urw/hel
-vetic/uhvro8a.pfb><C:/Users/LazyT/AppData/Local/Programs/MiKTeX/fonts/type1/urw
-/times/utmb8a.pfb><C:/Users/LazyT/AppData/Local/Programs/MiKTeX/fonts/type1/urw
-/times/utmr8a.pfb><C:/Users/LazyT/AppData/Local/Programs/MiKTeX/fonts/type1/urw
-/times/utmri8a.pfb>
-Output written on paper.pdf (15 pages, 4729848 bytes).
+<C:/Users/LazyT/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmmi10.pfb><C:/Users/LazyT/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmmi7.pfb><C:/Users/LazyT/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmmi8.pfb><C:/Users/LazyT/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmr10.pfb><C:/Users/LazyT/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmr8.pfb><C:/Users/LazyT/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy10.pfb><C:/Users/LazyT/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy5.pfb><C:/Users/LazyT/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy6.pfb><C:/Users/LazyT/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy7.pfb><C:/Users/LazyT/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy8.pfb><C:/Users/LazyT/AppData/Local/Programs/MiKTeX/fonts/type1/urw/courier/ucrr8a.pfb><C:/Users/LazyT/AppData/Local/Programs/MiKTeX/fonts/type1/urw/helvetic/uhvb8a.pfb><C:/Users/LazyT/AppData/Local/Programs/MiKTeX/fonts/type1/urw/helvetic/uhvbo8a.pfb><C:/Users/LazyT/AppData/Local/Programs/MiKTeX/fonts/type1/urw/helvetic/uhvr8a.pfb><C:/Users/LazyT/AppData/Local/Programs/MiKTeX/fonts/type1/urw/helvetic/uhvro8a.pfb><C:/Users/LazyT/AppData/Local/Programs/MiKTeX/fonts/type1/urw/times/utmb8a.pfb><C:/Users/LazyT/AppData/Local/Programs/MiKTeX/fonts/type1/urw/times/utmr8a.pfb><C:/Users/LazyT/AppData/Local/Programs/MiKTeX/fonts/type1/urw/times/utmri8a.pfb>
+Output written on paper.pdf (15 pages, 4729812 bytes).
 PDF statistics:
  671 PDF objects out of 1000 (max. 8388607)
  112 named destinations out of 1000 (max. 500000)
