@@ -66,19 +66,19 @@
   - **IDTA 02075 *Factory Automation Data for Plant Planning*, v1.0, 10/06/2026**: o template mais recente sobre dados de fábrica, baseado em AutomationML e focado nas instalações técnicas e na nave (tubagens, válvulas, sensores, pontos de transferência). Diz explicitamente: *"Real-time sensor data and operational telemetry deliberately remain outside the scope of application in order to focus on static, preconfigured planning data."*
   - **Johne et al. 2026, *Machines* 14(12):1446 (TU Dresden, 3/12/2026)**: levantamento do catálogo IDTA (jan/2026, reverificado em jul/2026) que encontrou *"no dedicated template for serial manipulators or their kinematic chains"*, e por isso propõem um. (Só li diretamente o abstract e esta frase; o resto vem de um resumo, confirma antes de citar pormenores.)
   - Cuidado com o **02005 v1.1**: uma fonte secundária diz que os metadados incluem modelos cinemáticos. Continua a ser um contentor de FMU (caixa preta); é esse o argumento.
-- **Frase:** "Mesmo em 2026 o catálogo continua sem isto. O 02075, de junho, deixa explicitamente de fora a telemetria em tempo real, e um levantamento de julho de 2026 da TU Dresden confirma que não há template para cadeias cinemáticas, tanto que eles propõem um. O meu trabalho vai no mesmo sentido. Como trabalho futuro, migro o que já está coberto (3D → 02026, interfaces → AID/AIMC, identidade → Nameplate) e proponho à IDTA o que falta." → slide 29.
+- **Frase:** "Mesmo em 2026 o catálogo continua sem isto. O 02075, de junho, deixa explicitamente de fora a telemetria em tempo real, e um levantamento de julho de 2026 da TU Dresden confirma que não há template para cadeias cinemáticas, tanto que eles propõem um. O meu trabalho vai no mesmo sentido. Como trabalho futuro, migro o que já está coberto (3D → 02026, interfaces → AID/AIMC, identidade → Nameplate) e proponho à IDTA o que falta." → slide 27.
 - **Com este arguente:** "tal como no GO0DMAN, em que o AML foi estendido com os conceitos que faltavam."
 - **Se perguntar "porque não usaste ao menos o 02026 para o 3D?":** "Teria sido possível e é a primeira coisa que mudaria. A migração é direta, porque o 02026 também guarda o GLB como File."
 
 ### Modelos de dados (a área dele, a mais provável)
 **P: Porque criaste um esquema próprio em vez de usar templates existentes? Como fizeste a seleção?**
-R: Quando comecei, os templates da IDTA não cobriam cinemática, volumes de sensor, a ligação entre pino e mecanismo, nem lógica. O 02005 trata o modelo como caixa preta (FMU). Os elementos têm semântica própria e podem ser migrados: o 3D para o 02026, a rede para o AID/AIMC e a identidade para o Nameplate (backup, slide 29).
+R: Quando comecei, os templates da IDTA não cobriam cinemática, volumes de sensor, a ligação entre pino e mecanismo, nem lógica. O 02005 trata o modelo como caixa preta (FMU). Os elementos têm semântica própria e podem ser migrados: o 3D para o 02026, a rede para o AID/AIMC e a identidade para o Nameplate (backup, slide 27).
 
 **P: Como garantes a interoperabilidade se o esquema não é normalizado?**
 R: O contentor é normalizado: AAS (IEC 63278), AASX e a API REST do BaSyx. Qualquer ferramenta AAS consegue ler, navegar e servir os pacotes; só a semântica dos 5 submodelos é minha. O passo seguinte é dar-lhes semanticIds e propô-los à IDTA.
 
 **P: Porquê AAS e não AutomationML ou OPC UA? (ele escreveu sobre a escolha de formatos em 2016)**
-R: O AML é um ficheiro de engenharia, sem API de runtime nem registo. O OPC UA trata do transporte em tempo real, mas não descreve geometria. O AAS tem registo, REST e submodelos por tema. São complementares (backup, slide 34).
+R: O AML é um ficheiro de engenharia, sem API de runtime nem registo. O OPC UA trata do transporte em tempo real, mas não descreve geometria. O AAS tem registo, REST e submodelos por tema. São complementares (backup, slide 32).
 
 **P: Como versionas um AAS? O que acontece se o modelo mudar com a linha a correr?**
 R: O runtime continua a consultar o registo. Ativos registados, removidos ou movidos são adicionados, removidos ou reconstruídos na cena sem reiniciar (está no paper). Mudar a ControlLogic obriga a recarregar a cena. Versionamento formal ainda não tenho.
@@ -109,7 +109,7 @@ R: Sim. Desalinhamentos longos (houve 13 com 3 s ou mais) indicam encravamentos 
 R: Hoje o TCP e o HTTP não têm cifra nem autenticação: é um protótipo de laboratório. O BaSyx suporta autenticação. Para partilhar AAS entre empresas, o caminho são os dataspaces (EDC, como no Vogt 2024 e no Garcia 2025).
 
 **P: Como escala para uma fábrica real?**
-R: Mantém o tempo real até 250 módulos. O limite está na main thread do Unity. As soluções passam por cooking de colliders em threads, DOTS e arranque incremental (backup, slide 41).
+R: Mantém o tempo real até 250 módulos. O limite está na main thread do Unity. As soluções passam por cooking de colliders em threads, DOTS e arranque incremental (backup, slide 39).
 
 ### Avaliação
 **P: Não tens utilizadores no teste do no-code nem comparação de tempo. Como sabes que poupa esforço?**

@@ -10,9 +10,9 @@ Regra: até domingo fechas o conteúdo; a partir de segunda só ensaias e afinas
 - [ ] Mandar-me a lista de alterações (faço-as de uma vez)
 
 ## Qui 10 — verificar o que está nos slides
-- [ ] Slide 31: confirmar no firmware se os comandos vão por HTTP REST e a telemetria por TCP
-- [ ] Slide 30: rever a tabela Unity / Isaac / Gazebo / NX MCD (licenças, formatos)
-- [ ] Slide 38: testar mesmo — parar o BaSyx com a cena a correr. Continua? E se o PLC desligar a meio?
+- [ ] Slide 29: confirmar no firmware se os comandos vão por HTTP REST e a telemetria por TCP
+- [ ] Slide 28: rever a tabela Unity / Isaac / Gazebo / NX MCD (licenças, formatos)
+- [ ] Slide 36: testar mesmo — parar o BaSyx com a cena a correr. Continua? E se o PLC desligar a meio?
 - [ ] Testar: dois ativos com o mesmo ID → o que acontece?
 - [ ] Confirmar que a cena adiciona/remove ativos em runtime sem reiniciar (está no paper e no `.md` do arguente)
 - [ ] Apontar o hardware dos testes: CPU, GPU, RAM, versão do Unity, versão do BaSyx
@@ -21,7 +21,7 @@ Regra: até domingo fechas o conteúdo; a partir de segunda só ensaias e afinas
 - [ ] Montar tudo: bancada, PLC, cabo, IP fixo, BaSyx em Docker
 - [ ] Gravar o vídeo de backup (runtime → publicar AASX novo → módulo aparece → ligar PLC → peça a andar), 1–2 min
 - [ ] Gravar também um GIF curto bancada + gémeo lado a lado (para a capa, opcional)
-- [ ] Inserir o vídeo no slide 20 (**só depois da última regeneração do pptx**, senão perde-se)
+- [ ] Inserir o vídeo no slide 18 (**só depois da última regeneração do pptx**, senão perde-se)
 
 ## Sáb 12 — preparar o arguente
 - [ ] Ler a sério: GO0DMAN Data Model e Agent-based Plug and Produce (INDIN 2019)
@@ -42,7 +42,7 @@ Regra: até domingo fechas o conteúdo; a partir de segunda só ensaias e afinas
 
 ## Ter 15 — ensaio com perguntas
 - [ ] Ensaio com alguém (colega / orientador) a fazer perguntas do `preparacao_defesa.txt` e do `.md` do arguente
-- [ ] Treinar saltar para os backups (slide 28 → link) sem te perderes
+- [ ] Treinar saltar para os backups (slide 26 → link) sem te perderes
 - [ ] Anotar as perguntas em que hesitaste e preparar a resposta
 
 ## Qua 16 — afinar

@@ -6,15 +6,17 @@ Cada `[CLIQUE n]` corresponde a um clique: faz aparecer o elemento seguinte do s
 
 Bom dia a todos. Sou o Tiago Gouveia e vou apresentar o meu trabalho: gémeos digitais gerados automaticamente a partir de Asset Administration Shells.
 
-À direita está a ideia toda numa imagem: em cima a bancada real, em baixo o gémeo dela. A diferença é que ninguém montou este gémeo à mão.
+À direita está a ideia toda numa imagem: em cima a bancada real, em baixo o gémeo dela. A diferença é que ninguém montou este gémeo à mão. Vou explicar porque é que isso importa e como funciona.
 
 ## Slide 2 — Outline
 
-Vou seguir esta ordem: primeiro o problema, depois o que já existe, a proposta, a implementação com uma pequena demonstração, os resultados e, por fim, as limitações e o trabalho futuro.
+A apresentação tem cinco partes.
+Primeiro o problema: porque é que construir um gémeo digital ainda dá tanto trabalho, o que já existe e o que falta.
+Depois a minha proposta, a implementação numa bancada real com uma demonstração, os resultados e as conclusões.
 
-## Slide 3 — Factories change faster than ever
+## Slide 3 — Production lines are reconfigured more and more often
 
-As fábricas já não produzem milhões de peças iguais.
+Começo pelo contexto. As fábricas já não produzem milhões de peças iguais.
 
 **[CLIQUE 1]** Há lotes pequenos e muita personalização.
 
@@ -22,9 +24,9 @@ As fábricas já não produzem milhões de peças iguais.
 
 **[CLIQUE 3]** O problema é que cada reconfiguração obriga a voltar a comissionar a linha, e isso custa tempo de paragem.
 
-## Slide 4 — Digital twin: what it is, and what it is not
+## Slide 4 — Only a digital twin exchanges data automatically both ways
 
-Só para alinharmos vocabulário, segundo Kritzinger.
+Uma forma de reduzir esse custo é testar a mudança primeiro num gémeo digital. Só para alinharmos vocabulário, uso a classificação de Kritzinger.
 
 **[CLIQUE 1]** Um modelo digital é só uma cópia: os dados passam à mão nos dois sentidos.
 
@@ -34,9 +36,9 @@ Só para alinharmos vocabulário, segundo Kritzinger.
 
 **[CLIQUE 4]** Isto permite fazer comissionamento virtual, ou seja, testar a lógica de controlo antes de tocar na máquina, e depois acompanhar a linha real.
 
-## Slide 5 — Today, building a twin is manual work
+## Slide 5 — Today, every change to the line means rebuilding the twin by hand
 
-Hoje, fazer um destes gémeos é muito trabalho manual, e há três obstáculos.
+O problema é que hoje construir um destes gémeos é muito trabalho manual, e há três obstáculos.
 
 **[CLIQUE 1]** Primeiro, a geometria: o CAD de fabrico tem parafusos e peças internas, e não traz os eixos de movimento nem a posição dos sensores.
 
@@ -45,27 +47,19 @@ Hoje, fazer um destes gémeos é muito trabalho manual, e há três obstáculos.
 **[CLIQUE 3]** Terceiro, o I/O: a ligação aos pinos do PLC é configurada à mão, de cada vez.
 
 **[CLIQUE 4]** Resultado: cada vez que a linha muda, o gémeo tem de ser refeito. Para uma PME isto simplesmente não compensa.
+Naturalmente, outros já tentaram automatizar isto. Vejamos o que existe.
 
-## Slide 6 — (sem título)
+## Slide 6 — No existing approach combines all five properties
 
-Daí a pergunta de investigação.
+Esta tabela resume os trabalhos que mais se aproximam do que eu queria fazer, comparados nos cinco critérios que me interessam.
+Repare-se que nenhum cumpre todos: uns têm física mas cena compilada, outros têm AAS mas só sinais.
 
-**[CLIQUE 1]** Será que conseguimos usar a norma da Indústria 4.0, o Asset Administration Shell, para descrever cada máquina uma vez e deixar o gémeo montar-se sozinho, em tempo de execução, sem recompilar nada?
+**[CLIQUE 1]** Esta é a linha do meu trabalho, que cumpre os cinco.
+Uma nota honesta: há trabalhos mais fortes noutras coisas, por exemplo gerar a cena a partir de CAD e AML, ou co-simulação FMI. Isso está discutido no paper.
 
-## Slide 7 — Asset Administration Shell (AAS)
+## Slide 7 — Four gaps remain, and they share one cause
 
-O AAS é o formato padrão da Indústria 4.0 para descrever um ativo.
-
-**[CLIQUE 1]** É uma norma IEC, a 63278, mantida pela IDTA.
-
-**[CLIQUE 2]** Pensem nele como um cartão de identidade digital do ativo, organizado em submodelos, por exemplo dados técnicos e documentação.
-
-**[CLIQUE 3]** Vai num pacote .aasx e é servido por um servidor. Eu uso o Eclipse BaSyx, que é open source; à direita está a interface dele.
-Normalmente o AAS descreve propriedades. A minha ideia é que também descreva como a máquina se mexe e se liga.
-
-## Slide 8 — Four gaps in the literature
-
-Na literatura encontrei quatro lacunas.
+Desta comparação saem quatro lacunas.
 
 **[CLIQUE 1]** Uma: fragmentação. As ferramentas que tratam a geometria e a cinemática ignoram o I/O, e as ferramentas semânticas ignoram o 3D.
 
@@ -74,19 +68,29 @@ Na literatura encontrei quatro lacunas.
 **[CLIQUE 3]** Três: as cenas continuam a ser compiladas antes de correr. Um ativo novo obriga a reconstruir.
 
 **[CLIQUE 4]** Quatro: o comissionamento virtual e o gémeo ligado à fábrica usam modelos e drivers diferentes.
-O meu trabalho ataca as quatro ao mesmo tempo.
+Repare-se que todas têm a mesma raiz: falta uma descrição única e normalizada de cada ativo, que o simulador use diretamente.
 
-## Slide 9 — Closest approaches
+## Slide 8 — The AAS already describes each asset, but not its behavior
 
-Esta tabela resume os trabalhos mais próximos, comparados nos cinco critérios que me interessam.
-Repare-se que nenhum cumpre todos: uns têm física mas cena compilada, outros têm AAS mas só sinais.
+E essa descrição normalizada já existe: o Asset Administration Shell, o formato padrão da Indústria 4.0 para descrever um ativo.
 
-**[CLIQUE 1]** Esta é a linha do meu trabalho, que cumpre os cinco.
-Uma nota honesta: há trabalhos mais fortes noutras coisas, por exemplo gerar a cena a partir de CAD e AML, ou co-simulação FMI. Isso está discutido no paper.
+**[CLIQUE 1]** É uma norma IEC, a 63278, mantida pela IDTA.
 
-## Slide 10 — Core idea
+**[CLIQUE 2]** Pensem nele como um cartão de identidade digital do ativo, organizado em submodelos, por exemplo dados técnicos e documentação.
 
-A ideia é simples.
+**[CLIQUE 3]** Vai num pacote .aasx e é servido por um servidor. Eu uso o Eclipse BaSyx, que é open source; à direita está a interface dele.
+Normalmente o AAS descreve propriedades. Não descreve como a máquina se mexe nem como se liga ao PLC. E é daí que vem a minha pergunta.
+
+## Slide 9 — Research question
+
+A pergunta de investigação é esta.
+
+**[CLIQUE 1]** Será que conseguimos usar a norma da Indústria 4.0, o Asset Administration Shell, para descrever cada máquina uma vez e deixar o gémeo montar-se sozinho, em tempo de execução, sem recompilar nada?
+O resto da apresentação é a resposta a esta pergunta.
+
+## Slide 10 — Describe each asset once, and the twin assembles itself
+
+A minha resposta tem uma ideia simples.
 
 **[CLIQUE 1]** Cada máquina é descrita uma vez, num AAS, sem programar.
 
@@ -98,9 +102,9 @@ A ideia é simples.
 
 **[CLIQUE 5]** O ponto-chave: o AAS continua a ser a fonte de verdade durante a execução. Não é convertido e esquecido.
 
-## Slide 11 — Five submodels per asset
+## Slide 11 — Five submodels make one AAS enough to simulate an asset
 
-Para isso, cada ativo tem cinco submodelos, e cada um responde a uma pergunta.
+Para o AAS chegar, acrescentei-lhe o que falta. Cada ativo tem cinco submodelos, e cada um responde a uma pergunta.
 
 **[CLIQUE 1]** VisualStructure: como é? A mesh 3D e a hierarquia.
 
@@ -111,17 +115,11 @@ Para isso, cada ativo tem cinco submodelos, e cada um responde a uma pergunta.
 **[CLIQUE 4]** ControlLogic: o que faz? Regras simples do tipo "quando este sensor ativa, liga este motor".
 
 **[CLIQUE 5]** NetworkEndpoint: onde está? O IP, a porta e o protocolo do controlador.
-Com isto, um único ficheiro chega para simular a máquina.
+Com isto, um único ficheiro chega para simular a máquina. O modelo de dados completo está num slide de backup.
 
-## Slide 12 — Asset data model
+## Slide 12 — Three decoupled layers: modeling, storage and runtime
 
-Este é o modelo de dados completo. Não vou entrar em todos os campos.
-O importante é ver que os pinos virtuais são o centro: ligam o comportamento à lógica e à rede.
-É isso que permite trocar entre simulação e PLC real sem mudar nada no modelo.
-
-## Slide 13 — Layered architecture
-
-A arquitetura tem três camadas mais uma opcional.
+Para pôr isto a funcionar, a arquitetura tem três camadas mais uma opcional.
 
 **[CLIQUE 1]** Camada 0, opcional: se não houver modelo 3D, digitaliza-se e limpa-se em Blender.
 
@@ -133,19 +131,9 @@ A arquitetura tem três camadas mais uma opcional.
 
 **[CLIQUE 5]** As camadas só falam por ficheiros ou APIs, por isso posso trocar qualquer uma, por exemplo o Unity por outro motor, sem mexer nas outras.
 
-## Slide 14 — Three information flows
+## Slide 13 — Open tools, plus a custom modeling app and PLC firmware
 
-Separei três fluxos porque têm necessidades diferentes.
-
-**[CLIQUE 1]** A publicação, da camada 1 para a 2: é pesada, mas acontece uma vez, em fase de projeto.
-
-**[CLIQUE 2]** A ingestão, da 2 para a 3: acontece no arranque, quando o runtime descarrega tudo.
-
-**[CLIQUE 3]** A sincronização com o PLC: é leve mas tem de ser rápida, na ordem dos milissegundos. Por isso não passa pelo servidor AAS: vai direta por TCP.
-
-## Slide 15 — Technology stack
-
-Em termos de tecnologia, de baixo para cima:
+Em cada camada usei esta tecnologia, de baixo para cima:
 
 **[CLIQUE 1]** Blender para a geometria.
 
@@ -158,30 +146,9 @@ Em termos de tecnologia, de baixo para cima:
 **[CLIQUE 5]** E firmware FreeRTOS no PLC.
 Tudo com interfaces abertas e a correr numa única máquina.
 
-## Slide 16 — L0: from the real object to a simulation-ready mesh
+## Slide 14 — Validation on a seven-module fischertechnik bench
 
-Na camada 0 parte-se do equipamento real.
-
-**[CLIQUE 1]** Simplifica-se a geometria em Blender.
-
-**[CLIQUE 2]** Separam-se as peças móveis, com o pivot no eixo real.
-
-**[CLIQUE 3]** E colocam-se volumes invisíveis exatamente onde estão os sensores físicos.
-
-## Slide 17 — L1: no-code asset modeling
-
-Esta é a aplicação da camada 1.
-
-**[CLIQUE 1]** O engenheiro dá identidade ao ativo, a posição e o endereço de rede.
-
-**[CLIQUE 2]** Liga os pinos de sensor aos volumes de deteção e os pinos de atuador aos mecanismos.
-
-**[CLIQUE 3]** E escreve as regras num editor visual.
-No fim exporta o AASX. Não há uma linha de código.
-
-## Slide 18 — Pilot bench
-
-Validei numa bancada fischertechnik.
+Para validar, usei esta bancada fischertechnik do laboratório. Daqui para a frente vou seguir o caminho de um módulo, desde a peça real até ao gémeo.
 
 **[CLIQUE 1]** É um circuito fechado: a peça circula de A até F e volta a A.
 
@@ -191,24 +158,46 @@ Validei numa bancada fischertechnik.
 
 **[CLIQUE 4]** E é controlada por um PLC Industrial Shields M-DUINO 57R+.
 
-## Slide 19 — The generated twin
+## Slide 15 — L0: a real conveyor becomes a simulation-ready mesh
 
-E esta é a cena gerada.
+Primeiro passo, na camada 0, com um dos tapetes da bancada.
+
+**[CLIQUE 1]** Simplifica-se a geometria em Blender.
+
+**[CLIQUE 2]** Separam-se as peças móveis, com o pivot no eixo real.
+
+**[CLIQUE 3]** E colocam-se volumes invisíveis exatamente onde estão os sensores físicos.
+
+## Slide 16 — L1: the conveyor is described without writing code
+
+Segundo passo: descrever esse tapete na aplicação da camada 1.
+
+**[CLIQUE 1]** O engenheiro dá identidade ao ativo, a posição e o endereço de rede.
+
+**[CLIQUE 2]** Liga os pinos de sensor aos volumes de deteção e os pinos de atuador aos mecanismos.
+
+**[CLIQUE 3]** E escreve as regras num editor visual.
+No fim exporta o AASX e publica-o no BaSyx. Não há uma linha de código.
+
+## Slide 17 — L3: the runtime builds the scene from the registry in under 3 s
+
+Terceiro passo: com o AAS de cada módulo publicado, o runtime arranca e esta é a cena que gera.
 
 **[CLIQUE 1]** Ninguém a montou no editor: o runtime pediu os ativos ao BaSyx e construiu-a em menos de três segundos.
 
-## Slide 20 — (sem título)
+## Slide 18 — Demonstration
 
-Agora a demonstração.
+Agora vou mostrar isto a acontecer.
 Tenho a cena com a bancada a correr. Vou publicar um módulo novo a partir da aplicação de modelação...
 e aparece na cena, sem recompilar.
 Depois ligo ao PLC e vemos a peça a andar na bancada e no gémeo ao mesmo tempo.
 
 SE A DEMO FALHAR: passar logo para o vídeo de backup, sem pedir desculpa duas vezes.
 
-## Slide 21 — Pilot bench: 100 cold starts
+## Slide 19 — The scene builds in 2.8 s with almost no variation
 
-Primeiro teste: cem arranques a frio da bancada.
+Para avaliar, fiz três perguntas: a cena monta-se de forma fiável? Fica sincronizada com a bancada real? E até onde escala?
+Primeira pergunta: fiz cem arranques a frio da bancada.
 
 **[CLIQUE 1]** Demora 2,79 segundos a construir a cena, com um desvio de apenas 4 centésimas. Ou seja, é muito previsível.
 
@@ -218,9 +207,9 @@ Primeiro teste: cem arranques a frio da bancada.
 
 **[CLIQUE 4]** O gráfico mostra a evolução ao longo das corridas: estável.
 
-## Slide 22 — Synchronization: 2 hours on the real bench
+## Slide 20 — Two hours on the real bench: 888 transfers, no failures
 
-O teste mais importante: duas horas ligado à bancada real, sem ninguém tocar.
+Segunda pergunta, e o teste mais importante: duas horas ligado à bancada real, sem ninguém tocar.
 
 **[CLIQUE 1]** 888 transferências de peça, zero falhas.
 
@@ -230,9 +219,9 @@ O teste mais importante: duas horas ligado à bancada real, sem ninguém tocar.
 
 **[CLIQUE 4]** O gráfico mostra o desfasamento entre o evento real e o virtual. Os fins de curso estão alinhados a menos de 110 ms. Nos sensores de peça há mais desvio, porque a física do Unity não é igual à realidade. É aí que entra o snapping, que corrige a posição da peça quando o sensor real dispara.
 
-## Slide 23 — Scalability: 800 runs, up to 1000 modules
+## Slide 21 — Real-time operation holds up to 250 modules
 
-Para ver até onde escala, gerei layouts de 5 a 1000 módulos, cada um com o seu AASX completo.
+Terceira pergunta: até onde escala? Para isso gerei layouts de 5 a 1000 módulos, cada um com o seu AASX completo.
 
 **[CLIQUE 1]** O tempo de arranque: até 250 módulos, que já é uma fábrica grande, arranca em 20 segundos. O custo por módulo até desce, porque o custo fixo do motor se dilui.
 
@@ -240,9 +229,9 @@ Para ver até onde escala, gerei layouts de 5 a 1000 módulos, cada um com o seu
 
 **[CLIQUE 3]** Conclusão: tempo real estável até 250 módulos.
 
-## Slide 24 — Requirements: verified?
+## Slide 22 — Seven of the eight requirements are fully met
 
-Voltando aos requisitos.
+Juntando os três resultados com a demonstração, verifico os requisitos que defini no início do trabalho.
 
 **[CLIQUE 1]** Os funcionais: novos ativos sem recompilar, tudo num só AAS, cena procedural, e sincronização com correção de drift. Todos cumpridos.
 
@@ -250,7 +239,7 @@ Voltando aos requisitos.
 
 **[CLIQUE 3]** E o "sem programar" é parcial: só foi demonstrado por mim, não testado com utilizadores.
 
-## Slide 25 — Limitations
+## Slide 23 — Validated on one bench; four limitations remain
 
 Há limitações, e prefiro ser eu a dizê-las.
 
@@ -262,19 +251,17 @@ Há limitações, e prefiro ser eu a dizê-las.
 
 **[CLIQUE 4]** E acima de 250 módulos o arranque cresce mais do que linearmente.
 
-## Slide 26 — Conclusions & future work
+## Slide 24 — Conclusions
 
-Para concluir.
+Volto então à pergunta do início.
 
-**[CLIQUE 1]** Mostrei que o AAS pode ser mais do que documentação: pode ser aquilo que o gémeo executa.
+**[CLIQUE 1]** A resposta é sim, com uma condição: para módulos de corpo rígido, como tapetes e estações, um AAS por ativo chega para montar o gémeo em tempo de execução e mantê-lo sincronizado com o PLC, sem recompilar.
 
-**[CLIQUE 2]** O gémeo monta-se sozinho, sem recompilar.
+**[CLIQUE 2]** O que este trabalho acrescenta: o AAS deixa de ser só documentação e passa a ser o que o gémeo executa; a cena monta-se a partir do registo; e o mesmo modelo serve para comissionamento virtual e para o gémeo ligado à fábrica.
 
-**[CLIQUE 3]** E o mesmo modelo serve para simular e para acompanhar a fábrica real.
+**[CLIQUE 3]** Como trabalho futuro: OPC UA e outros PLCs, um estudo de usabilidade, ativos mais complexos como robôs, e um arranque incremental ou paralelo.
 
-**[CLIQUE 4]** Como trabalho futuro: suportar OPC UA e outros PLCs, fazer um estudo de usabilidade, modelar ativos mais complexos, como robôs, e acelerar o arranque, tornando-o incremental ou paralelo.
-
-## Slide 27 — (sem título)
+## Slide 25 — (sem título)
 
 Obrigado. Fico disponível para perguntas.
 
@@ -283,20 +270,20 @@ Perguntas prováveis (ver backup e preparacao_defesa.txt):
 - Porquê não OPC UA?
 - Como se compara com Siemens NX MCD / Process Simulate?
 - O que acontece se o BaSyx cair durante a execução?
-- Porque não usar os templates IDTA (02026, AID)? → slide de backup.
+- Porque não usar os templates IDTA (02026, AID)? Ver slide de backup.
 
-## Slide 28 — Backup slides
+## Slide 26 — Backup slides
 
 Índice dos slides de backup. Cada linha é um link: clicar salta diretamente para o slide.
-Para voltar aqui, escrever 28 e Enter durante a apresentação.
+Para voltar aqui, escrever 26 e Enter durante a apresentação.
 
-## Slide 29 — My submodels vs. existing IDTA templates
+## Slide 27 — My submodels vs. existing IDTA templates
 
 Slide de backup, só se perguntarem pelos templates IDTA.
 O meu esquema antecede ou complementa estes templates. O que já está coberto, o 3D pelo 02026, a rede pelo AID e AIMC e a identidade pelo Nameplate, pode ser migrado.
 O que falta propor à IDTA é a cinemática, os volumes de sensor e a lógica.
 
-## Slide 30 — Why Unity?
+## Slide 28 — Why Unity?
 
 Porquê Unity? Três razões práticas.
 Primeiro, permite carregar meshes e criar objetos em runtime, sem passar pelo editor. É isso que torna a montagem procedural possível.
@@ -305,7 +292,7 @@ Terceiro, é gratuito para investigação e corre num portátil normal, o que im
 O Isaac Sim é muito mais pesado e exige GPU NVIDIA RTX. O Gazebo está pensado para robótica com ROS. As ferramentas comerciais (NX MCD, Process Simulate, Visual Components, FACTORY I/O) têm licença e montam a cena no editor.
 E como as camadas estão desacopladas, o Unity é substituível: só a camada 3 mudaria.
 
-## Slide 31 — Why a custom TCP link, not OPC UA?
+## Slide 29 — Why a custom TCP link, not OPC UA?
 
 Porquê TCP próprio e não OPC UA?
 O PLC é um ATmega2560 com um W5500: tem 8 KB de RAM. Um servidor OPC UA completo não cabe aí.
@@ -313,14 +300,14 @@ O firmware usa FreeRTOS para separar tarefas: rede, leitura de I/O e execução 
 O protocolo é mínimo: os comandos de atuação vão por um endpoint HTTP REST no PLC, e a telemetria dos sensores vem num stream TCP de baixa latência.
 OPC UA e o AID (IDTA 02017) são o passo seguinte: o NetworkEndpoint já guarda o protocolo, por isso trocar o transporte não muda o resto da arquitetura.
 
-## Slide 32 — Twin or shadow? And who wins a disagreement?
+## Slide 30 — Twin or shadow? And who wins a disagreement?
 
 É mesmo um gémeo ou só uma sombra?
 É bidirecional: o gémeo pede skills ao PLC (1036 pedidos no teste de 2 horas) e recebe a telemetria. O PLC continua a ser o executor final, por segurança.
 Quem ganha quando discordam? Hoje o físico, através do snapping. Não há arbitragem formal, e isso está assumido como limitação antes de usar em equipamento com risco.
 Em modo DT a lógica corre no PLC. Em modo VC a ControlLogic corre localmente, no rule engine, a cada 100 ms.
 
-## Slide 33 — Snapping, step by step
+## Slide 31 — Snapping, step by step
 
 Como funciona o snapping, passo a passo.
 Um: a peça virtual anda pela física do Unity, que não é exatamente igual à real.
@@ -329,7 +316,7 @@ Três: se a peça virtual ainda não chegou, ou já passou, salta para a posiç�
 Quatro: a correção é registada. A mediana foi 15% do comprimento de um tapete.
 Os fins de curso, que são acionados por relé, ficam a menos de 110 ms; os sensores de peça dependem da física e chegam a 322 ms no P95.
 
-## Slide 34 — AAS vs. AutomationML vs. OPC UA
+## Slide 32 — AAS vs. AutomationML vs. OPC UA
 
 Porquê AAS e não AutomationML ou OPC UA?
 O AutomationML é um formato de engenharia em ficheiro: ótimo para trocar dados entre ferramentas, mas sem API de runtime nem registo.
@@ -337,29 +324,29 @@ O OPC UA trata do transporte e do modelo de informação em tempo real, mas não
 O AAS tem API REST, registo para descoberta e é o padrão da Indústria 4.0.
 Não são concorrentes: o AML pode ser fonte na L0/L1 e o OPC UA pode substituir o meu TCP.
 
-## Slide 35 — What is new vs. the closest work
+## Slide 33 — What is new compared with the closest work
 
 O que é novo face aos trabalhos mais próximos?
 Alexopoulos e Chowdhury geram a cena a partir de AML e CAD, e o Schaper faz co-simulação FMI. São mais fortes nisso, e eu reconheço-o.
 Mas todos traduzem o modelo para o simulador e compilam. Aqui o AAS mantém-se como fonte de verdade em runtime, a montagem é feita em memória e o mesmo modelo serve VC e DT.
 Numa frase: um AAS por ativo chega para simular e sincronizar esse ativo, e um runtime monta a cena a partir dele, sem compilar.
 
-## Slide 36 — L1: publication sequence
+## Slide 34 — L1: publication sequence
 
 Sequência da camada 1: o utilizador importa o GLB, configura pinos, comportamento e regras, a aplicação valida o esquema, gera o AASX, faz upload para o repositório e regista os endpoints no registo.
 A validação apanha erros de esquema, mas não erros de cablagem física.
 
-## Slide 37 — Runtime: ingestion sequence
+## Slide 35 — Runtime: ingestion sequence
 
 Sequência do runtime: no arranque, pergunta ao registo que ativos existem. Para cada um, uma coroutine resolve os submodelos, põe os pinos num estado seguro, lê a VisualStructure e o endpoint, e descarrega as meshes pelo endpoint /attachment.
 Depois instancia nós, colliders e controladores e liga os pinos. Só no fim liga ao PLC, se estiver em modo DT.
 
-## Slide 38 — BaSyx deployment, and what if it fails?
+## Slide 36 — BaSyx deployment, and what if it fails?
 
 Topologia do BaSyx em Docker: repositório de AAS, repositório de submodelos, registos e a UI web, com MongoDB.
 E se o BaSyx cair a meio? O runtime continua com o que já carregou, porque a cena está em memória, e a sincronização com o PLC não passa pelo BaSyx. Só não se conseguem adicionar ativos novos até voltar.
 
-## Slide 39 — How things were measured
+## Slide 37 — How things were measured
 
 Como foram feitas as medições.
 Latência: tudo carimbado no relógio do PC. Por isso os 2,5 ms são o atraso do runtime, entre receber a mensagem e despachá-la; a rede não está isolada. Medir one-way com relógios sincronizados é trabalho futuro.
@@ -367,18 +354,18 @@ Zero transições perdidas: comparei a sequência esperada de inputs, dada pelo 
 Os 12,7%: fração do tempo em que pelo menos um pino virtual difere do físico. A maioria são transientes curtos; só 13 duraram 3 s ou mais.
 Hardware: ter de cor CPU, GPU, RAM, versão do Unity e do BaSyx.
 
-## Slide 40 — Pilot bench: metric distributions
+## Slide 38 — Pilot bench: metric distributions
 
 Distribuições das métricas da bancada nas 100 corridas. Mostram que o arranque e o frame time são muito concentrados, sem caudas longas.
 
-## Slide 41 — Why does startup become super-linear?
+## Slide 39 — Why does startup become super-linear?
 
 Porque é que a 1000 módulos explode para 417 segundos?
 A ingestão avança um passo por frame na main thread. O número de passos cresce com N e cada frame fica mais pesado com a cena, por isso o produto cresce mais do que linearmente. Junta-se o cooking dos colliders, também na main thread.
 Soluções: cooking de colliders em threads, DOTS, culling e arranque incremental ou paralelo.
 Limitação honesta: os módulos são quase todos iguais, com um punção a cada 5 tapetes. Uma fábrica real seria mais variada.
 
-## Slide 42 — Does it generalize?
+## Slide 40 — Does it generalize?
 
 Funciona noutros casos?
 Robô de 6 eixos: ainda não. O BehaviorMapping só tem movimentos simples, lineares e rotativos, sem cadeias cinemáticas. Teria de evoluir, ou ligar-se a um URDF ou ao 02026.
@@ -387,7 +374,7 @@ Quem cria o AAS na vida real? Idealmente o fabricante entrega o AASX com a máqu
 Processos contínuos: fora do âmbito, a física de corpos rígidos não os representa. Exigiriam co-simulação FMI, via IDTA 02005.
 Segurança: TCP e HTTP sem cifra nem autenticação. Trabalho futuro.
 
-## Slide 43 — Honest weak points
+## Slide 41 — Known weak points
 
 Os pontos fracos, ditos antes que os apontem.
 Uma só bancada, uma peça de cada vez, um PLC.
@@ -395,4 +382,14 @@ Sem utilizadores no teste do no-code.
 Sem comparação quantitativa com a modelação manual: não sei dizer quanto tempo poupa.
 O esquema é próprio, não normalizado; ver o slide dos templates IDTA.
 Se começasse hoje: partia dos templates 02026, 02017 e Nameplate e só criava o que falta, e media a latência one-way desde o início.
+
+## Slide 42 — Asset data model
+
+Este é o modelo de dados completo. Não vou entrar em todos os campos.
+O importante é ver que os pinos virtuais são o centro: ligam o comportamento à lógica e à rede.
+É isso que permite trocar entre simulação e PLC real sem mudar nada no modelo.
+
+## Slide 43 — References
+
+Lista completa das referências citadas nos slides, pela ordem em que aparecem. Mesma bibliografia do paper.
 
