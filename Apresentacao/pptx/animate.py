@@ -15,18 +15,18 @@ def timing(groups):
     bld = []
     for n in sorted(groups):
         effs = []
-        for k, (spid, is_sp) in enumerate(groups[n]):
+        for k, (spid, is_sp, wipe) in enumerate(groups[n]):
             grp = ' grpId="0"' if is_sp else ''
             if is_sp:
                 bld.append(f'<p:bldP spid="{spid}" grpId="0" animBg="1"/>')
             node = "clickEffect" if k == 0 else "withEffect"
             effs.append(
-                f'<p:par><p:cTn id="{i()}" presetID="10" presetClass="entr" presetSubtype="0" fill="hold"{grp} nodeType="{node}">'
+                f'<p:par><p:cTn id="{i()}" presetID="{22 if wipe else 10}" presetClass="entr" presetSubtype="{4 if wipe else 0}" fill="hold"{grp} nodeType="{node}">'
                 f'<p:stCondLst><p:cond delay="0"/></p:stCondLst><p:childTnLst>'
                 f'<p:set><p:cBhvr><p:cTn id="{i()}" dur="1" fill="hold"><p:stCondLst><p:cond delay="0"/></p:stCondLst></p:cTn>'
                 f'<p:tgtEl><p:spTgt spid="{spid}"/></p:tgtEl><p:attrNameLst><p:attrName>style.visibility</p:attrName></p:attrNameLst>'
                 f'</p:cBhvr><p:to><p:strVal val="visible"/></p:to></p:set>'
-                f'<p:animEffect transition="in" filter="fade"><p:cBhvr><p:cTn id="{i()}" dur="450"/>'
+                f'<p:animEffect transition="in" filter="{'wipe(down)' if wipe else 'fade'}"><p:cBhvr><p:cTn id="{i()}" dur="{600 if wipe else 450}"/>'
                 f'<p:tgtEl><p:spTgt spid="{spid}"/></p:tgtEl></p:cBhvr></p:animEffect>'
                 f'</p:childTnLst></p:cTn></p:par>')
         clicks.append(
@@ -49,14 +49,24 @@ for item in zin.infolist():
     if re.match(r"ppt/slides/slide\d+\.xml$", item.filename):
         x = data.decode("utf8")
         groups = defaultdict(list)
+        # o pptxgenjs às vezes repete ids (ex.: tabela + texto seguinte); dar ids únicos antes de animar
+        seen, nxt = set(), [max(int(i) for i in re.findall(r'<p:cNvPr id="(\d+)"', x)) + 1]
+        def uniq(m):
+            i = m.group(1)
+            if i in seen: i = str(nxt[0]); nxt[0] += 1
+            seen.add(i); return f'<p:cNvPr id="{i}"'
+        x = re.sub(r'<p:cNvPr id="(\d+)"', uniq, x)
         # elemento de topo: p:sp / p:pic / p:graphicFrame com cNvPr
-        for m in re.finditer(r'<p:(sp|pic|graphicFrame|cxnSp)>.*?<p:cNvPr id="(\d+)" name="([^"]*)"', x, re.S):
-            kind, spid, name = m.groups()
-            g = re.match(r"a(\d+)-", name)
+        for m in re.finditer(r'<p:cNvPr id="(\d+)" name="([^"]*)"', x):
+            spid, name = m.groups()
+            ks = re.findall(r"<p:(sp|pic|graphicFrame|cxnSp)>", x[:m.start()]); kind = ks[-1] if ks else ""
+            g = re.match(r"a(\d+)(?!\d)", name)
             if g:
-                groups[int(g.group(1))].append((spid, kind == "sp"))
+                groups[int(g.group(1))].append((spid, kind == "sp", "-L" in name))
         x = re.sub(r"<p:transition.*?</p:transition>|<p:transition[^>]*/>", "", x, flags=re.S)
-        extra = '<p:transition spd="med"><p:fade/></p:transition>'
+        if 'name="cover-mark"' in x: extra = '<p:transition spd="slow"><p:fade thruBlk="1"/></p:transition>'
+        elif 'name="section-mark"' in x: extra = '<p:transition spd="slow"><p:push dir="l"/></p:transition>'
+        else: extra = '<p:transition spd="med"><p:fade/></p:transition>'
         if groups:
             extra += timing(groups)
         x = x.replace("</p:clrMapOvr>", "</p:clrMapOvr>" + extra, 1) if "</p:clrMapOvr>" in x else x.replace("</p:sld>", extra + "</p:sld>")

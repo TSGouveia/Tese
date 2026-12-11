@@ -1,11 +1,11 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (MiKTeX 26.5) (preloaded format=pdflatex 2026.8.25)  9 DEC 2026 08:45
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (MiKTeX 26.5) (preloaded format=pdflatex 2026.9.29)  10 DEC 2026 23:19
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
 **./paper.tex
 (paper.tex
 LaTeX2e <2026-06-01>
-L3 programming layer <2026-07-20>
+L3 programming layer <2026-06-18>
 (ieeeojies.cls (IEEEtran.cls
 Document Class: IEEEtran 2015/08/26 V1.8b by Michael Shell
 -- See the "IEEEtran_HOWTO" manual for usage information.
@@ -500,7 +500,7 @@ Package uniquecounter Info: New unique counter `rerunfilecheck' on input line 2
 )
 (C:\Users\LazyT\AppData\Local\Programs\MiKTeX\tex/latex/l3backend\l3backend-pdf
 tex.def
-File: l3backend-pdftex.def 2026-07-20 L3 backend support: PDF output (pdfTeX)
+File: l3backend-pdftex.def 2026-02-18 L3 backend support: PDF output (pdfTeX)
 \l__color_backend_stack_int=\count336
 ) (paper.aux)
 \openout1 = `paper.aux'.
@@ -599,10 +599,10 @@ Underfull \vbox (badness 2409) has occurred while \output is active []
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
 Package epstopdf Info: Source file: <logo.eps>
-(epstopdf)                    date: 2019-09-11 14:20:42
-(epstopdf)                    size: 89567 bytes
+(epstopdf)                    date: 2026-11-10 18:30:23
+(epstopdf)                    size: 90907 bytes
 (epstopdf)             Output file: <logo-eps-converted-to.pdf>
-(epstopdf)                    date: 2026-10-06 14:38:18
+(epstopdf)                    date: 2026-11-10 18:30:23
 (epstopdf)                    size: 6341 bytes
 (epstopdf)             Command: <miktex-epstopdf --outfile=logo-eps-converted-t
 o.pdf logo.eps>
@@ -643,10 +643,10 @@ Underfull \hbox (badness 10000) has occurred while \output is active
 
  <./logo-eps-converted-to.pdf>]
 Package epstopdf Info: Source file: <logo.eps>
-(epstopdf)                    date: 2019-09-11 14:20:42
-(epstopdf)                    size: 89567 bytes
+(epstopdf)                    date: 2026-11-10 18:30:23
+(epstopdf)                    size: 90907 bytes
 (epstopdf)             Output file: <logo-eps-converted-to.pdf>
-(epstopdf)                    date: 2026-10-06 14:38:18
+(epstopdf)                    date: 2026-11-10 18:30:23
 (epstopdf)                    size: 6341 bytes
 (epstopdf)             Command: <miktex-epstopdf --outfile=logo-eps-converted-t
 o.pdf logo.eps>
@@ -672,13 +672,11 @@ Underfull \hbox (badness 10000) has occurred while \output is active
  []
 
 [2]
-Underfull \vbox (badness 5563) has occurred while \output is active []
-
 Package epstopdf Info: Source file: <logo.eps>
-(epstopdf)                    date: 2019-09-11 14:20:42
-(epstopdf)                    size: 89567 bytes
+(epstopdf)                    date: 2026-11-10 18:30:23
+(epstopdf)                    size: 90907 bytes
 (epstopdf)             Output file: <logo-eps-converted-to.pdf>
-(epstopdf)                    date: 2026-10-06 14:38:18
+(epstopdf)                    date: 2026-11-10 18:30:23
 (epstopdf)                    size: 6341 bytes
 (epstopdf)             Command: <miktex-epstopdf --outfile=logo-eps-converted-t
 o.pdf logo.eps>
@@ -712,17 +710,17 @@ Underfull \hbox (badness 10000) in alignment at lines 136--136
 
 pdfTeX warning: pdflatex.exe (file ./figures/Arquitetura.drawio.pdf): PDF inclu
 sion: found PDF version <1.7>, but at most version <1.5> allowed
-<figures/Arquitetura.drawio.pdf, id=343, 436.5108pt x 515.04419pt>
+<figures/Arquitetura.drawio.pdf, id=346, 436.5108pt x 515.04419pt>
 File: figures/Arquitetura.drawio.pdf Graphic file (type pdf)
 <use figures/Arquitetura.drawio.pdf>
 Package pdftex.def Info: figures/Arquitetura.drawio.pdf  used on input line 185
 .
 (pdftex.def)             Requested size: 242.67355pt x 286.3323pt.
 Package epstopdf Info: Source file: <logo.eps>
-(epstopdf)                    date: 2019-09-11 14:20:42
-(epstopdf)                    size: 89567 bytes
+(epstopdf)                    date: 2026-11-10 18:30:23
+(epstopdf)                    size: 90907 bytes
 (epstopdf)             Output file: <logo-eps-converted-to.pdf>
-(epstopdf)                    date: 2026-10-06 14:38:18
+(epstopdf)                    date: 2026-11-10 18:30:23
 (epstopdf)                    size: 6341 bytes
 (epstopdf)             Command: <miktex-epstopdf --outfile=logo-eps-converted-t
 o.pdf logo.eps>
@@ -749,10 +747,10 @@ Underfull \hbox (badness 10000) has occurred while \output is active
 
 [4]
 Package epstopdf Info: Source file: <logo.eps>
-(epstopdf)                    date: 2019-09-11 14:20:42
-(epstopdf)                    size: 89567 bytes
+(epstopdf)                    date: 2026-11-10 18:30:23
+(epstopdf)                    size: 90907 bytes
 (epstopdf)             Output file: <logo-eps-converted-to.pdf>
-(epstopdf)                    date: 2026-10-06 14:38:18
+(epstopdf)                    date: 2026-11-10 18:30:23
 (epstopdf)                    size: 6341 bytes
 (epstopdf)             Command: <miktex-epstopdf --outfile=logo-eps-converted-t
 o.pdf logo.eps>
@@ -781,7 +779,7 @@ Underfull \hbox (badness 10000) has occurred while \output is active
 
 pdfTeX warning: pdflatex.exe (file ./figures/Modelo de Dados.drawio.pdf): PDF i
 nclusion: found PDF version <1.7>, but at most version <1.5> allowed
-<figures/Modelo de Dados.drawio.pdf, id=371, 788.9475pt x 475.7775pt>
+<figures/Modelo de Dados.drawio.pdf, id=374, 788.9475pt x 475.7775pt>
 File: figures/Modelo de Dados.drawio.pdf Graphic file (type pdf)
 <use figures/Modelo de Dados.drawio.pdf>
 Package pdftex.def Info: figures/Modelo de Dados.drawio.pdf  used on input line
@@ -793,10 +791,10 @@ LaTeX Font Info:    Font shape `T1/phv/m/it' in size <7> not available
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
 Package epstopdf Info: Source file: <logo.eps>
-(epstopdf)                    date: 2019-09-11 14:20:42
-(epstopdf)                    size: 89567 bytes
+(epstopdf)                    date: 2026-11-10 18:30:23
+(epstopdf)                    size: 90907 bytes
 (epstopdf)             Output file: <logo-eps-converted-to.pdf>
-(epstopdf)                    date: 2026-10-06 14:38:18
+(epstopdf)                    date: 2026-11-10 18:30:23
 (epstopdf)                    size: 6341 bytes
 (epstopdf)             Command: <miktex-epstopdf --outfile=logo-eps-converted-t
 o.pdf logo.eps>
@@ -823,54 +821,51 @@ Underfull \hbox (badness 10000) has occurred while \output is active
 
 [6 <./figures/Modelo de Dados.drawio.pdf>]
 LaTeX Font Info:    Trying to load font information for T1+pcr on input line 23
-4.
+3.
 
 (C:\Users\LazyT\AppData\Local\Programs\MiKTeX\tex/latex/psnfss\t1pcr.fd
 File: t1pcr.fd 2001/06/04 font definitions for T1/pcr.
 )
 
 LaTeX Font Warning: Font shape `T1/pcr/n/n' undefined
-(Font)              using `T1/pcr/m/n' instead on input line 234.
+(Font)              using `T1/pcr/m/n' instead on input line 233.
 
 
 
 pdfTeX warning: pdflatex.exe (file ./figures/Implementacao_paper.drawio.pdf): P
 DF inclusion: found PDF version <1.7>, but at most version <1.5> allowed
-<figures/Implementacao_paper.drawio.pdf, id=394, 733.78137pt x 1212.44962pt>
+<figures/Implementacao_paper.drawio.pdf, id=397, 733.78137pt x 1212.44962pt>
 File: figures/Implementacao_paper.drawio.pdf Graphic file (type pdf)
 <use figures/Implementacao_paper.drawio.pdf>
 Package pdftex.def Info: figures/Implementacao_paper.drawio.pdf  used on input 
-line 238.
+line 237.
 (pdftex.def)             Requested size: 242.67355pt x 400.97913pt.
-<figures/fms_conveyor_sensors_closeup.jpg, id=396, 2037.86343pt x 2037.86343pt>
+<figures/fms_conveyor_sensors_closeup.jpg, id=399, 2037.86343pt x 2037.86343pt>
 
 File: figures/fms_conveyor_sensors_closeup.jpg Graphic file (type jpg)
 <use figures/fms_conveyor_sensors_closeup.jpg>
 Package pdftex.def Info: figures/fms_conveyor_sensors_closeup.jpg  used on inpu
-t line 254.
+t line 253.
 (pdftex.def)             Requested size: 96.73732pt x 96.73732pt.
-<figures/blender_kLfhitpziL.png, id=397, 603.75563pt x 603.75563pt>
+<figures/blender_kLfhitpziL.png, id=400, 603.75563pt x 603.75563pt>
 File: figures/blender_kLfhitpziL.png Graphic file (type png)
 <use figures/blender_kLfhitpziL.png>
-Package pdftex.def Info: figures/blender_kLfhitpziL.png  used on input line 257
+Package pdftex.def Info: figures/blender_kLfhitpziL.png  used on input line 256
 .
 (pdftex.def)             Requested size: 96.73184pt x 96.73184pt.
-
-Underfull \vbox (badness 6842) has occurred while \output is active []
-
 Package epstopdf Info: Source file: <logo.eps>
-(epstopdf)                    date: 2019-09-11 14:20:42
-(epstopdf)                    size: 89567 bytes
+(epstopdf)                    date: 2026-11-10 18:30:23
+(epstopdf)                    size: 90907 bytes
 (epstopdf)             Output file: <logo-eps-converted-to.pdf>
-(epstopdf)                    date: 2026-10-06 14:38:18
+(epstopdf)                    date: 2026-11-10 18:30:23
 (epstopdf)                    size: 6341 bytes
 (epstopdf)             Command: <miktex-epstopdf --outfile=logo-eps-converted-t
 o.pdf logo.eps>
-(epstopdf)             \includegraphics on input line 266.
+(epstopdf)             \includegraphics on input line 265.
 Package epstopdf Info: Output file is already uptodate.
 File: logo-eps-converted-to.pdf Graphic file (type pdf)
 <use logo-eps-converted-to.pdf>
-Package pdftex.def Info: logo-eps-converted-to.pdf  used on input line 266.
+Package pdftex.def Info: logo-eps-converted-to.pdf  used on input line 265.
 (pdftex.def)             Requested size: 24.11993pt x 17.47705pt.
 
 Overfull \hbox (505.12177pt too wide) has occurred while \output is active
@@ -888,49 +883,46 @@ Underfull \hbox (badness 10000) has occurred while \output is active
  []
 
 [7 <./figures/Implementacao_paper.drawio.pdf>]
-<figures/paper_l1_wizard_crop.png, id=418, 1565.85pt x 988.69376pt>
+<figures/paper_l1_wizard_crop.png, id=422, 1565.85pt x 988.69376pt>
 File: figures/paper_l1_wizard_crop.png Graphic file (type png)
 <use figures/paper_l1_wizard_crop.png>
 Package pdftex.def Info: figures/paper_l1_wizard_crop.png  used on input line 2
-71.
+70.
 (pdftex.def)             Requested size: 225.3102pt x 142.26378pt.
-<figures/paper_l1_sensors_crop.png, id=419, 461.725pt x 507.8975pt>
+<figures/paper_l1_sensors_crop.png, id=423, 461.725pt x 507.8975pt>
 File: figures/paper_l1_sensors_crop.png Graphic file (type png)
 <use figures/paper_l1_sensors_crop.png>
 Package pdftex.def Info: figures/paper_l1_sensors_crop.png  used on input line 
-274.
+273.
 (pdftex.def)             Requested size: 129.33144pt x 142.26378pt.
-<figures/paper_l1_actuators_crop.png, id=420, 445.665pt x 455.7025pt>
+<figures/paper_l1_actuators_crop.png, id=424, 445.665pt x 455.7025pt>
 File: figures/paper_l1_actuators_crop.png Graphic file (type png)
 <use figures/paper_l1_actuators_crop.png>
 Package pdftex.def Info: figures/paper_l1_actuators_crop.png  used on input lin
-e 277.
+e 276.
 (pdftex.def)             Requested size: 139.13396pt x 142.26378pt.
-<figures/paper_l1_rules_crop.png, id=421, 1475.5125pt x 341.275pt>
+<figures/paper_l1_rules_crop.png, id=425, 1475.5125pt x 341.275pt>
 File: figures/paper_l1_rules_crop.png Graphic file (type png)
 <use figures/paper_l1_rules_crop.png>
 Package pdftex.def Info: figures/paper_l1_rules_crop.png  used on input line 28
-1.
+0.
 (pdftex.def)             Requested size: 505.12177pt x 116.82869pt.
-
-Underfull \vbox (badness 1838) has occurred while \output is active []
-
 
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
 Package epstopdf Info: Source file: <logo.eps>
-(epstopdf)                    date: 2019-09-11 14:20:42
-(epstopdf)                    size: 89567 bytes
+(epstopdf)                    date: 2026-11-10 18:30:23
+(epstopdf)                    size: 90907 bytes
 (epstopdf)             Output file: <logo-eps-converted-to.pdf>
-(epstopdf)                    date: 2026-10-06 14:38:18
+(epstopdf)                    date: 2026-11-10 18:30:23
 (epstopdf)                    size: 6341 bytes
 (epstopdf)             Command: <miktex-epstopdf --outfile=logo-eps-converted-t
 o.pdf logo.eps>
-(epstopdf)             \includegraphics on input line 289.
+(epstopdf)             \includegraphics on input line 288.
 Package epstopdf Info: Output file is already uptodate.
 File: logo-eps-converted-to.pdf Graphic file (type pdf)
 <use logo-eps-converted-to.pdf>
-Package pdftex.def Info: logo-eps-converted-to.pdf  used on input line 289.
+Package pdftex.def Info: logo-eps-converted-to.pdf  used on input line 288.
 (pdftex.def)             Requested size: 24.11993pt x 17.47705pt.
 
 Overfull \hbox (505.12177pt too wide) has occurred while \output is active
@@ -951,33 +943,25 @@ Underfull \hbox (badness 10000) has occurred while \output is active
 ng> <./figures/paper_l1_wizard_crop.png (PNG copy)> <./figures/paper_l1_sensors
 _crop.png (PNG copy)> <./figures/paper_l1_actuators_crop.png (PNG copy)> <./fig
 ures/paper_l1_rules_crop.png (PNG copy)>]
-<figures/sequence_layer1_paper.pdf, id=442, 263.22038pt x 408.4871pt>
+<figures/sequence_layer1_paper.pdf, id=445, 263.22038pt x 408.4871pt>
 File: figures/sequence_layer1_paper.pdf Graphic file (type pdf)
 <use figures/sequence_layer1_paper.pdf>
 Package pdftex.def Info: figures/sequence_layer1_paper.pdf  used on input line 
-292.
+291.
 (pdftex.def)             Requested size: 242.67355pt x 376.59805pt.
-
-Underfull \vbox (badness 1320) has occurred while \output is active []
-
-
-Underfull \hbox (badness 3679) in paragraph at lines 300--301
-\T1/ptm/n/n/10 Layer 2 is the Eclipse BaSyx v2 stack or-ches-trated
- []
-
 Package epstopdf Info: Source file: <logo.eps>
-(epstopdf)                    date: 2019-09-11 14:20:42
-(epstopdf)                    size: 89567 bytes
+(epstopdf)                    date: 2026-11-10 18:30:23
+(epstopdf)                    size: 90907 bytes
 (epstopdf)             Output file: <logo-eps-converted-to.pdf>
-(epstopdf)                    date: 2026-10-06 14:38:18
+(epstopdf)                    date: 2026-11-10 18:30:23
 (epstopdf)                    size: 6341 bytes
 (epstopdf)             Command: <miktex-epstopdf --outfile=logo-eps-converted-t
 o.pdf logo.eps>
-(epstopdf)             \includegraphics on input line 310.
+(epstopdf)             \includegraphics on input line 309.
 Package epstopdf Info: Output file is already uptodate.
 File: logo-eps-converted-to.pdf Graphic file (type pdf)
 <use logo-eps-converted-to.pdf>
-Package pdftex.def Info: logo-eps-converted-to.pdf  used on input line 310.
+Package pdftex.def Info: logo-eps-converted-to.pdf  used on input line 309.
 (pdftex.def)             Requested size: 24.11993pt x 17.47705pt.
 
 Overfull \hbox (505.12177pt too wide) has occurred while \output is active
@@ -995,27 +979,27 @@ Underfull \hbox (badness 10000) has occurred while \output is active
  []
 
 [9 <./figures/sequence_layer1_paper.pdf>]
-<figures/fms_pilot_bench.jpg, id=465, 581.92406pt x 581.92406pt>
+<figures/fms_pilot_bench.jpg, id=470, 581.92406pt x 581.92406pt>
 File: figures/fms_pilot_bench.jpg Graphic file (type jpg)
 <use figures/fms_pilot_bench.jpg>
-Package pdftex.def Info: figures/fms_pilot_bench.jpg  used on input line 322.
+Package pdftex.def Info: figures/fms_pilot_bench.jpg  used on input line 321.
 (pdftex.def)             Requested size: 206.27399pt x 206.26926pt.
 
-Underfull \vbox (badness 1005) has occurred while \output is active []
+Underfull \vbox (badness 1424) has occurred while \output is active []
 
 Package epstopdf Info: Source file: <logo.eps>
-(epstopdf)                    date: 2019-09-11 14:20:42
-(epstopdf)                    size: 89567 bytes
+(epstopdf)                    date: 2026-11-10 18:30:23
+(epstopdf)                    size: 90907 bytes
 (epstopdf)             Output file: <logo-eps-converted-to.pdf>
-(epstopdf)                    date: 2026-10-06 14:38:18
+(epstopdf)                    date: 2026-11-10 18:30:23
 (epstopdf)                    size: 6341 bytes
 (epstopdf)             Command: <miktex-epstopdf --outfile=logo-eps-converted-t
 o.pdf logo.eps>
-(epstopdf)             \includegraphics on input line 328.
+(epstopdf)             \includegraphics on input line 327.
 Package epstopdf Info: Output file is already uptodate.
 File: logo-eps-converted-to.pdf Graphic file (type pdf)
 <use logo-eps-converted-to.pdf>
-Package pdftex.def Info: logo-eps-converted-to.pdf  used on input line 328.
+Package pdftex.def Info: logo-eps-converted-to.pdf  used on input line 327.
 (pdftex.def)             Requested size: 24.11993pt x 17.47705pt.
 
 Overfull \hbox (505.12177pt too wide) has occurred while \output is active
@@ -1033,25 +1017,28 @@ Underfull \hbox (badness 10000) has occurred while \output is active
  []
 
 [10 <./figures/fms_pilot_bench.jpg (PNG copy)>]
-<figures/5-unity_annotated.png, id=476, 1371.1225pt x 914.41624pt>
+<figures/5-unity_annotated.png, id=481, 1371.1225pt x 914.41624pt>
 File: figures/5-unity_annotated.png Graphic file (type png)
 <use figures/5-unity_annotated.png>
-Package pdftex.def Info: figures/5-unity_annotated.png  used on input line 345.
+Package pdftex.def Info: figures/5-unity_annotated.png  used on input line 344.
 
 (pdftex.def)             Requested size: 242.67355pt x 161.83911pt.
+
+Underfull \vbox (badness 2142) has occurred while \output is active []
+
 Package epstopdf Info: Source file: <logo.eps>
-(epstopdf)                    date: 2019-09-11 14:20:42
-(epstopdf)                    size: 89567 bytes
+(epstopdf)                    date: 2026-11-10 18:30:23
+(epstopdf)                    size: 90907 bytes
 (epstopdf)             Output file: <logo-eps-converted-to.pdf>
-(epstopdf)                    date: 2026-10-06 14:38:18
+(epstopdf)                    date: 2026-11-10 18:30:23
 (epstopdf)                    size: 6341 bytes
 (epstopdf)             Command: <miktex-epstopdf --outfile=logo-eps-converted-t
 o.pdf logo.eps>
-(epstopdf)             \includegraphics on input line 376.
+(epstopdf)             \includegraphics on input line 379.
 Package epstopdf Info: Output file is already uptodate.
 File: logo-eps-converted-to.pdf Graphic file (type pdf)
 <use logo-eps-converted-to.pdf>
-Package pdftex.def Info: logo-eps-converted-to.pdf  used on input line 376.
+Package pdftex.def Info: logo-eps-converted-to.pdf  used on input line 379.
 (pdftex.def)             Requested size: 24.11993pt x 17.47705pt.
 
 Overfull \hbox (505.12177pt too wide) has occurred while \output is active
@@ -1069,40 +1056,40 @@ Underfull \hbox (badness 10000) has occurred while \output is active
  []
 
 [11 <./figures/5-unity_annotated.png (PNG copy)>]
-Underfull \hbox (badness 10000) in paragraph at lines 419--420
+Underfull \hbox (badness 10000) in paragraph at lines 418--419
 \T1/ptm/n/n/10 A para-met-ric bench-mark was ex-e-cuted for $\OML/cmm/m/it/10 N
  \OMS/cmsy/m/n/10 2
  []
 
-<figures/paper_eval_startup.pdf, id=488, 237.20589pt x 216.1676pt>
+<figures/paper_eval_startup.pdf, id=493, 237.20589pt x 216.1676pt>
 File: figures/paper_eval_startup.pdf Graphic file (type pdf)
 <use figures/paper_eval_startup.pdf>
-Package pdftex.def Info: figures/paper_eval_startup.pdf  used on input line 446
+Package pdftex.def Info: figures/paper_eval_startup.pdf  used on input line 445
 .
 (pdftex.def)             Requested size: 242.45628pt x 220.9531pt.
-<figures/paper_eval_fps.pdf, id=489, 255.91734pt x 172.8056pt>
+<figures/paper_eval_fps.pdf, id=494, 255.91734pt x 172.8056pt>
 File: figures/paper_eval_fps.pdf Graphic file (type pdf)
 <use figures/paper_eval_fps.pdf>
-Package pdftex.def Info: figures/paper_eval_fps.pdf  used on input line 449.
+Package pdftex.def Info: figures/paper_eval_fps.pdf  used on input line 448.
 (pdftex.def)             Requested size: 242.45628pt x 163.72139pt.
 
-Underfull \hbox (badness 3000) in paragraph at lines 454--455
+Underfull \hbox (badness 3000) in paragraph at lines 453--454
 []\T1/ptm/n/n/10 Startup time grows mod-er-ately up to 250 mod-ules
  []
 
 Package epstopdf Info: Source file: <logo.eps>
-(epstopdf)                    date: 2019-09-11 14:20:42
-(epstopdf)                    size: 89567 bytes
+(epstopdf)                    date: 2026-11-10 18:30:23
+(epstopdf)                    size: 90907 bytes
 (epstopdf)             Output file: <logo-eps-converted-to.pdf>
-(epstopdf)                    date: 2026-10-06 14:38:18
+(epstopdf)                    date: 2026-11-10 18:30:23
 (epstopdf)                    size: 6341 bytes
 (epstopdf)             Command: <miktex-epstopdf --outfile=logo-eps-converted-t
 o.pdf logo.eps>
-(epstopdf)             \includegraphics on input line 467.
+(epstopdf)             \includegraphics on input line 466.
 Package epstopdf Info: Output file is already uptodate.
 File: logo-eps-converted-to.pdf Graphic file (type pdf)
 <use logo-eps-converted-to.pdf>
-Package pdftex.def Info: logo-eps-converted-to.pdf  used on input line 467.
+Package pdftex.def Info: logo-eps-converted-to.pdf  used on input line 466.
 (pdftex.def)             Requested size: 24.11993pt x 17.47705pt.
 
 Overfull \hbox (505.12177pt too wide) has occurred while \output is active
@@ -1120,21 +1107,24 @@ Underfull \hbox (badness 10000) has occurred while \output is active
  []
 
 [12]
+Underfull \vbox (badness 2529) has occurred while \output is active []
+
+
 Underfull \vbox (badness 1546) has occurred while \output is active []
 
 Package epstopdf Info: Source file: <logo.eps>
-(epstopdf)                    date: 2019-09-11 14:20:42
-(epstopdf)                    size: 89567 bytes
+(epstopdf)                    date: 2026-11-10 18:30:23
+(epstopdf)                    size: 90907 bytes
 (epstopdf)             Output file: <logo-eps-converted-to.pdf>
-(epstopdf)                    date: 2026-10-06 14:38:18
+(epstopdf)                    date: 2026-11-10 18:30:23
 (epstopdf)                    size: 6341 bytes
 (epstopdf)             Command: <miktex-epstopdf --outfile=logo-eps-converted-t
 o.pdf logo.eps>
-(epstopdf)             \includegraphics on input line 481.
+(epstopdf)             \includegraphics on input line 480.
 Package epstopdf Info: Output file is already uptodate.
 File: logo-eps-converted-to.pdf Graphic file (type pdf)
 <use logo-eps-converted-to.pdf>
-Package pdftex.def Info: logo-eps-converted-to.pdf  used on input line 481.
+Package pdftex.def Info: logo-eps-converted-to.pdf  used on input line 480.
 (pdftex.def)             Requested size: 24.11993pt x 17.47705pt.
 
 Overfull \hbox (505.12177pt too wide) has occurred while \output is active
@@ -1194,18 +1184,18 @@ ICE-
  []
 
 Package epstopdf Info: Source file: <logo.eps>
-(epstopdf)                    date: 2019-09-11 14:20:42
-(epstopdf)                    size: 89567 bytes
+(epstopdf)                    date: 2026-11-10 18:30:23
+(epstopdf)                    size: 90907 bytes
 (epstopdf)             Output file: <logo-eps-converted-to.pdf>
-(epstopdf)                    date: 2026-10-06 14:38:18
+(epstopdf)                    date: 2026-11-10 18:30:23
 (epstopdf)                    size: 6341 bytes
 (epstopdf)             Command: <miktex-epstopdf --outfile=logo-eps-converted-t
 o.pdf logo.eps>
-(epstopdf)             \includegraphics on input line 186.
+(epstopdf)             \includegraphics on input line 187.
 Package epstopdf Info: Output file is already uptodate.
 File: logo-eps-converted-to.pdf Graphic file (type pdf)
 <use logo-eps-converted-to.pdf>
-Package pdftex.def Info: logo-eps-converted-to.pdf  used on input line 186.
+Package pdftex.def Info: logo-eps-converted-to.pdf  used on input line 187.
 (pdftex.def)             Requested size: 24.11993pt x 17.47705pt.
 
 Overfull \hbox (505.12177pt too wide) has occurred while \output is active
@@ -1223,73 +1213,73 @@ Underfull \hbox (badness 10000) has occurred while \output is active
  []
 
 [14]
-Underfull \hbox (badness 3601) in paragraph at lines 202--206
+Underfull \hbox (badness 3601) in paragraph at lines 215--219
 []\T1/ptm/m/n/7.61 M. Pa-j-pach, P. Dra-hos, R. Pribis, and E. Kucera, ``Educat
 ional-
  []
 
 
-Underfull \hbox (badness 1668) in paragraph at lines 238--243
+Underfull \hbox (badness 1668) in paragraph at lines 244--249
 \T1/ptm/m/n/7.61 er-a-tion of sim-u-la-tion mod-els for dig-i-tal twins from st
 ate-of-the-art
  []
 
-LaTeX Font Info:    Calculating math sizes for size <7.61> on input line 280.
+LaTeX Font Info:    Calculating math sizes for size <7.61> on input line 286.
 )
 
 Package hyperref Warning: The anchor of a bookmark and its parent's must not
-(hyperref)                be the same. Added a new anchor on input line 489.
+(hyperref)                be the same. Added a new anchor on input line 488.
 
-<figures/gouve.jpg, id=554, 178.266pt x 222.8325pt>
+<figures/gouve.jpg, id=560, 178.266pt x 222.8325pt>
 File: figures/gouve.jpg Graphic file (type jpg)
 <use figures/gouve.jpg>
-Package pdftex.def Info: figures/gouve.jpg  used on input line 489.
+Package pdftex.def Info: figures/gouve.jpg  used on input line 488.
 (pdftex.def)             Requested size: 72.27077pt x 90.33847pt.
 File: figures/gouve.jpg Graphic file (type jpg)
 <use figures/gouve.jpg>
-Package pdftex.def Info: figures/gouve.jpg  used on input line 489.
+Package pdftex.def Info: figures/gouve.jpg  used on input line 488.
 (pdftex.def)             Requested size: 72.27077pt x 90.33847pt.
 
-Underfull \hbox (badness 1910) in paragraph at lines 489--491
+Underfull \hbox (badness 1910) in paragraph at lines 488--490
 []\T1/phv/m/n/8 TIAGO GOU-VEIA \T1/ptm/n/n/8 is cur-rently pur-su-ing the
  []
 
-<figures/freit.jpg, id=557, 60.7068pt x 75.8835pt>
+<figures/freit.jpg, id=563, 60.7068pt x 75.8835pt>
 File: figures/freit.jpg Graphic file (type jpg)
 <use figures/freit.jpg>
-Package pdftex.def Info: figures/freit.jpg  used on input line 493.
+Package pdftex.def Info: figures/freit.jpg  used on input line 492.
 (pdftex.def)             Requested size: 72.26974pt x 90.3372pt.
 File: figures/freit.jpg Graphic file (type jpg)
 <use figures/freit.jpg>
-Package pdftex.def Info: figures/freit.jpg  used on input line 493.
+Package pdftex.def Info: figures/freit.jpg  used on input line 492.
 (pdftex.def)             Requested size: 72.26974pt x 90.3372pt.
-<figures/rocha.jpg, id=560, 178.266pt x 222.8325pt>
+<figures/rocha.jpg, id=566, 178.266pt x 222.8325pt>
 File: figures/rocha.jpg Graphic file (type jpg)
 <use figures/rocha.jpg>
-Package pdftex.def Info: figures/rocha.jpg  used on input line 497.
+Package pdftex.def Info: figures/rocha.jpg  used on input line 496.
 (pdftex.def)             Requested size: 72.27077pt x 90.33847pt.
 File: figures/rocha.jpg Graphic file (type jpg)
 <use figures/rocha.jpg>
-Package pdftex.def Info: figures/rocha.jpg  used on input line 497.
+Package pdftex.def Info: figures/rocha.jpg  used on input line 496.
 (pdftex.def)             Requested size: 72.27077pt x 90.33847pt.
 
-Underfull \hbox (badness 1708) in paragraph at lines 497--499
+Underfull \hbox (badness 1708) in paragraph at lines 496--498
 \T1/ptm/n/n/8 IEEE) re-ceived the M.Sc. and Ph.D. de-grees
  []
 
 Package epstopdf Info: Source file: <logo.eps>
-(epstopdf)                    date: 2019-09-11 14:20:42
-(epstopdf)                    size: 89567 bytes
+(epstopdf)                    date: 2026-11-10 18:30:23
+(epstopdf)                    size: 90907 bytes
 (epstopdf)             Output file: <logo-eps-converted-to.pdf>
-(epstopdf)                    date: 2026-10-06 14:38:18
+(epstopdf)                    date: 2026-11-10 18:30:23
 (epstopdf)                    size: 6341 bytes
 (epstopdf)             Command: <miktex-epstopdf --outfile=logo-eps-converted-t
 o.pdf logo.eps>
-(epstopdf)             \includegraphics on input line 503.
+(epstopdf)             \includegraphics on input line 502.
 Package epstopdf Info: Output file is already uptodate.
 File: logo-eps-converted-to.pdf Graphic file (type pdf)
 <use logo-eps-converted-to.pdf>
-Package pdftex.def Info: logo-eps-converted-to.pdf  used on input line 503.
+Package pdftex.def Info: logo-eps-converted-to.pdf  used on input line 502.
 (pdftex.def)             Requested size: 24.11993pt x 17.47705pt.
 
 Overfull \hbox (505.12177pt too wide) has occurred while \output is active
@@ -1310,23 +1300,23 @@ Underfull \hbox (badness 10000) has occurred while \output is active
 (paper.aux)
  ***********
 LaTeX2e <2026-06-01>
-L3 programming layer <2026-07-20>
+L3 programming layer <2026-06-18>
  ***********
 
 
 LaTeX Font Warning: Some font shapes were not available, defaults substituted.
 
 Package rerunfilecheck Info: File `paper.out' has not changed.
-(rerunfilecheck)             Checksum: DFDC7A26DE8F1121E0F8B48A6AC6DD33;6781.
+(rerunfilecheck)             Checksum: 794453E03A6542607FD4C527D8FE2A9A;6775.
  ) 
 Here is how much of TeX's memory you used:
- 13144 strings out of 467501
- 213358 string characters out of 5408550
- 649710 words of memory out of 5000000
- 42071 multiletter control sequences out of 15000+600000
+ 13149 strings out of 467510
+ 213412 string characters out of 5408794
+ 649485 words of memory out of 5000000
+ 42065 multiletter control sequences out of 15000+600000
  729440 words of font info for 186 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 74i,12n,117p,2321b,636s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 74i,12n,117p,2461b,634s stack positions out of 10000i,1000n,20000p,200000b,200000s
 
 pdfTeX warning (dest): name{section*.1} has been referenced but does not exist,
  replaced by a fixed one
@@ -1351,9 +1341,9 @@ vetic/uhvro8a.pfb><C:/Users/LazyT/AppData/Local/Programs/MiKTeX/fonts/type1/urw
 /times/utmb8a.pfb><C:/Users/LazyT/AppData/Local/Programs/MiKTeX/fonts/type1/urw
 /times/utmr8a.pfb><C:/Users/LazyT/AppData/Local/Programs/MiKTeX/fonts/type1/urw
 /times/utmri8a.pfb>
-Output written on paper.pdf (15 pages, 4729872 bytes).
+Output written on paper.pdf (15 pages, 4730161 bytes).
 PDF statistics:
- 671 PDF objects out of 1000 (max. 8388607)
- 112 named destinations out of 1000 (max. 500000)
+ 677 PDF objects out of 1000 (max. 8388607)
+ 114 named destinations out of 1000 (max. 500000)
  391 words of extra memory for PDF output out of 10000 (max. 10000000)
 
