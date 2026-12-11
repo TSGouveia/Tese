@@ -1,2 +1,5 @@
 # Auto detect text files and perform LF normalization
 * text=auto
+Apresentacao/demo/Demo[[:space:]]V0.mp4 filter=lfs diff=lfs merge=lfs -text
+Apresentacao/demo/Demo[[:space:]]V0[[:space:]]mute.mp4 filter=lfs diff=lfs merge=lfs -text
+Apresentacao/pptx/apresentacao_v3.pptx filter=lfs diff=lfs merge=lfs -text
