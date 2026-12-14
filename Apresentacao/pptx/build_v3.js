@@ -697,18 +697,16 @@ E o "sem programar" é parcial: só foi demonstrado por mim, não testado com ut
   SECTION = "5 · Conclusions";
   // =================== 25. LIMITAÇÕES ===================
   {
-    const s = slide("Validated on one bench, with four limitations",
+    const s = slide("Validated on one bench, with three limitations",
 `Há limitações, e prefiro ser eu a dizê-las.
 [CLIQUE 1] Não fiz estudo de usabilidade: o "sem código" não foi validado com utilizadores reais.
 Só testei numa bancada, com um PLC e um protocolo TCP próprio.
-Durante cerca de 13% do tempo há algum pino desalinhado, quase sempre por instantes, por causa das diferenças entre a física simulada e a real.
 E acima de 250 módulos o arranque cresce mais do que linearmente.`);
     rowsTable(s, ["Limitation", "Evidence", "Next step"], [
       ["No user study", "No-code tool used only by the author", "Usability study with engineers"],
       ["Narrow validation", "One bench, one PLC, custom TCP protocol", "OPC UA / AID, other PLCs"],
-      ["Physics ≠ reality", "12.7 % of the time a pin differs (mostly short transients)", "Calibrate belt speeds from DT logs"],
-      ["Startup scaling", "Super-linear above 250 modules", "Threaded cooking, incremental startup"]],
-      X0, 1.6, [2.6, 5.2, 4.3], { fs: 16, rowH: 0.95, anims: Array(4).fill("a1") });
+      ["Scale beyond 250 modules", "Real time up to 250, startup grows faster than linearly above that", "Load assets in parallel, not one by one"]],
+      X0, 1.6, [2.6, 5.2, 4.3], { fs: 16, rowH: 0.95, anims: Array(3).fill("a1") });
   }
 
   // =================== 26. CONCLUSÕES ===================

@@ -239,13 +239,12 @@ Juntando os três resultados com a demonstração, verifico os requisitos que ap
 **[CLIQUE 2]** Os não funcionais: baixa latência e camadas desacopladas, cumpridos. A escala está garantida até 250 módulos.
 E o "sem programar" é parcial: só foi demonstrado por mim, não testado com utilizadores.
 
-## Slide 24: Validated on one bench, with four limitations
+## Slide 24: Validated on one bench, with three limitations
 
 Há limitações, e prefiro ser eu a dizê-las.
 
 **[CLIQUE 1]** Não fiz estudo de usabilidade: o "sem código" não foi validado com utilizadores reais.
 Só testei numa bancada, com um PLC e um protocolo TCP próprio.
-Durante cerca de 13% do tempo há algum pino desalinhado, quase sempre por instantes, por causa das diferenças entre a física simulada e a real.
 E acima de 250 módulos o arranque cresce mais do que linearmente.
 
 ## Slide 25: Conclusions
