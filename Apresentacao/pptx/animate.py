@@ -26,7 +26,7 @@ def timing(groups):
                 f'<p:set><p:cBhvr><p:cTn id="{i()}" dur="1" fill="hold"><p:stCondLst><p:cond delay="0"/></p:stCondLst></p:cTn>'
                 f'<p:tgtEl><p:spTgt spid="{spid}"/></p:tgtEl><p:attrNameLst><p:attrName>style.visibility</p:attrName></p:attrNameLst>'
                 f'</p:cBhvr><p:to><p:strVal val="visible"/></p:to></p:set>'
-                f'<p:animEffect transition="in" filter="{'wipe(down)' if wipe else 'fade'}"><p:cBhvr><p:cTn id="{i()}" dur="{600 if wipe else 450}"/>'
+                f'<p:animEffect transition="in" filter="{"wipe(down)" if wipe else "fade"}"><p:cBhvr><p:cTn id="{i()}" dur="{600 if wipe else 450}"/>'
                 f'<p:tgtEl><p:spTgt spid="{spid}"/></p:tgtEl></p:cBhvr></p:animEffect>'
                 f'</p:childTnLst></p:cTn></p:par>')
         clicks.append(
@@ -62,11 +62,9 @@ for item in zin.infolist():
             ks = re.findall(r"<p:(sp|pic|graphicFrame|cxnSp)>", x[:m.start()]); kind = ks[-1] if ks else ""
             g = re.match(r"a(\d+)(?!\d)", name)
             if g:
-                groups[int(g.group(1))].append((spid, kind == "sp", "-L" in name))
+                groups[int(g.group(1))].append((spid, kind == "sp", False))  # sempre fade, sem wipe
         x = re.sub(r"<p:transition.*?</p:transition>|<p:transition[^>]*/>", "", x, flags=re.S)
-        if 'name="cover-mark"' in x: extra = '<p:transition spd="slow"><p:fade thruBlk="1"/></p:transition>'
-        elif 'name="section-mark"' in x: extra = '<p:transition spd="slow"><p:push dir="l"/></p:transition>'
-        else: extra = '<p:transition spd="med"><p:fade/></p:transition>'
+        extra = ""  # sem transições entre slides
         if groups:
             extra += timing(groups)
         x = x.replace("</p:clrMapOvr>", "</p:clrMapOvr>" + extra, 1) if "</p:clrMapOvr>" in x else x.replace("</p:sld>", extra + "</p:sld>")
