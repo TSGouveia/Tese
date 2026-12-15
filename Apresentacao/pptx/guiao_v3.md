@@ -187,9 +187,10 @@ Ninguém a montou no editor: o runtime pediu os ativos ao BaSyx e construiu-a em
 ## Slide 18: Demonstration
 
 Agora vou mostrar isto a acontecer, na bancada real.
-Tenho o runtime a correr com a cena gerada a partir do registry. Vou publicar um módulo novo a partir da aplicação de modelação...
-e ele aparece na cena, sem recompilar nada.
-Depois passo para modo digital twin, ligado ao PLC, e vemos a peça a andar na bancada e no digital twin ao mesmo tempo.
+Primeiro modelo o ativo e publico o seu AAS, e defino a lógica de controlo, sem escrever código.
+Depois arranco o runtime: a cena é montada a partir do registo, já com o estado inicial da bancada.
+Altero o AAS com o sistema a correr, e a mudança aparece sem recompilar nada.
+Por fim, o ciclo completo ligado ao PLC: a peça anda na bancada e no digital twin ao mesmo tempo, e se houver um erro o sistema recupera.
 
 SE A DEMO FALHAR: carregar no clique seguinte para o vídeo começar a tocar, e narrar por cima. Sem pedir desculpa duas vezes.
 

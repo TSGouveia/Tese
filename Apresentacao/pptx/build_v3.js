@@ -259,7 +259,7 @@ Em baixo à direita está a ideia toda em duas imagens: à esquerda a bancada re
 [CLIQUE 3] E aqui está o custo: cada reconfiguração obriga a fazer de novo o commissioning da linha antes de voltar a produzir. Isso é tempo de paragem e esforço de engenharia, sempre que a linha muda.`);
     const M = [["Small batches,\nhigh variety", `Mass customization replaces mass production ${cite("Rocha2024")}.`],
       ["Modular, reconfigurable lines", `Conveyors, stations and robots are added, removed or moved for each product ${cite("Rocha2024")}.`],
-      ["Re-commissioning", `Every change must be validated again before production restarts: downtime and engineering effort ${cite("Striffler2023")}.`]];
+      ["Re-commissioning", `Every change must be validated again before production restarts ${cite("Striffler2023")}.`]];
     M.forEach(([h, d], i) => {
       const x = X0 + i * 4.15, a = "a" + (i + 1);
       box(s, x, 2.0, 3.6, 1.5, h, a, { fs: 18, bold: true, fill: i == 2 ? HEAD : "FFFFFF" });
@@ -291,7 +291,7 @@ Naturalmente, outros já tentaram automatizar partes disto. Vejamos o que existe
       txt(s, rich("Digital twin: ", `physical and virtual asset exchange data automatically, in both directions ${cite("Kritzinger2018")}.`),
         { x: 8.3, y: DY + 0.15, w: 4.43, h: 0.7, fontSize: 16, color: TEXT, align: "left", objectName: "a1-def" });
       txt(s, "Building one today takes these manual steps:", { x: X0, y: 3.15, w: CW, h: 0.4, fontSize: 18, color: MUTED, align: "center", objectName: "a2-intro" }); }
-    const steps = [["CAD model", "a2"], ["Simplify geometry,\nadd axes and sensors", "a2"], ["Place in a\n(proprietary) editor", "a3"],
+    const steps = [["CAD model", "a2"], ["Simplify geometry,\nadd axes and sensors", "a2"], ["Place in an\neditor", "a3"],
       ["Script the\nmotion", "a3"], ["Map PLC I/O\nby hand", "a4"], ["Compile", "a4"]];
     steps.forEach(([t, a], i) => {
       const x = X0 + i * 2.05;
@@ -348,8 +348,8 @@ Vejamos com mais detalhe os mais próximos.`);
 Nestas partes, geração a partir de CAD e AML e co-simulação FMI, são mais fortes do que o meu trabalho, e reconheço-o.
 A diferença está noutro ponto, e é a lacuna que vem a seguir: aqui o AAS continua a ser a fonte de verdade em runtime, a cena é montada em memória sem compilar, e o mesmo modelo serve virtual commissioning e digital twin.`);
     const W3 = (CW - 2 * 0.4) / 3;
-    [[`Alexopoulos et al. ${cite("Alexopoulos2025")}`, "Alexopoulos2025", "rel_alexopoulos.png", "Scene from CAD + AutomationML, live sync.", "AML is translated, the build is compiled."],
-     [`Schaper et al. ${cite("Schaper2025")}`, "Schaper2025", null, "Behavior models from engineering data, FMI.", "Offline VC only, no live hardware."],
+    [[`Alexopoulos et al. ${cite("Alexopoulos2025")}`, "Alexopoulos2025", "rel_alexopoulos.png", "Scene from CAD + AutomationML, live sync.", "AML is translated and the build is compiled."],
+     [`Schaper et al. ${cite("Schaper2025")}`, "Schaper2025", null, "Behavior models from engineering data, for co-simulation.", "Offline VC only, no live hardware."],
      [`Chowdhury et al. ${cite("Chowdhury2025")}`, "Chowdhury2025", "rel_chowdhury.png", "Kinematics from CAD into a game engine.", "Editor scripts, offline."]].forEach(([h, key, file, plus, minus], i) => {
       const x = X0 + i * (W3 + 0.4), a = "a" + (i + 1);
       txt(s, h, { x, y: 1.45, w: W3, h: 0.4, fontSize: 18, bold: true, objectName: a + "-h" });
@@ -406,7 +406,7 @@ Ou seja, os ingredientes existem soltos, mas nada junta tudo num AAS que chegue 
     // direita: submodelos que já existem (IDTA) e os que a simulação precisa
     const RX = X0 + 5.6, RW = CW - 5.6;
     txt(s, "Submodels with IDTA templates", { x: RX, y: 1.5, w: RW, h: 0.3, fontSize: 14, bold: true, color: MUTED, objectName: "a1-h1" });
-    ["Digital Nameplate (02006)", "Technical Data (02003)", "Handover Documentation (02004)"].forEach((n, i) =>
+    ["Digital Nameplate (02006)", "Technical Data (02003)", "Documentation (02004)"].forEach((n, i) =>
       box(s, RX, 1.85 + i * 0.5, RW, 0.42, n, "a1-e" + i, { fs: 15, fill: HEAD, line: RULE }));
     txt(s, "Needed to simulate and connect the asset", { x: RX, y: 3.45, w: RW, h: 0.3, fontSize: 14, bold: true, color: ACC, objectName: "a2-h2" });
     [["Geometry", "02026: mesh only, no pivots or sensors"],
@@ -428,7 +428,7 @@ Ou seja, os ingredientes existem soltos, mas nada junta tudo num AAS que chegue 
 [CLIQUE 1] Será que conseguimos usar a norma da Indústria 4.0, o Asset Administration Shell, para descrever cada máquina uma vez e deixar o digital twin montar-se sozinho, em tempo de execução, sem recompilar nada?
 O resto da apresentação é a resposta a esta pergunta.`);
     s.addShape(pres.shapes.RECTANGLE, { x: 1.2, y: 2.3, w: 0.06, h: 2.4, fill: { color: ACC }, line: { color: ACC, width: 0 }, objectName: "a1-bar" });
-    txt(s, "How can standardized Asset Administration Shells be used to procedurally assemble and synchronize interactive, simulation-based Digital Twins at runtime?",
+    txt(s, "How can standardized Asset Administration Shells be used to procedurally assemble and synchronize interactive, physics-enabled Digital Twins at runtime?",
       { x: 1.55, y: 2.3, w: 10.2, h: 2.4, fontSize: 30, italic: true, valign: "middle", objectName: "a1-rq" });
   }
 
@@ -467,7 +467,7 @@ Com isto, um único ficheiro chega para simular a máquina. O modelo de dados co
     rowsTable(s, ["Submodel", "Content"], [
       ["VisualStructure", "3D mesh and node hierarchy"],
       ["BehaviorMapping", "Motion axes, limits, sensor volumes"],
-      ["VirtualPins", "Inputs and outputs, named as in the PLC"],
+      ["VirtualPins", "Inputs and outputs"],
       ["ControlLogic", "Rules linking events to actions"],
       ["NetworkEndpoint", "IP address, port, protocol"]],
       X0, 1.7, [3.6, 8.5], { fs: 16, rowH: 0.75, anims: Array(5).fill("a1") });
@@ -484,7 +484,7 @@ Com isto, um único ficheiro chega para simular a máquina. O modelo de dados co
 As camadas só falam por ficheiros ou APIs, por isso posso trocar qualquer uma, por exemplo o Unity por outro motor, sem mexer nas outras.`);
     await layered(s, IMG + "Arquitetura.drawio.png", X0, 1.45, 4.0, 5.4, [[0, 0.335, "a2"], [0.335, 0.665, "a3"], [0.665, 1, "a4"]]);
     rowsTable(s, ["Layer", "Role"], [
-      ["L0", "Digitization (optional): scan the asset and clean the geometry"],
+      ["L0", "Digitization: scan the asset and clean the geometry"],
       ["L1", "No-code modeling: describe the asset and export an AASX package"],
       ["L2", "Repository and registry: store the packages and list the assets"],
       ["L3", "Runtime: assemble the scene and run it as VC or DT"]],
@@ -608,13 +608,14 @@ Ninguém a montou no editor: o runtime pediu os ativos ao BaSyx e construiu-a em
   {
     const s = slide("Demonstration",
 `Agora vou mostrar isto a acontecer, na bancada real.
-Tenho o runtime a correr com a cena gerada a partir do registry. Vou publicar um módulo novo a partir da aplicação de modelação...
-e ele aparece na cena, sem recompilar nada.
-Depois passo para modo digital twin, ligado ao PLC, e vemos a peça a andar na bancada e no digital twin ao mesmo tempo.
+Primeiro modelo o ativo e publico o seu AAS, e defino a lógica de controlo, sem escrever código.
+Depois arranco o runtime: a cena é montada a partir do registo, já com o estado inicial da bancada.
+Altero o AAS com o sistema a correr, e a mudança aparece sem recompilar nada.
+Por fim, o ciclo completo ligado ao PLC: a peça anda na bancada e no digital twin ao mesmo tempo, e se houver um erro o sistema recupera.
 
 SE A DEMO FALHAR: carregar no clique seguinte para o vídeo começar a tocar, e narrar por cima. Sem pedir desculpa duas vezes.`);
-    numbered(s, ["Runtime running with the bench", "Publish a new AASX from L1", "The module appears, without a rebuild",
-      "Connect to the PLC and move a part"], X0, 1.6, 4.7, { fs: 18, gap: 0.9 });
+    numbered(s, ["Model the asset and publish its AAS", "Set up the control logic", "Scene built from the registry at startup",
+      "Change the AAS while it runs, no rebuild", "Full loop with the PLC, with error recovery"], X0, 1.6, 4.7, { fs: 18, gap: 0.85 });
     // o vídeo é inserido depois pelo PowerPoint (insert_video.ps1); aqui fica só o lugar
     s.addShape(pres.shapes.RECTANGLE, { x: 5.6, y: 1.6, w: 7.13, h: 4.01, fill: { color: HEAD }, line: { color: RULE, width: 0 }, objectName: "video-slot" });
     frame(s, { x: 5.6, y: 1.6, w: 7.13, h: 4.01 });
@@ -704,7 +705,7 @@ Só testei numa bancada, com um PLC e um protocolo TCP próprio.
 E acima de 250 módulos o arranque cresce mais do que linearmente.`);
     rowsTable(s, ["Limitation", "Evidence", "Next step"], [
       ["No user study", "No-code tool used only by the author", "Usability study with engineers"],
-      ["Narrow validation", "One bench, one PLC, custom TCP protocol", "OPC UA / AID, other PLCs"],
+      ["Narrow validation", "One bench, one PLC, custom TCP protocol", "OPC UA, other PLCs"],
       ["Scale beyond 250 modules", "Real time up to 250, startup grows faster than linearly above that", "Load assets in parallel, not one by one"]],
       X0, 1.6, [2.6, 5.2, 4.3], { fs: 16, rowH: 0.95, anims: Array(3).fill("a1") });
   }
