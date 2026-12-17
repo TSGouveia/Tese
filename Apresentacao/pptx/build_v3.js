@@ -21,17 +21,17 @@ const script = []; // [titulo, notas]
 // ---------- referências (da bibliografia do paper, numeradas pela ordem de aparecimento) ----------
 const REFS = {
   Khan2025: "M. Q. Khan et al., “Impact of Digital Twins on Real Practices in Manufacturing Industries,” Inventions, vol. 10, 2025.",
-  Rocha2024: "A. D. Rocha, M. Arvana, and N. Freitas, “Human-Centric Digital Twin-Driven Approach for Plug-and-Produce in Modular Cyber-Physical Production Systems,” in Proc. IEEE ETFA, 2024.",
+  Rocha2024: "A. D. Rocha et al., “Human-Centric Digital Twin-Driven Approach for Plug-and-Produce in Modular Cyber-Physical Production Systems,” in Proc. IEEE ETFA, 2024.",
   AshtariTalkhestani2019: "B. Ashtari Talkhestani et al., “An architecture of an Intelligent Digital Twin in a Cyber-Physical Production System,” at – Automatisierungstechnik, 2019.",
   Striffler2023: "N. Striffler and T. Voigt, “Concepts and trends of virtual commissioning – A comprehensive review,” J. Manuf. Syst., vol. 71, 2023.",
   Kritzinger2018: "W. Kritzinger et al., “Digital Twin in manufacturing: A categorical literature review and classification,” IFAC-PapersOnLine, vol. 51, 2018.",
-  Chowdhury2025: "J. Chowdhury, K. Stockman, and J. D. M. De Kooning, “Automating Asset Generation of Motion Systems from CAD Data in a Game Engine Using FMI,” in Proc. IEEE ICPS, 2025.",
+  Chowdhury2025: "J. Chowdhury et al., “Automating Asset Generation of Motion Systems from CAD Data in a Game Engine Using FMI,” in Proc. IEEE ICPS, 2025.",
   Alexopoulos2025: "A. Alexopoulos et al., “A Model-Based Approach to Automated Digital Twin Generation in Manufacturing,” in Proc. SEEDA-CECNSM, 2025.",
   Luder2020: "A. Lüder et al., “Generating Industry 4.0 Asset Administration Shells with Data from Engineering Data Logistics,” in Proc. IEEE ETFA, 2020.",
   Gollner2022: "D. Gollner et al., “Use Case Driven Digital Twin Generation,” in Proc. IEEE ICPS, 2022.",
   Gil2024: "S. Gil et al., “Survey on open-source digital twin frameworks – A case study approach,” Softw. Pract. Exper., vol. 54, 2024.",
   Pajpach2025: "M. Pajpach et al., “Asset Administration Shell – Key-enabling technology of interoperability in Industry 4.0,” in Proc. Int. Conf. Cybernetics and Informatics, 2025.",
-  "Abdel-Aty2022": "T. A. Abdel-Aty, E. Negri, and S. Galparoli, “Asset Administration Shell in Manufacturing: Applications and Relationship with Digital Twin,” IFAC-PapersOnLine, vol. 55, 2022.",
+  "Abdel-Aty2022": "T. A. Abdel-Aty et al., “Asset Administration Shell in Manufacturing: Applications and Relationship with Digital Twin,” IFAC-PapersOnLine, vol. 55, 2022.",
   Schaper2025: "S. Schaper et al., “Automatic Behavior Simulation Model Generation for Virtual Commissioning of Machine Tools through Engineering Data Integration,” in Proc. IEEE ETFA, 2025.",
   Perez2025: "A. Pérez Vaz et al., “Automated Configuration of BaSyx DataBridge using Standardized Asset Administration Shell Interface Modelling,” in Proc. IEEE ETFA, 2025.",
   Pajpach2023: "M. Pajpach et al., “Design of an Educational-development Platform for Digital Twins using the Interoperability of the OPC UA Standard and Industry 4.0 Components,” in Proc. ICECCME, 2023.",
@@ -318,8 +318,8 @@ Vejamos com mais detalhe os mais próximos.`);
     const hdr = ["Approach", "Open standard", "Unified schema", "Procedural runtime", "Physics", "Live HW sync"];
     const rows = [
       [`Alexopoulos et al. ${cite("Alexopoulos2025")}`, "AML", "Partial", "No", "Yes", "Yes"],
-      [`Schaper et al. ${cite("Schaper2025")}`, "AAS / AML", "No", "No", "Yes", "No"],
-      [`Chowdhury et al. ${cite("Chowdhury2025")}`, "Proprietary", "No", "Partial", "Yes", "No"],
+      [`Schaper et al. ${cite("Schaper2025")}`, "AAS / FMI", "No", "No", "No", "No"],
+      [`Chowdhury et al. ${cite("Chowdhury2025")}`, "Proprietary", "No", "Partial", "Partial", "No"],
       [`Pérez Vaz et al. ${cite("Perez2025")}`, "AAS", "No", "No", "No", "Yes"],
       [`Pajpach et al. ${cite("Pajpach2023")}`, "AAS / OPC UA", "No", "No", "Yes", "Yes"],
       [`Garcia et al. ${cite("Garcia2025")}`, "AAS", "No", "No", "No", "Partial"],

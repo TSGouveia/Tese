@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Flashcards do arguente</title>
+<meta name="claude:search" content="Flashcards para preparar a defesa de uma tese de mestrado sobre gémeos digitais gerados a partir de Asset Administration Shells. Cada cartão tem uma pergunta provável do júri; clica-se para ver a resposta curta e onde está o risco. Filtros por tema, baralhar e marcar o que já se sabe. Parecido com Anki ou cartões de estudo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#e7e4df,#171513);--ink:light-dark(#141210,#ece8e2);--mut:light-dark(#5d5750,#a59d93);--pan:light-dark(#fff,#221f1c);--line:light-dark(#cfcac2,#38332e);--acc:#c8371e;--ok:light-dark(#2f6b3a,#7fbf86)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+main{max-width:980px;margin:0 auto;padding:24px 16px 48px}
+h1{font-size:clamp(30px,5vw,46px);line-height:1.05;margin:0 0 6px;font-weight:700}
+.sub{color:var(--mut);margin:0 0 18px;max-width:68ch}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+button{font:inherit;color:inherit;cursor:pointer;border:1px solid var(--line);background:var(--pan);border-radius:8px;min-height:44px;padding:8px 14px}
+button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px;color:var(--mut);font-size:14px}
+.prog{flex:1 1 200px;height:8px;background:var(--line);border-radius:4px;overflow:hidden}
+.prog i{display:block;height:100%;background:var(--ok);width:0}
+.card{background:var(--pan);border:1px solid var(--line);border-radius:14px;padding:clamp(20px,4vw,40px);min-height:380px;display:flex;flex-direction:column;cursor:pointer}
+.meta{display:flex;gap:10px;flex-wrap:wrap;font-size:14px;color:var(--mut);margin-bottom:14px}
+.flag{color:var(--acc);font-weight:600}
+.q{font-size:clamp(22px,3.4vw,32px);line-height:1.2;font-weight:600;margin:0}
+.hint{margin-top:auto;padding-top:20px;color:var(--mut);font-size:14px}
+.ans{display:none;margin-top:22px;border-top:2px solid var(--ink);padding-top:16px}
+.card.open .ans{display:block}.card.open .hint{display:none}
+.ans p{margin:0 0 12px;max-width:70ch}
+.ans .why{font-size:15px;color:var(--mut);border-left:3px solid var(--acc);padding-left:12px}
+.ans .why b{color:var(--acc)}
+.nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.nav .grow{flex:1}
+#know{background:var(--ok);color:#fff;border-color:var(--ok)}
+#again{border-color:var(--acc);color:var(--acc)}
+.foot{margin-top:28px;font-size:14px;color:var(--mut)}
+@media(prefers-reduced-motion:no-preference){.card{transition:border-color .15s}.card:hover{border-color:var(--ink)}}
+</style>
+</head>
+<body>
+<main>
+<h1>Perguntas que o arguente pode fazer</h1>
+<p class="sub">Clica no cartão (ou espaço) para ver a resposta. Setas para navegar, S = já sei, R = rever. Os cartões marcados como <span class="flag">incoerência</span> são sítios onde a tese, o paper e os slides não dizem a mesma coisa: são os mais perigosos.</p>
+<div class="chips" id="chips"></div>
+<div class="bar"><span id="count"></span><div class="prog"><i id="pbar"></i></div><span id="known"></span></div>
+<article class="card" id="card" tabindex="0" aria-live="polite">
+  <div class="meta" id="meta"></div>
+  <p class="q" id="q"></p>
+  <div class="hint">Clica para ver a resposta</div>
+  <div class="ans"><p id="a"></p><p class="why" id="why"></p></div>
+</article>
+<div class="nav">
+  <button id="prev">← Anterior</button>
+  <button id="again">Rever</button>
+  <button id="know">Já sei</button>
+  <button id="next">Seguinte →</button>
+  <span class="grow"></span>
+  <button id="shuf">Baralhar</button>
+  <button id="only">Só por saber</button>
+  <button id="reset">Limpar marcas</button>
+</div>
+<p class="foot">Feito a partir da tese (cap. 1–6), do guião v3, do <code>preparacao_defesa.txt</code> e das notas sobre o arguente. Onde está "confirmar", a resposta depende do código ou de um teste que ainda não está escrito em lado nenhum.</p>
+</main>
+<script>
+{
+const C=[
+// --- Incoerências entre tese, paper e slides
+["Incoerências","Na tese escreves que o sistema é tempo real até 500 módulos (93 FPS). Nos slides dizes 250. Qual é?","250 é o limite seguro: a 250 o 1% low fica acima de 98 FPS. A 500 a média é 93 FPS mas o 1% low cai para 39, abaixo dos 60. Digo 'tempo real estável até 250; a 500 ainda corre, mas com quebras'.","Cap. 5 (Discussion e Systematic Verification) e Cap. 6 dizem 'real-time up to 500'. Os slides dizem 250. Assume a correção antes que ele a faça.",1],
+["Incoerências","Os resultados da sincronização de 2 h (888 transferências, 12,7 %, 110 ms) estão nos slides. Onde estão na tese?","Responder com honestidade: o ensaio de 2 h foi feito para o artigo, depois da versão da tese / não entrou no capítulo 5. A tese tem a fiabilidade (100 arranques) e a escala; a sincronização com o PLC está no artigo submetido à OJIES.","O cap. 5 não tem nenhum ensaio com o PLC real. A validação de FR4 na tese é só qualitativa (caso Conveyor G). Confirma isto antes e prepara a frase.",1],
+["Incoerências","A tese diz que o snapping 'elimina o drift' e mantém 'alinhamento contínuo sem drift'. Mas 12,7 % do tempo há pinos desalinhados. Não é contraditório?","É. A frase da tese é forte demais. O snapping repõe a posição em cada sensor, por isso o erro não acumula entre estações, mas entre dois sensores a física pode divergir. Os 12,7 % são sobretudo transientes curtos; só 13 duraram 3 s ou mais.","Cap. 3 ('resets drift to zero and guarantees continuous alignment'), cap. 4 e cap. 5 ('without drift'). Usa 'limita o drift', nunca 'elimina'.",1],
+["Incoerências","No cap. 4 o firmware faz scan a 5 ms. Nas tuas notas o scan do PLC é 15 ms. Qual é?","Confirmar no firmware. Se o loop da tarefa é 5 ms e o debounce acrescenta ~10 ms, os 15 ms são o tempo efetivo até um evento válido. Ter a explicação pronta.","Cap. 4 (Physical Automation Setup) vs. números de cor. Ele lê o firmware com atenção (é a área do grupo).",1],
+["Incoerências","Explicas a explosão do arranque a 1000 módulos com descompressão de 'centenas de AASX zip'. Mas o runtime vai buscar os submodelos por REST ao BaSyx. Há zips a abrir no runtime?","Não deviam haver: o BaSyx descompacta no upload e o runtime pede submodelos e o GLB via /attachment. A causa real é o passo por frame na main thread mais o cooking de colliders, que fica mais lento quanto mais pesado é cada frame. A frase sobre zips está errada.","Cap. 5 (startup e 'Package Ingestion Bottleneck'). Os slides (backup 40) dão a explicação certa.",1],
+["Incoerências","Afinal o GLB está no AASX como Blob ou como File?","Confirmar no código. No metamodelo é File (SceneObject.mesh) e o runtime vai buscá-lo por /attachment, o que indica File. O cap. 4 diz 'embedded binary Blob'.","Cap. 3 vs cap. 4. Também importa para a migração para o 02026, que guarda o 3D como File.",1],
+["Incoerências","Usas o AssetInterfacesDescription (IDTA 02017) ou o teu NetworkEndpoint?","O NetworkEndpoint próprio. O AID aparece no cap. 4/5 como alternativa, mas o pacote usa o meu submodelo. Migrar para o AID é trabalho futuro.","Cap. 4 escreve 'AssetInterfacesDescription (or NetworkEndpoint)' e o cap. 5 lista AID entre os submodelos exportados. Ele vai perguntar qual.",1],
+["Incoerências","Dizes que a telemetria passa ao lado do BaSyx, mas no modo DT o runtime faz HTTP para atualizar valores no repositório. Afinal passa ou não?","A telemetria que move o gémeo vai direta PLC → Unity por TCP. As escritas para o BaSyx são assíncronas, só para espelhar o estado no AAS; se falharem, o gémeo não para.","Cap. 4 (Mode B). Liga também a NFR3 e ao atributo VirtualPins.value, que guarda estado vivo no AAS.",1],
+["Incoerências","No cap. 3 a arquitetura é de 'três camadas'; no cap. 1 e nos slides é de 'quatro'. Quantas são?","Três camadas operacionais (L1 modelação, L2 armazenamento, L3 runtime) e uma etapa prévia opcional, a L0, de preparação da geometria. Por isso aparecem as duas contagens.","Cap. 1 'four-layer', cap. 3 'three-layer' e figura 'Three-layer conceptual'.",1],
+["Incoerências","Na matriz de rastreabilidade o NFR2 chama-se 'Interoperability' e o NFR3 'Extensibility and Scalability'. No cap. 3 são outra coisa. Porquê?","Erro de edição: os nomes certos são os do cap. 3 (NFR2 escala/modularidade, NFR3 independência das camadas). O mapeamento em si mantém-se.","Cap. 4, secção de traceability: FR1 'Modular Asset Specification', FR2 'Graphical and Kinematic Fidelity' também não batem com o cap. 3.",1],
+["Incoerências","O cap. 5 diz que 'verifica as hipóteses de investigação'. Que hipóteses? Não estão escritas.","Não formulei hipóteses formais: há uma pergunta de investigação e três subproblemas. A verificação é feita contra esses subproblemas e contra os FR/NFR.","Cap. 5, introdução e 'Systematic Verification of Research Objectives'.",1],
+["Incoerências","A ControlLogic é um campo String com regras IF-THEN (cap. 3), mas o editor tem 9 blocos com While, Wait e Repeat guardados como AST (cap. 4). Como corre um While num motor avaliado a cada 100 ms?","Confirmar no código. Resposta provável: o AST é serializado como JSON dentro do campo; os blocos de espera e ciclo são executados como corrotinas por sequência, e o ciclo de 100 ms só avalia as condições de disparo.","Ele percebe de execução determinística. Saber a ordem de avaliação e o que acontece com duas regras que mexem no mesmo atuador.",1],
+
+// --- Contribuição e posicionamento
+["Contribuição","Diz numa frase qual é a tua contribuição.","Um AAS por ativo que chega para simular e sincronizar esse ativo, e um runtime que monta a cena a partir do registo em memória, sem compilar, com o mesmo modelo a servir VC e DT.","Abertura de quase todas as defesas. Ter decorado.",0],
+["Contribuição","Qual a diferença entre o teu AAS por ativo e os blueprints AutomationML do GO0DMAN?","Mesma filosofia: autodescrição por ativo lida em runtime. Diferenças: (1) o AAS é servido em direto com REST e registo, o blueprint é um ficheiro lido por um adapter; (2) no GO0DMAN gera-se agentes e monitorização, aqui gera-se a cena física 3D e a lógica; (3) o mesmo modelo serve VC e DT.","GO0DMAN Data Model, INDIN 2018: é dele. Diz que conheces o trabalho.",0],
+["Contribuição","Isto não é só um importador de ficheiros 3D?","Um importador traz geometria. Aqui vêm comportamento, I/O, lógica e rede, com descoberta pelo registo e dois modos de execução.","",0],
+["Contribuição","A tabela do estado da arte usa critérios escolhidos por ti, e és o único que cumpre todos. Não é circular?","Os critérios vêm das quatro lacunas da revisão (fragmentação, AAS convertido em prefabs, cenas compiladas, VC e DT separados), não do meu sistema. Admito que noutros eixos os outros são mais fortes: Schaper em FMI, Alexopoulos e Chowdhury em CAD/AML.","Tabela do cap. 2 e slide 4. Ter pronta a frase 'eles são melhores em X'.",0],
+["Contribuição","O que é novo face a Alexopoulos 2025, Schaper 2025, Chowdhury 2025 e Pajpach 2023?","Eles traduzem o modelo para o simulador (AML/CAD → cena compilada, ou FMU). Aqui o AAS continua a ser a fonte de verdade em runtime, a cena é montada em memória e o mesmo modelo serve VC e DT.","",0],
+["Contribuição","O que fizeste tu e o que já existia?","Já existiam: a bancada (Rocha 2024), o BaSyx, o Unity, o glTFast. Meus: o esquema dos 5 submodelos, a app da L1, o runtime, o firmware FreeRTOS e a avaliação. Confirmar o firmware.","Ele é do mesmo grupo do orientador: sabe o que já existia na bancada.",0],
+["Contribuição","Isto é um gémeo digital ou uma sombra digital, segundo Kritzinger?","Gémeo: é bidirecional e automático. O gémeo recebe telemetria e pede skills ao PLC (1036 pedidos em 2 h). O PLC é o executor final, por segurança.","",0],
+["Contribuição","Porque é que o AAS ser 'fonte de verdade em runtime' importa?","Se o AAS é convertido em prefabs, cada alteração tem de ser propagada à mão e os dois divergem. Assim muda-se o AAS e a próxima carga já reflete a mudança.","",0],
+
+// --- Modelo de dados
+["Modelo de dados","Porque não usaste os templates IDTA (02026 para 3D, 02017 AID para interfaces)?","Não digo que não existiam. Digo que nenhum cobria o essencial: cinemática, volumes de sensor, ligação pino ↔ mecanismo e lógica. O 3D migra para o 02026, a rede para AID/AIMC e a identidade para o Nameplate. O 02075 (jun/2026) deixa a telemetria de fora e Johne et al. 2026 confirmam que não há template para cadeias cinemáticas.","Cap. 4 diz que a IDTA 'lacks standard definitions for 3D physics': o 02026 existe desde jun/2024. Backup slide 28.",0],
+["Modelo de dados","Fizeste alguma avaliação sistemática para escolher o AAS? Com que critérios?","Não fiz ranking formal. Os critérios foram explícitos: API de runtime, registo para descoberta, normalização (IEC 63278), embutir ficheiros (GLB) e ecossistema open source (BaSyx). O mesmo método do teu artigo de 2016 podia ser aplicado.","'Selection of a data exchange format for I4.0', IECON 2016, é dele. Não inventes que fizeste um ranking.",0],
+["Modelo de dados","Como garantes interoperabilidade se a semântica dos submodelos é tua?","O contentor é normalizado (AAS, AASX, API REST): qualquer ferramenta AAS lê e serve os pacotes. Só a semântica dos 5 submodelos é minha. O passo seguinte é dar-lhes semanticIds e propô-los à IDTA.","Pergunta: os teus submodelos têm semanticId? Saber a resposta.",0],
+["Modelo de dados","Onde está a posição do ativo na fábrica? Não vejo layout no metamodelo.","Confirmar. Na app a posição entra no passo 2 (Basic Info & Transform) e é guardada no Transform da raiz do VisualStructure. Não há submodelo de layout nem de ligações entre tapetes: a topologia está implícita nas posições.","O diagrama de classes não tem posição global nem topologia. Ele trabalhou em topologia no GO0DMAN.",0],
+["Modelo de dados","Os pinos são só booleanos. E sinais analógicos, encoders, velocidades variáveis?","Limitação assumida: a bancada só tem I/O digital. O Pin tem value Boolean. Estender para tipos Int/Float é simples no AAS (Property com valueType), mas o runtime teria de interpretar.","Cap. 3, VirtualPins.",0],
+["Modelo de dados","Porque é que o VirtualPins guarda o valor instantâneo do pino num modelo que devia ser de engenharia?","É o estado espelhado: permite a outros clientes AAS ver o estado sem falar com o PLC. Admito que mistura informação estática e dinâmica; o mais limpo seria separar num submodelo operacional.","",0],
+["Modelo de dados","Os parameters do BehaviorBinding são um dicionário livre. Como validas isso?","É um compromisso para não criar uma subclasse por mecanismo. A validação na L1 verifica as chaves obrigatórias por tipo de mecanismo, mas o esquema AAS não o garante sozinho.","Ele vem de Model-Driven Engineering com metamodelos tipados; pode achar frágil.",0],
+["Modelo de dados","Usas ângulos de Euler. E o gimbal lock? E a ordem das rotações?","Confirmar a ordem (o Unity aplica Z, X, Y). Para posições estáticas de ativos o gimbal lock não é problema prático; para cinemática contínua seria melhor um quaternião.","Cap. 3, Transform: diz '(pitch, yaw, roll)'.",0],
+["Modelo de dados","Como versionas um AAS? O que acontece se mudar com a linha a correr?","O runtime continua a consultar o registo: ativos novos, removidos ou movidos são adicionados, removidos ou reconstruídos sem reiniciar. Mudar a ControlLogic obriga a recarregar a cena. Versionamento formal ainda não há.","A tese chama ao pacote 'immutable', mas na demo alteras o AAS a correr.",0],
+["Modelo de dados","Porque não modelaste skills/capabilities como conceito de primeira classe?","Os pedidos ao PLC já são skills, mas o esquema não as modela. O IDTA 02020 Capability Description é o caminho natural.","Agent-based Plug and Produce, INDIN 2019, é dele.",0],
+
+// --- Arquitetura e implementação
+["Arquitetura","Porque separar repositório e registo?","O registo é leve e responde a 'o que existe' com uma query barata. Os pacotes são pesados e só se descarregam quando é preciso.","",0],
+["Arquitetura","Porque não passar a telemetria pelo servidor AAS?","Latência: o REST acrescenta dezenas de ms e carrega o servidor. A sincronização vai direta por TCP; o AAS só diz onde ligar (NetworkEndpoint).","",0],
+["Arquitetura","Porque TCP próprio e não OPC UA?","ATmega2560 com 8 KB de RAM: um servidor OPC UA não cabe. Comandos por HTTP REST, telemetria por stream TCP. O NetworkEndpoint já guarda o protocolo, por isso trocar para OPC UA não muda o modelo.","Backup slide 30.",0],
+["Arquitetura","Porque Unity e não Isaac Sim, Gazebo, NX MCD ou Visual Components?","Carrega meshes e cria objetos em runtime, PhysX chega para corpos rígidos, é grátis e corre num portátil. Isaac exige RTX e é pesado, Gazebo é orientado a ROS, os comerciais exigem licença e montagem no editor. Só a L3 muda se trocar.","Backup slide 29.",0],
+["Arquitetura","O que acontece se o BaSyx cair com a cena a correr?","A cena está em memória e continua; a sincronização com o PLC não passa pelo BaSyx. Só deixam de entrar ativos novos. Mas no arranque o runtime limpa a cache: se o BaSyx estiver em baixo nessa altura, não há cena.","NFR3. Saber o caso do arranque (cap. 4, Phase 1 'cache clearing').",0],
+["Arquitetura","E se o PLC desligar a meio?","Confirmar o comportamento real: o firmware tem um watchdog de sessão; do lado do Unity, a cena congela os estados ou tenta reconectar? Ter testado antes.","Na lista de tarefas, ainda por testar.",0],
+["Arquitetura","Dois ativos com o mesmo ID ou a mesma posição: o que acontece?","Confirmar. O registo do BaSyx deve rejeitar um ID repetido (409 Conflict). A mesma posição não é validada: os objetos sobrepõem-se.","Na lista de tarefas, ainda por testar.",0],
+["Arquitetura","Em modo DT quem corre a lógica?","O PLC. O gémeo não executa a ControlLogic: pede skills e espelha estados. Em VC a lógica corre localmente a cada 100 ms.","",0],
+["Arquitetura","Como sabes que o I0_0 da AAS é mesmo o fio ligado ao I0_0 do PLC?","Os VirtualPins usam os identificadores físicos. A validação na L1 deteta erros de esquema, não de cablagem. Um erro de cablagem só se vê ao correr.","",0],
+["Arquitetura","O Unity usa mão esquerda e o glTF mão direita. Dizes que resolves com uma rotação de 180° em Y. Uma rotação não muda a orientação do referencial.","Certo: a conversão de mão direita para esquerda é feita pelo glTFast, que espelha o eixo Z. A rotação de 180° só alinha a frente do modelo com a convenção da cena. A frase da tese está mal formulada.","Cap. 4, Phase 2. Pergunta técnica clássica de quem sabe gráficos.",0],
+["Arquitetura","O snapping encontra 'a peça virtual mais próxima'. E se houver duas peças perto do mesmo sensor?","Pode escolher a errada. Os testes foram com uma peça de cada vez. Com várias peças seria preciso seguir a identidade da peça (por exemplo, por ordem de entrada).","Cap. 4, drift correction. Limitação: uma peça de cada vez.",0],
+["Arquitetura","Quem decide quando o virtual e o físico discordam?","Hoje o físico ganha, pelo snapping. Não há arbitragem formal: é uma limitação a resolver antes de usar em equipamento com risco.","",0],
+["Arquitetura","O Conveyor G do caso de estudo não existe fisicamente. Como o pões em modo DT?","Os pinos dele não estão encaminhados para hardware (RealActuatorEnabled = false): corre em virtual dentro de uma cena em modo DT. Isso mostra a mistura de ativos reais e virtuais.","Cap. 5, caso de estudo.",0],
+["Arquitetura","Isto é plug & produce? Onde estão os agentes?","É plug & produce do lado do gémeo: registar um AAS basta para o ativo aparecer. Não usei agentes; a descoberta é pelo registo. Um agente por ativo, como no Rocha 2024, é trabalho futuro e liga isto à arquitetura do grupo.","A área dele. O registo faz o papel do Deployment Agent do INDIN 2019.",0],
+["Arquitetura","E se o ativo for ligado fisicamente antes de haver AAS?","Não é detetado: o AAS tem de ser publicado primeiro. Com um agente por ativo, o agente publicava o AAS no momento em que o ativo é ligado.","",0],
+
+// --- Avaliação
+["Avaliação","Porque é que 490 FPS interessa? Ninguém vê mais de 60.","O FPS mede a folga para a física e a sincronização, não a visualização. O que importa é ficar acima de 60 e o frame time estável (P95, P99).","",0],
+["Avaliação","O 1% low é calculado sobre amostras de 500 ms. Isso não esconde os picos?","Sim, é uma aproximação: cada amostra já é uma média de meio segundo, por isso picos de um frame ficam diluídos. Um 1% low verdadeiro mede-se por frame.","Cap. 5, definição do 1% low.",0],
+["Avaliação","Uma correlação de Pearson de 0,99 entre frame time e startup prova que o custo dos colliders no arranque 'espelha' o da física?","Não prova causa: as duas sobem com N, por isso correlacionam-se. Com 8 níveis de N a correlação diz pouco. Devia ser lida só como 'crescem juntas'.","Cap. 5, matriz de correlação. Ele é de ML e dados: vai pegar nisto.",0],
+["Avaliação","Dizes que σ = 0,04 s no arranque mostra 'determinismo'. É isso?","Mostra repetibilidade num ambiente local (BaSyx no mesmo PC). Não é determinismo da física: o PhysX não é determinístico entre máquinas. Com rede real a variância subiria.","A palavra 'deterministic' aparece muitas vezes nos cap. 5 e 6.",0],
+["Avaliação","Os testes de escala usam tapetes quase todos iguais. Isso é realista?","É uma limitação. Há um punção a cada 5 tapetes para haver alguma heterogeneidade, mas uma fábrica real é mais variada.","",0],
+["Avaliação","Nos testes de escala há peças a circular, ou só tapetes parados?","Confirmar o que o harness faz. O cap. 5 fala de paletes em fricção a 500 módulos, o que indica que há peças. Saber quantas.","",0],
+["Avaliação","Dizes que o PhysX é single-threaded. O PhysX do Unity usa vários threads.","O PhysX paraleliza partes da simulação, mas a criação de colliders, o loop de GameObjects e os callbacks correm na main thread. O gargalo medido é esse, não o solver em si.","Cap. 5 e 6. Formular com cuidado.",0],
+["Avaliação","Como mediste a latência? O relógio é o mesmo dos dois lados?","Tudo carimbado no relógio do PC, por isso o atraso da rede não está isolado. Os 2,5 ms (P99 6,4) são o atraso do runtime. A medição one-way com relógio sincronizado é trabalho futuro.","",0],
+["Avaliação","Como sabes que nenhuma das 4736 transições se perdeu?","Comparei a sequência esperada de inputs com a recebida. Saber explicar o método passo a passo.","",0],
+["Avaliação","322 ms no P95 dos sensores de peça é aceitável?","Para monitorização sim. Os fins de curso, que é o que conta para a lógica, ficam abaixo de 110 ms. O atraso vem da velocidade do tapete não estar calibrada; calibrar a partir dos logs é trabalho futuro.","",0],
+["Avaliação","Os 12,7 % de desalinhamento não são muito?","A maioria são transientes curtos por diferenças de física, e o snapping corrige-os. Só 13 duraram 3 s ou mais.","",0],
+["Avaliação","Como se compara a tua latência com os 18,6 ms do DPWS no nosso sistema de plug & produce?","Runtime +2,5 ms, scan do PLC ~15 ms: uma mudança física chega ao gémeo em ~20 ms mais rede. Mesma ordem de grandeza, mas as medições não são equivalentes.","INDIN 2019, é dele.",0],
+["Avaliação","O 'no-code' foi validado com utilizadores?","Não. Só eu o usei. Não tenho estudo de usabilidade nem comparação de tempo com a modelação manual. O mínimo seria cronometrar um módulo à mão no Unity e na L1.","NFR4 é 'should' e fica como parcial.",0],
+["Avaliação","O NFR2 fala de registos concorrentes e vários clientes. Testaste isso?","Não: os testes de escala medem o runtime, não o BaSyx com vários clientes. O NFR2 está apoiado na arquitetura de microserviços, não num ensaio.","Cap. 4 diz que os microserviços 'satisfazem' o NFR2 sem teste.",0],
+["Avaliação","O NFR1 diz 'minimal latency'. Isso é verificável?","Não tem valor alvo, e devia ter. Hoje o resultado é ~20 ms do físico ao gémeo, abaixo do período de 100 ms do motor de regras, que serve de referência.","Ele gosta de requisitos bem definidos (tese de doutoramento IDARTS).",0],
+["Avaliação","Porque não compararam com uma ferramenta comercial?","São ferramentas de licença com fluxo diferente. A comparação de esforço com a modelação manual é trabalho futuro.","",0],
+["Avaliação","Que máquina usaste nos testes?","Lenovo, i7-13650HX (14 núcleos, 20 threads), 16 GB DDR5, RTX 4060 Laptop 8 GB, Windows 11, Unity 6000.3.10f1. BaSyx v2 em Docker no mesmo PC (confirmar versão).","Cap. 5.",0],
+
+// --- Metodologia
+["Metodologia","Seguiste DSR de Peffers, que tem seis atividades. Na tese há quatro fases. Onde está a iteração e a comunicação?","As quatro fases agrupam as atividades de Peffers: problema e objetivos (fase 1), desenho e desenvolvimento (2 e 3), demonstração e avaliação (4). A comunicação é a tese e o artigo. Houve iterações (por exemplo o snapping surgiu depois de ver o drift), mas não as documentei como ciclos.","Cap. 1, Research Methodology.",0],
+["Metodologia","Porque usaste a metodologia de requisitos de Alemão et al. 2022?","Separa FR e NFR e usa 'shall/should' para distinguir o obrigatório do recomendado, e vem do mesmo grupo, o que torna o trabalho comparável.","Saber os FR1–FR4 e NFR1–NFR4 de cor.",0],
+
+// --- Generalização e futuro
+["Futuro","Funciona para um robô de 6 eixos?","Ainda não. O BehaviorMapping tem movimentos simples, sem cadeias cinemáticas. Teria de evoluir ou ligar-se a URDF ou ao 02026.","",0],
+["Futuro","E com PLCs Siemens ou Beckhoff?","Basta respeitar o protocolo do NetworkEndpoint. Com OPC UA ou AID seria genérico.","",0],
+["Futuro","Quem cria o AAS na vida real?","Idealmente o fabricante entrega o AASX com a máquina e o integrador só o publica.","",0],
+["Futuro","Processos contínuos?","Fora do âmbito: corpos rígidos não os representam. Exigiriam co-simulação FMI via IDTA 02005.","",0],
+["Futuro","Onde entraria IA aqui?","Não é o foco, e de propósito: a lógica tem de ser determinística. Três sítios: rascunhos de AAS a partir de datasheets (Xia 2024: 62–79 % sem erros, precisa revisão), calibrar a física com os logs, e deteção de anomalias pela diferença virtual/real.","A área dele.",0],
+["Futuro","O gémeo podia gerar dados sintéticos de falhas para treino?","Sim: a cena é gerada, por isso dá para variar layouts, peças e falhas automaticamente, e a diferença virtual/real dá rótulos de anomalia. Não fiz; é trabalho futuro.","Ele trabalhou em data augmentation e escassez de dados de defeitos.",0],
+["Futuro","Os teus agentes podiam usar o gémeo para validar sistemas multi-agente?","Sim, é o modo VC: os agentes falam com o gémeo pelo mesmo endpoint que usam com o PLC. A diferença face ao V-REP é que o gémeo é gerado, não modelado à mão.","DoCEIS 2017 com V-REP, é dele.",0],
+["Futuro","Segurança das comunicações?","TCP e HTTP sem cifra nem autenticação: é um protótipo de laboratório. O BaSyx suporta autenticação. Entre empresas, dataspaces (EDC).","Ele trabalhou em federated learning e privacidade.",0],
+["Futuro","Como escalarias para uma fábrica real?","Até 250 módulos é estável. Depois: cooking de colliders em threads, DOTS, culling e arranque incremental.","",0],
+
+// --- Perguntas difíceis
+["Difíceis","Qual é a parte mais fraca do trabalho?","Uma bancada, uma peça de cada vez, um PLC, e nenhum utilizador além de mim. Também não sei quantificar quanto tempo poupa face à modelação manual.","Responder de imediato e sem rodeios.",0],
+["Difíceis","O que farias diferente se começasses hoje?","Partir do 02026, do 02017 e do Nameplate e só criar o que falta. Medir a latência one-way desde o início. Pôr o ensaio de sincronização na tese.","",0],
+["Difíceis","Qual foi a maior dificuldade técnica?","Escolher uma e ter uma história curta: por exemplo o drift entre a física e a bancada, que levou ao snapping.","Preparar a história em 30 segundos.",0],
+["Difíceis","A tese tem uma declaração de que não usaste IA generativa. Mantém-se?","Responder com verdade, de forma coerente com o que realmente fizeste. Se usaste ferramentas para código, revisão ou apresentação, diz quais e para quê.","Página de Disclosure of Delegation to GenAI. Ele trabalha em IA: pode perguntar.",0],
+["Difíceis","Mudar a ControlLogic obriga a recarregar a cena. Porquê?","Por simplicidade e consistência de estado. O futuro é aplicar a alteração num ponto seguro, com a máquina parada.","",0],
+["Difíceis","Porquê low-poly? Não perdes fidelidade?","É um compromisso entre fidelidade e tempo de arranque. A L0 mantém o que importa para a física: eixos, limites e sensores.","",0],
+["Difíceis","A L0 é feita à mão em Blender com fita métrica. Então a geração não é 'automática'.","A geometria prepara-se uma vez por tipo de ativo, como um fabricante faria. O que é automático é a montagem e a sincronização do gémeo a partir do AAS. Assumo que a L0 é manual.","O título diz 'Automatic Generation'. Ele pode pegar aqui.",0],
+// --- Perguntas genéricas
+["Genéricas","Resume a tese em 2 minutos, sem slides.","Problema: criar um gémeo digital de uma linha modular é manual, fragmentado e compilado. Proposta: um AAS por ativo com 5 submodelos que chega para simular e sincronizar, e um runtime que monta a cena a partir do registo. Resultados: estável até 250 módulos, ~2,5 ms de atraso do runtime, 2 h de sincronização com a bancada. Limites: uma bancada, I/O digital, sem estudo de utilizadores.","Treina em voz alta com cronómetro. Problema → proposta → resultados → limites.",0],
+["Genéricas","Usaste IA? Para quê?","Diz a verdade e sê concreto: em que fases (código, revisão de texto, slides, preparação da defesa), com que ferramenta, e o que validaste tu. Termina com: as decisões, a arquitetura e os resultados são meus e verifiquei tudo o que foi gerado.","Tem de bater com a declaração da tese. Se não bate, assume-o antes que ele o note (ver cartão nos Difíceis).",0],
+["Genéricas","Se pudesses voltar atrás, o que mudavas?","Uma ou duas coisas, com o porquê: partir dos templates IDTA (02026, 02017) e só criar o que falta; medir a latência one-way desde o início; incluir o ensaio de 2 h e um teste com utilizadores na tese.","Mostra que aprendeste, não que te arrependes. Não enumeres dez coisas.",0],
+["Genéricas","Se continuasses o trabalho, o que fazias a seguir?","Por prioridade: (1) validar com utilizadores e medir o tempo poupado face à modelação manual; (2) migrar para os templates IDTA; (3) mais tipos de sinal e robôs (cadeias cinemáticas); (4) escalar acima de 250 módulos (DOTS, colliders em threads); (5) agentes por ativo para plug & produce completo.","Ter uma ordem e justificar a primeira.",0],
+["Genéricas","Porque escolheste este tema?","Resposta pessoal e curta: o interesse pela indústria 4.0 / gémeos digitais, a bancada disponível no laboratório e a lacuna entre o AAS como norma e o seu uso em simulação.","Prepara a tua versão verdadeira. 20 segundos.",0],
+["Genéricas","O que aprendeste com a tese?","Um ponto técnico (ex.: normas como o AAS só valem com semântica partilhada; física vs. realidade exige correção, daí o snapping) e um ponto de processo (ex.: definir métricas e requisitos mensuráveis cedo).","Evita respostas vagas como 'aprendi muito'.",0],
+["Genéricas","Qual é a aplicação prática? Quem usaria isto?","Integradores e fabricantes de linhas modulares: comissionamento virtual antes de montar, testar lógica sem parar a linha, e acompanhar a linha em operação. O fabricante entrega o AASX com a máquina e a linha aparece no gémeo.","",0],
+["Genéricas","Qual o impacto se isto fosse adotado na indústria?","Menos tempo a modelar à mão, gémeo sempre alinhado com o modelo de engenharia (o AAS) e reconfiguração mais rápida. Ressalva: não quantifiquei a poupança.","Não exageres: é um protótipo validado numa bancada.",0],
+["Genéricas","Os objetivos iniciais foram todos cumpridos?","Percorre a pergunta de investigação e os três subproblemas: o que está cumprido e com que evidência, e o que ficou parcial (ex.: NFR4 no-code sem utilizadores, NFR2 sem teste de concorrência).","Ter a tabela FR/NFR na cabeça.",0],
+["Genéricas","O que correu mal ou demorou mais do que esperavas?","Escolhe um caso real e conta como o resolveste: problema → o que tentaste → solução → o que ficou a saber.","Pode ser o mesmo da 'maior dificuldade técnica', mas com foco no processo.",0],
+["Genéricas","Como validaste que os resultados estão certos?","Ensaios repetidos (média e σ), métricas de cauda (P95, P99, 1% low), comparação da sequência esperada vs. recebida nas 4736 transições e ensaio de 2 h com a bancada real.","Ligar aos cartões de Avaliação.",0],
+["Genéricas","Os resultados são generalizáveis?","Parcialmente. A arquitetura e o modelo são genéricos (AAS normalizado, protocolo no NetworkEndpoint), mas a validação foi numa bancada, com I/O digital, um PLC e uma peça de cada vez.","",0],
+["Genéricas","Qual é a mais-valia científica, não só de engenharia?","Mostrar que um AAS por ativo pode ser a fonte de verdade em runtime para simulação e sincronização, não só um documento a converter, e avaliar o custo disso (escala, latência, desalinhamento).","Distingue 'construí uma ferramenta' de 'respondi a uma pergunta'.",0],
+["Genéricas","Que publicações resultaram?","Indica o artigo (onde foi submetido/aceite e o estado) e o que ele acrescenta à tese, por exemplo o ensaio de 2 h.","Confirma o estado exato antes da defesa.",0],
+["Genéricas","Como foi a relação com o orientador e o trabalho autónomo?","Diz o que foi decidido por ti e onde o orientador ajudou (ex.: enquadramento, bancada). Positivo e honesto.","",0],
+["Genéricas","Se tivesses mais 6 meses, o que fazias?","Uma resposta focada: estudo com utilizadores + comparação de tempo com a modelação manual, e testar numa segunda célula com outro PLC.","Versão curta do 'trabalho futuro'.",0],
+["Genéricas","Há algo que gostasses de acrescentar?","Uma frase de fecho: a contribuição principal e o próximo passo. Agradecer ao júri.","Não abrir temas novos aqui.",0],
+["Genéricas","Não sabes a resposta. O que dizes?","'Não sei com certeza. O que posso dizer é…' e raciocinar a partir do que sabes. Nunca inventar números.","Vale para qualquer pergunta.",0],
+];
+const cats=["Todas",...new Set(C.map(c=>c[0]))];
+const $=id=>document.getElementById(id);
+let store={};try{store=JSON.parse(localStorage.getItem('fc-arg')||'{}')}catch(e){}
+const save=()=>{try{localStorage.setItem('fc-arg',JSON.stringify(store))}catch(e){}};
+let cat="Todas",only=false,order=C.map((_,i)=>i),pos=0;
+const list=()=>order.filter(i=>(cat==="Todas"||C[i][0]===cat)&&(!only||store[i]!=="k"));
+function chips(){$('chips').innerHTML=cats.map(c=>`<button aria-pressed="${c===cat}" data-c="${c}">${c} <small>${c==="Todas"?C.length:C.filter(x=>x[0]===c).length}</small></button>`).join('')}
+function show(){
+  const L=list();const card=$('card');card.classList.remove('open');
+  const k=Object.values(store).filter(v=>v==="k").length;
+  $('known').textContent=`${k} de ${C.length} sabidas`;$('pbar').style.width=(k/C.length*100)+'%';
+  if(!L.length){$('q').textContent="Nada para mostrar neste filtro.";$('meta').textContent="";$('count').textContent="0";return}
+  pos=(pos+L.length)%L.length;const i=L[pos],c=C[i];
+  $('count').textContent=`${pos+1} / ${L.length}`;
+  $('meta').innerHTML=`<span>${c[0]}</span>${c[4]?'<span class="flag">incoerência</span>':''}${store[i]==="k"?'<span style="color:var(--ok)">já sei</span>':store[i]==="r"?'<span class="flag">a rever</span>':''}`;
+  $('q').textContent=c[1];$('a').textContent=c[2];
+  $('why').innerHTML=c[3]?'<b>Onde ele pega:</b> ':'';$('why').append(c[3]||'');$('why').style.display=c[3]?'':'none';
+}
+const mark=v=>{const L=list();if(!L.length)return;store[L[pos]]=v;save();if(!(only&&v==="k"))pos++;show()};
+$('chips').onclick=e=>{const b=e.target.closest('button');if(!b)return;cat=b.dataset.c;pos=0;chips();show()};
+$('card').onclick=()=>$('card').classList.toggle('open');
+$('next').onclick=()=>{pos++;show()};$('prev').onclick=()=>{pos--;show()};
+$('know').onclick=()=>mark("k");$('again').onclick=()=>mark("r");
+$('shuf').onclick=()=>{for(let i=order.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[order[i],order[j]]=[order[j],order[i]]}pos=0;show()};
+$('only').onclick=()=>{only=!only;$('only').setAttribute('aria-pressed',only);$('only').style.background=only?'var(--ink)':'';$('only').style.color=only?'var(--bg)':'';pos=0;show()};
+$('reset').onclick=()=>{store={};save();show()};
+document.addEventListener('keydown',e=>{if(e.target.tagName==='BUTTON'&&(e.key===' '||e.key==='Enter'))return;
+  if(e.key==='ArrowRight'){pos++;show()}else if(e.key==='ArrowLeft'){pos--;show()}
+  else if(e.key===' '){e.preventDefault();$('card').classList.toggle('open')}
+  else if(e.key==='s'||e.key==='S')mark("k");else if(e.key==='r'||e.key==='R')mark("r")});
+chips();show();
+}
+</script>
+</body>
+</html>
