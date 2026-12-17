@@ -228,11 +228,8 @@ const short = r => r.replace(/“[^”]*,” (in )?/, "").replace(/“[^”]*”
   // =================== 1. TÍTULO ===================
   {
     const s = slide(null,
-`Bom dia a todos. Antes de começar, quero agradecer aos membros do júri: ao Professor João Pedro Oliveira, que preside, e ao Professor Ricardo Peres, que aceitou ser arguente. Agradeço também aos meus orientadores, o Professor André Rocha e o Nelson Freitas.
-
-Sou o Tiago Gouveia e vou apresentar a minha tese, "Automatic Generation of Simulation-Based Digital Twins from Asset Administration Shells".
-
-Em baixo à direita está a ideia toda em duas imagens: à esquerda a bancada real do laboratório, à direita o digital twin dela. A diferença é que ninguém montou este digital twin à mão: foi gerado automaticamente. Nos próximos minutos vou mostrar porque é que isso importa e como funciona.`, "cover");
+`Bom dia a todos. Antes de começar, quero cumprimentar e agradecer a presença tanto aos membros do júri como à audiência.
+Sou o Tiago Gouveia e vou apresentar a minha tese, "Automatic Generation of Simulation-Based Digital Twins from Asset Administration Shells".`, "cover");
     const WH = { color: "FFFFFF" }, SOFT = { color: "DCE6F4" };
     txt(s, "AUTOMATIC GENERATION OF SIMULATION-BASED DIGITAL TWINS FROM ASSET ADMINISTRATION SHELLS", Object.assign({ x: 1.24, y: 1.2, w: 10.84, h: 2.3, fontSize: 28, valign: "middle", align: "center" }, WH));
     hline(s, X0, 3.8, CW, "x", "FFFFFF", 1.5);
@@ -256,10 +253,10 @@ Em baixo à direita está a ideia toda em duas imagens: à esquerda a bancada re
 `Começo pelo contexto.
 [CLIQUE 1] Hoje as fábricas já não produzem milhões de peças iguais: produzem lotes pequenos, com muita personalização. É a passagem de mass production para mass customization.
 [CLIQUE 2] Para acompanhar isto, as linhas tornam-se modulares e reconfiguráveis: conveyors, estações e robôs entram, saem e mudam de sítio conforme o produto.
-[CLIQUE 3] E aqui está o custo: cada reconfiguração obriga a fazer de novo o commissioning da linha antes de voltar a produzir. Isso é tempo de paragem e esforço de engenharia, sempre que a linha muda.`);
+[CLIQUE 3] E aqui está o custo: cada reconfiguração obriga a validar a linha outra vez antes de voltar a produzir. Isso é tempo de paragem e esforço de engenharia, sempre que a linha muda.`);
     const M = [["Small batches,\nhigh variety", `Mass customization replaces mass production ${cite("Rocha2024")}.`],
       ["Modular, reconfigurable lines", `Conveyors, stations and robots are added, removed or moved for each product ${cite("Rocha2024")}.`],
-      ["Re-commissioning", `Every change must be validated again before production restarts ${cite("Striffler2023")}.`]];
+      ["Validation at every change", `Every change must be validated again before production restarts ${cite("Striffler2023")}.`]];
     M.forEach(([h, d], i) => {
       const x = X0 + i * 4.15, a = "a" + (i + 1);
       box(s, x, 2.0, 3.6, 1.5, h, a, { fs: 18, bold: true, fill: i == 2 ? HEAD : "FFFFFF" });
@@ -313,12 +310,11 @@ Naturalmente, outros já tentaram automatizar partes disto. Vejamos o que existe
     const s = slide("No existing approach combines all five properties",
 `Esta tabela resume os trabalhos que mais se aproximam do que eu queria fazer, comparados nos cinco critérios que me interessam.
 [CLIQUE 1] Repare-se que nenhum cumpre todos: uns têm física mas cena compilada, outros têm AAS mas só sinais.
-[CLIQUE 2] Esta é a linha do meu trabalho, que cumpre os cinco.
 Vejamos com mais detalhe os mais próximos.`);
-    const hdr = ["Approach", "Open standard", "Unified schema", "Procedural runtime", "Physics", "Live HW sync"];
+    const hdr = ["Approach", "Open standard", "Unified schema", "Procedural runtime", "Physics", "Live hardware sync"];
     const rows = [
       [`Alexopoulos et al. ${cite("Alexopoulos2025")}`, "AML", "Partial", "No", "Yes", "Yes"],
-      [`Schaper et al. ${cite("Schaper2025")}`, "AAS / FMI", "No", "No", "No", "No"],
+      [`Schaper et al. ${cite("Schaper2025")}`, "AAS", "No", "No", "No", "No"],
       [`Chowdhury et al. ${cite("Chowdhury2025")}`, "Proprietary", "No", "Partial", "Partial", "No"],
       [`Pérez Vaz et al. ${cite("Perez2025")}`, "AAS", "No", "No", "No", "Yes"],
       [`Pajpach et al. ${cite("Pajpach2023")}`, "AAS / OPC UA", "No", "No", "Yes", "Yes"],
@@ -326,16 +322,6 @@ Vejamos com mais detalhe os mais próximos.`);
     ];
     const colW = [3.0, 1.9, 2.3, 1.9, 1.3, 1.7];
     table(s, hdr, rows, X0, 1.45, colW, { fs: 14, rowH: 0.45, align: "center", name: "a1-tbl" });
-    // linha "This work" (aparece no clique 1)
-    const yRow = 1.45 + 0.45 * 7 + 0.15;
-    let x = X0;
-    const ours = ["This work", "AAS (IEC 63278)", "Yes", "Yes", "Yes", "Yes"];
-    colW.forEach((w, i) => {
-      txt(s, ours[i], { x: x + 0.08, y: yRow, w: w - 0.16, h: 0.5, fontSize: 14, bold: true, valign: "middle",
-        align: i ? "center" : "left", color: ACC, objectName: "a2-o" + i });
-      x += w;
-    });
-    hline(s, X0, yRow + 0.5, colW.reduce((a, b) => a + b), "a2", TEXT, 1);
   }
 
   // =================== TRABALHOS MAIS PRÓXIMOS ===================
@@ -343,20 +329,20 @@ Vejamos com mais detalhe os mais próximos.`);
     const s = slide("The closest works are strong, but none keeps the AAS live",
 `Os três trabalhos mais próximos merecem mais detalhe.
 [CLIQUE 1] O Alexopoulos gera a cena a partir de CAD e de AutomationML, ou AML, que é um formato XML normalizado para trocar dados de engenharia de uma fábrica entre ferramentas: a topologia, as ligações aos ficheiros CAD. Depois sincroniza a cena com a fábrica através de um middleware, uma camada de software intermédia. Mas o AML é traduzido para o simulador e a aplicação é compilada antes de correr.
-[CLIQUE 2] O Schaper parte de AAS e AML e gera modelos de comportamento para co-simulação FMI. O FMI, Functional Mock-up Interface, é uma norma para trocar modelos de simulação entre ferramentas: cada modelo é exportado como uma FMU, uma espécie de caixa fechada que recebe entradas e devolve saídas, e um orquestrador corre várias em conjunto. Mas serve só para virtual commissioning offline, sem hardware real.
+[CLIQUE 2] O Schaper parte de AAS e AML e gera modelos de comportamento para co-simulação: cada modelo é uma espécie de caixa fechada que recebe entradas e devolve saídas, e um orquestrador corre vários em conjunto. Mas serve só para virtual commissioning offline, sem hardware real.
 [CLIQUE 3] O Chowdhury extrai a cinemática diretamente do CAD para um motor de jogo. Mas depende de scripts de editor e funciona offline.
-Nestas partes, geração a partir de CAD e AML e co-simulação FMI, são mais fortes do que o meu trabalho, e reconheço-o.
+Nestas partes, geração a partir de CAD e AML e co-simulação, são mais fortes do que o meu trabalho, e reconheço-o.
 A diferença está noutro ponto, e é a lacuna que vem a seguir: aqui o AAS continua a ser a fonte de verdade em runtime, a cena é montada em memória sem compilar, e o mesmo modelo serve virtual commissioning e digital twin.`);
     const W3 = (CW - 2 * 0.4) / 3;
     [[`Alexopoulos et al. ${cite("Alexopoulos2025")}`, "Alexopoulos2025", "rel_alexopoulos.png", "Scene from CAD + AutomationML, live sync.", "AML is translated and the build is compiled."],
-     [`Schaper et al. ${cite("Schaper2025")}`, "Schaper2025", null, "Behavior models from engineering data, for co-simulation.", "Offline VC only, no live hardware."],
+     [`Schaper et al. ${cite("Schaper2025")}`, "Schaper2025", "rel_schaper.png", "Behavior models from engineering data, for co-simulation.", "Offline simulation only, no live hardware."],
      [`Chowdhury et al. ${cite("Chowdhury2025")}`, "Chowdhury2025", "rel_chowdhury.png", "Kinematics from CAD into a game engine.", "Editor scripts, offline."]].forEach(([h, key, file, plus, minus], i) => {
       const x = X0 + i * (W3 + 0.4), a = "a" + (i + 1);
       txt(s, h, { x, y: 1.45, w: W3, h: 0.4, fontSize: 18, bold: true, objectName: a + "-h" });
       hline(s, x, 1.9, W3, a + "-l");
-      if (file) {  // Schaper: sem figura (o paper só tem diagramas)
+      if (file) {
         img(s, IMG + file, x, 2.0, W3, 1.75, a);
-        txt(s, `Figure from ${cite(key)}`, { x, y: 3.78, w: W3, h: 0.25, fontSize: 10, color: MUTED, italic: true, align: "center", objectName: a + "-c" });
+        txt(s, `Figure from ${cite(key)}. © 2025 IEEE`, { x, y: 3.78, w: W3, h: 0.25, fontSize: 10, color: MUTED, italic: true, align: "center", objectName: a + "-c" });
       }
       const ty = file ? 4.1 : 2.05;  // sem figura, o texto sobe
       txt(s, rich("Strength: ", plus), { x, y: ty, w: W3, h: 0.65, fontSize: 15, objectName: a + "-p" });
@@ -377,7 +363,7 @@ Repare-se que todas têm a mesma raiz: falta uma descrição única e normalizad
       ["Fragmentation. ", `Tools that handle geometry and kinematics ignore I/O and logic. Semantic tools ignore 3D.`],
       ["Lost source of truth. ", `The standard model is translated into simulator objects and is no longer used afterwards.`],
       ["Compiled scenes. ", `Adding an asset requires rebuilding the application.`],
-      ["VC and DT are separate. ", `Virtual commissioning and the live twin use different models and drivers.`]],
+      ["Simulation and DT are separate. ", `Offline simulation and the live twin use different models and drivers.`]],
       X0, 1.6, 11.8, { fs: 18, gap: 0.95, anims: ["a1", "a2", "a3", "a4"], labels: ["G1", "G2", "G3", "G4"] });
   }
 
@@ -388,7 +374,7 @@ Repare-se que todas têm a mesma raiz: falta uma descrição única e normalizad
 A ideia é uma camada administrativa, a shell, à volta do ativo, que dá acesso aos seus dados através de submodelos.
 [CLIQUE 1] Os mais comuns já têm templates da IDTA: a chapa de identificação, os dados técnicos e a documentação.
 [CLIQUE 2] Para simular e ligar o ativo é preciso mais: como é em 3D, como se mexe, como liga ao PLC, o que faz e onde está na rede.
-[CLIQUE 3] Alguns templates cobrem partes disto. O 02026 traz o ficheiro 3D, mas sem eixos nem sensores. O 02005 referencia modelos de simulação, mas como FMUs, ou seja, caixas fechadas que não dizem nada sobre a geometria. O AID, Asset Interfaces Description, descreve como se comunica com o ativo, por exemplo por Modbus ou MQTT, mas não liga esses sinais ao modelo 3D. Cinemática e lógica não têm template.
+[CLIQUE 3] Alguns templates cobrem partes disto. O 02026 traz o ficheiro 3D, mas sem eixos nem sensores. O 02005 referencia modelos de simulação, mas como caixas fechadas que não dizem nada sobre a geometria. O 02017 descreve como se comunica com o ativo, por exemplo por Modbus ou MQTT, mas não liga esses sinais ao modelo 3D. Cinemática e lógica não têm template.
 Ou seja, os ingredientes existem soltos, mas nada junta tudo num AAS que chegue para montar e correr o digital twin. E é daí que vem a minha pergunta.`);
     // esquerda: a "shell" do AAS desenhada à volta do ativo (ideia da figura de Pajpach 2025)
     const SX = X0, SY = 1.55, SW = 5.0, SH = 4.1, th = 0.75, tt = 0.95, c = 0.7, c2 = 0.4;
@@ -400,7 +386,7 @@ Ou seja, os ingredientes existem soltos, mas nada junta tudo num AAS que chegue 
     const g = 0.15, AX = SX + th + g, AY = SY + tt + g, AW = SW - 2 * (th + g), AH = SH - tt - g, c3 = c2 - 0.05;
     s.addShape(pres.shapes.CUSTOM_GEOMETRY, { x: AX, y: AY, w: AW, h: AH, fill: { color: "FFFFFF" }, line: { color: ACC, width: 2 },
       points: [{ x: c3, y: 0 }, { x: AW - c3, y: 0 }, { x: AW, y: c3 }, { x: AW, y: AH }, { x: 0, y: AH }, { x: 0, y: c3 }, { close: true }], objectName: "x-assetbox" });
-    img(s, IMG + "aas_asset_photo.jpeg", AX + 0.1, AY + 0.4, AW - 0.2, AH - 0.95, "x", "center", true);
+    img(s, IMG + "aas_asset_photo_lab.jpg", 1.95, 2.78, 2.3, 2.3, "x", "center", true);
     txt(s, "Asset", { x: AX, y: AY + AH - 0.5, w: AW, h: 0.4, fontSize: 16, align: "center", objectName: "x-assetl" });
     txt(s, `Concept adapted from ${cite("Pajpach2025")}`, { x: SX, y: SY + SH + 0.05, w: SW, h: 0.25, fontSize: 10, color: MUTED, italic: true, align: "center", objectName: "x-cap" });
     // direita: submodelos que já existem (IDTA) e os que a simulação precisa
@@ -410,10 +396,10 @@ Ou seja, os ingredientes existem soltos, mas nada junta tudo num AAS que chegue 
       box(s, RX, 1.85 + i * 0.5, RW, 0.42, n, "a1-e" + i, { fs: 15, fill: HEAD, line: RULE }));
     txt(s, "Needed to simulate and connect the asset", { x: RX, y: 3.45, w: RW, h: 0.3, fontSize: 14, bold: true, color: ACC, objectName: "a2-h2" });
     [["Geometry", "02026: mesh only, no pivots or sensors"],
-     ["Kinematics", "No template (02005 only wraps FMUs)"],
-     ["PLC I/O", "AID: interfaces, not linked to 3D"],
+     ["Kinematics", "No template"],
+     ["PLC I/O", "02017: interfaces, not linked to 3D"],
      ["Logic", "No template"],
-     ["Network", "AID: largely covered"]].forEach(([n, cov], i) => {
+     ["Network", "02017: largely covered"]].forEach(([n, cov], i) => {
       const y = 3.8 + i * 0.5;
       s.addShape(pres.shapes.RECTANGLE, { x: RX, y, w: RW, h: 0.42, fill: { color: "FFFFFF" }, line: { color: ACC, width: 1.25, dashType: "dash" }, objectName: "a2-m" + i + "-box" });
       txt(s, n, { x: RX + 0.15, y, w: 1.8, h: 0.42, fontSize: 15, bold: true, color: ACC, valign: "middle", objectName: "a2-m" + i + "-t" });
@@ -436,13 +422,13 @@ O resto da apresentação é a resposta a esta pergunta.`);
   // =================== 10. REQUISITOS ===================
   {
     const s = slide("Eight requirements define what the approach must do",
-`Antes de desenhar a solução, defini o que ela tem de cumprir. Sigo a metodologia de especificação do Alemão et al., de 2022: separo requisitos funcionais, FR, o que o sistema tem de fazer, de não funcionais, NFR, os atributos de qualidade. "Shall" quer dizer obrigatório e "should" recomendado.
+`Antes de desenhar a solução, defini o que ela tem de cumprir. Separo requisitos funcionais, FR, o que o sistema tem de fazer, de não funcionais, NFR, os atributos de qualidade. "Shall" quer dizer obrigatório e "should" recomendado, uma notação que vem do Alemão et al.
 [CLIQUE 1] Os funcionais: um ativo novo entra sem recompilar, tudo o que é preciso para o simular está num só AAS, a cena é construída a partir do registo e o digital twin mantém-se sincronizado com a máquina, corrigindo o desvio.
 [CLIQUE 2] Os não funcionais: pouca latência, escalar com o número de ativos, camadas desacopladas, e modelar um ativo sem programar.
 No fim volto a esta lista para ver o que foi cumprido.`);
     rowsTable(s, ["ID", "Requirement"], [
       ["FR1", "New assets shall be registered and instantiated without recompiling the simulation."],
-      ["FR2", "All data needed to run an asset shall be described in one standard AAS (AASX package)."],
+      ["FR2", "All data needed to run an asset shall be described in standard AASs (AASX packages)."],
       ["FR3", "The simulation shall build the scene at startup by querying a registry, without pre-built scenes."],
       ["FR4", "The virtual model shall stay synchronized with the equipment and compensate drift automatically."],
       ["NFR1", "Physical state changes should reach the simulation with minimal latency."],
@@ -450,27 +436,8 @@ No fim volto a esta lista para ver o que foi cumprido.`);
       ["NFR3", "Layers shall be decoupled. A failure in modeling or storage shall not stop the simulation."],
       ["NFR4", "Authoring an asset should not require programming."]],
       X0, 1.45, [1.1, 11.0], { fs: 16, rowH: 0.54, anims: ["a1", "a1", "a1", "a1", "a2", "a2", "a2", "a2"] });
-    txt(s, `FR: functional requirement  ·  NFR: non-functional requirement  ·  shall: mandatory  ·  should: recommended  ·  method after Alemão et al. ${cite("Alemao2022")}`,
+    txt(s, `FR: functional requirement  ·  NFR: non-functional requirement  ·  shall: mandatory  ·  should: recommended  (notation from ${cite("Alemao2022")})`,
       { x: X0, y: 6.4, w: CW, h: 0.35, fontSize: 14, color: MUTED });
-  }
-
-  // =================== 11. SUBMODELOS ===================
-  {
-    const s = slide("Five submodels make one AAS enough to simulate an asset",
-`Para o AAS chegar, acrescentei-lhe o que falta. Cada ativo tem cinco submodelos.
-[CLIQUE 1] VisualStructure: como é? A mesh 3D, ou seja, a malha de triângulos que forma o objeto, e a hierarquia das peças.
-BehaviorMapping: como se mexe? Que eixos, até onde, e onde estão os sensores.
-VirtualPins: como liga? Os pinos de entrada e saída, com os mesmos nomes do PLC.
-ControlLogic: o que faz? Regras simples do tipo "quando este sensor ativa, liga este motor".
-NetworkEndpoint: onde está? O IP, a porta e o protocolo do controlador.
-Com isto, um único ficheiro chega para simular a máquina. O modelo de dados completo está num slide de backup.`);
-    rowsTable(s, ["Submodel", "Content"], [
-      ["VisualStructure", "3D mesh and node hierarchy"],
-      ["BehaviorMapping", "Motion axes, limits, sensor volumes"],
-      ["VirtualPins", "Inputs and outputs"],
-      ["ControlLogic", "Rules linking events to actions"],
-      ["NetworkEndpoint", "IP address, port, protocol"]],
-      X0, 1.7, [3.6, 8.5], { fs: 16, rowH: 0.75, anims: Array(5).fill("a1") });
   }
 
   // =================== 13. ARQUITETURA ===================
@@ -487,28 +454,8 @@ As camadas só falam por ficheiros ou APIs, por isso posso trocar qualquer uma, 
       ["L0", "Digitization: scan the asset and clean the geometry"],
       ["L1", "No-code modeling: describe the asset and export an AASX package"],
       ["L2", "Repository and registry: store the packages and list the assets"],
-      ["L3", "Runtime: assemble the scene and run it as VC or DT"]],
+      ["L3", "Runtime: assemble the scene and run it as a simulation or a live DT"]],
       5.0, 1.6, [1.1, 6.6], { fs: 16, rowH: 0.72, anims: ["a1", "a2", "a3", "a4"] });
-  }
-
-  // =================== 14. STACK ===================
-  {
-    const s = slide("Open tools, plus a custom modeling app and PLC firmware",
-`Em cada camada usei esta tecnologia, de baixo para cima:
-[CLIQUE 1] Blender para a geometria.
-[CLIQUE 2] Uma aplicação própria, sem código, para modelar os ativos.
-[CLIQUE 3] O BaSyx em Docker para o armazenamento e o registo.
-[CLIQUE 4] Unity, um motor de jogo, com o motor de física PhysX, para o runtime.
-[CLIQUE 5] E no PLC, firmware feito por mim sobre o FreeRTOS, um sistema operativo de tempo real para microcontroladores.
-Tudo com interfaces abertas e a correr numa única máquina.`);
-    const r = await layered(s, IMG + "Implementacao_paper.drawio.png", X0, 1.45, 4.0, 5.4,
-      [[0, 0.14, "a1"], [0.14, 0.32, "a2"], [0.32, 0.565, "a3"], [0.565, 1, "a4"]]);
-    hl(s, r, 0.2, 0.81, 0.8, 0.98, "a5");
-    rowsTable(s, ["Layer", "Technology"], [
-      ["L0", "Blender (geometry)"], ["L1", "Custom no-code application (asset modeling, AASX export)"],
-      ["L2", "Eclipse BaSyx in Docker (repository + registry)"], ["L3", "Unity with PhysX (procedural runtime)"],
-      ["PLC", "FreeRTOS firmware (TCP link)"]],
-      5.0, 1.6, [1.1, 6.6], { fs: 16, rowH: 0.72, anims: ["a1", "a2", "a3", "a4", "a5"] });
   }
 
   SECTION = "3 · Implementation";
@@ -535,6 +482,23 @@ Tudo com interfaces abertas e a correr numa única máquina.`);
       "24 V magnetic sensors and limit switches.",
       "Controlled by an Industrial Shields M-DUINO 57R+ PLC."],
       6.6, 1.7, 6.1, { fs: 18, gap: 1.2, anims: ["a1", "a2", "a3", "a4"] });
+  }
+
+  // =================== 14. STACK ===================
+  {
+    const s = slide("Open tools, plus a custom modeling app",
+`Em cada camada usei esta tecnologia, de baixo para cima:
+[CLIQUE 1] Blender para a geometria.
+[CLIQUE 2] Uma aplicação própria, sem código, para modelar os ativos.
+[CLIQUE 3] O BaSyx em Docker para o armazenamento e o registo.
+[CLIQUE 4] Unity, um motor de jogo, com o motor de física PhysX, para o runtime.
+Tudo com interfaces abertas e a correr numa única máquina.`);
+    await layered(s, IMG + "Implementacao_paper.drawio.png", X0, 1.45, 4.0, 5.4,
+      [[0, 0.14, "a1"], [0.14, 0.32, "a2"], [0.32, 0.565, "a3"], [0.565, 1, "a4"]]);
+    rowsTable(s, ["Layer", "Technology"], [
+      ["L0", "Blender (geometry)"], ["L1", "Custom no-code application (asset modeling, AASX export)"],
+      ["L2", "Eclipse BaSyx in Docker (repository + registry)"], ["L3", "Unity with PhysX (procedural runtime)"]],
+      5.0, 1.6, [1.1, 6.6], { fs: 16, rowH: 0.72, anims: ["a1", "a2", "a3", "a4"] });
   }
 
   // =================== 16. L0 ===================
@@ -656,11 +620,13 @@ E mesmo o 1% de piores frames fica muito acima dos 60.
 [CLIQUE 1] 888 transferências de peça, zero falhas.
 Zero desconexões TCP.
 O runtime só acrescenta 2,5 milissegundos, e 6,4 no percentil 99, ou seja, 99% das mensagens demoram menos do que isso.
-[CLIQUE 2] O gráfico mostra o desfasamento entre o evento real e o virtual. Os fins de curso estão alinhados a menos de 110 ms. Nos sensores de peça há mais desvio, porque a física do Unity não é igual à realidade. É aí que entra o snapping, que corrige a posição da peça quando o sensor real dispara.`);
+[CLIQUE 2] O gráfico mostra o desfasamento entre o evento real e o virtual: à direita do zero o virtual chegou mais tarde, à esquerda foi o físico. Os fins de curso estão alinhados a menos de 110 ms. Nos sensores de peça há mais desvio, porque a física do Unity não é igual à realidade. É aí que entra o snapping, que corrige a posição da peça quando o sensor real dispara.`);
     rowsTable(s, ["Metric", "Value"], [
       ["Part transfers", "888 (0 failures)"], ["TCP disconnections", "0"], ["Runtime delay", "2.5 ms (P99: 6.4 ms)"]],
       X0, 1.7, [2.4, 2.3], { fs: 16, rowH: 0.7, anims: Array(3).fill("a1") });
-    img(s, FIG + "dt_sync_offsets.png", 5.6, 1.4, 7.1, 5.5, "a2");
+    img(s, FIG + "dt_sync_offsets.png", 6.2, 1.75, 5.9, 5.15, "a2");
+    txt(s, "← Physical later", { x: 8.0, y: 1.38, w: 1.95, h: 0.35, fontSize: 13, bold: true, color: "4E79A7", align: "right", objectName: "a2-lblL" });
+    txt(s, "Virtual later →", { x: 10.06, y: 1.38, w: 2.04, h: 0.35, fontSize: 13, bold: true, color: "E1732D", align: "left", objectName: "a2-lblR" });
   }
 
   // =================== 23. ESCALA ===================
@@ -670,8 +636,10 @@ O runtime só acrescenta 2,5 milissegundos, e 6,4 no percentil 99, ou seja, 99% 
 [CLIQUE 1] O tempo de arranque: até 250 módulos, que já é uma fábrica grande, arranca em 20 segundos. O custo por módulo até desce, porque o custo fixo do motor se dilui.
 [CLIQUE 2] Os FPS: a 250 módulos ainda corre a 254 FPS. A partir de 500 degrada, e com 1000 deixa de ser tempo real.
 Conclusão: tempo real estável até 250 módulos.`);
-    img(s, FIG + "paper_eval_startup.png", X0, 1.4, 5.9, 4.6, "a1");
-    img(s, FIG + "paper_eval_fps.png", 6.8, 1.4, 5.9, 4.6, "a2");
+    img(s, FIG + "teste_5_conveyors.png", X0, 1.3, 3.04, 1.2, "x");
+    txt(s, "Test unit: 5 conveyors + 1 punching station. Repeated from N = 5 up to N = 1000 modules.", { x: 3.89, y: 1.71, w: 8.5, h: 0.37, fontSize: 16, color: MUTED, align: "left", valign: "middle", objectName: "x-unitcap" });
+    img(s, FIG + "paper_eval_startup.png", 1.0, 2.75, 4.39, 4.0, "a1");
+    img(s, FIG + "paper_eval_fps.png", 6.8, 2.85, 5.9, 4.01, "a2");
   }
 
   // =================== 24. REQUISITOS ===================
@@ -683,9 +651,9 @@ Conclusão: tempo real estável até 250 módulos.`);
 E o "sem programar" é parcial: só foi demonstrado por mim, não testado com utilizadores.`);
     rowsTable(s, ["ID", "Requirement", "Status", "Evidence"], [
       ["FR1", "New assets without recompiling", "Met", "Demo: asset added through the registry"],
-      ["FR2", "Everything described in one AAS", "Met", "Five submodels per asset"],
+      ["FR2", "Everything described in standard AASs", "Met", "Five submodels per asset"],
       ["FR3", "Procedural scene from the registry", "Met", "Bench scene built in 2.79 s"],
-      ["FR4", "Synchronization with drift correction", "Met", "Snapping; 0 lost transitions in 2 h"],
+      ["FR4", "Synchronization with drift correction", "Met", "Snapping, 0 lost transitions in 2 h"],
       ["NFR1", "Low latency", "Met", "2.5 ms runtime delay (P99 6.4 ms)"],
       ["NFR2", "Scalability", "Met", "Real time up to 250 modules"],
       ["NFR3", "Decoupled layers", "Met", "Layers interact only via files and APIs"],
@@ -705,7 +673,7 @@ Só testei numa bancada, com um PLC e um protocolo TCP próprio.
 E acima de 250 módulos o arranque cresce mais do que linearmente.`);
     rowsTable(s, ["Limitation", "Evidence", "Next step"], [
       ["No user study", "No-code tool used only by the author", "Usability study with engineers"],
-      ["Narrow validation", "One bench, one PLC, custom TCP protocol", "OPC UA, other PLCs"],
+      ["Narrow validation", "One bench, one PLC, custom TCP protocol", "Other communication protocols and PLCs"],
       ["Scale beyond 250 modules", "Real time up to 250, startup grows faster than linearly above that", "Load assets in parallel, not one by one"]],
       X0, 1.6, [2.6, 5.2, 4.3], { fs: 16, rowH: 0.95, anims: Array(3).fill("a1") });
   }
@@ -716,16 +684,16 @@ E acima de 250 módulos o arranque cresce mais do que linearmente.`);
 `Volto então à pergunta do início.
 [CLIQUE 1] A principal conclusão é que um AAS normalizado por asset consegue conter tudo o que um digital twin precisa para se montar sozinho em runtime e manter-se sincronizado com a linha real. Isto foi demonstrado para módulos de corpo rígido, como conveyors e estações.
 [CLIQUE 2] O que este trabalho acrescenta: o digital twin é construído diretamente a partir do AAS, a cena monta-se a partir do registo e o mesmo modelo serve para virtual commissioning e para o digital twin ligado à fábrica. Este trabalho foi também submetido como artigo ao IEEE Open Journal of the Industrial Electronics Society.
-[CLIQUE 3] Como trabalho futuro: OPC UA e outros PLCs, um estudo de usabilidade, ativos mais complexos como robôs, e um arranque incremental ou paralelo.`);
+[CLIQUE 3] Como trabalho futuro: outras formas de comunicação e outros PLCs, um estudo de usabilidade, ativos mais complexos como robôs, e um arranque incremental ou paralelo.`);
     txt(s, "Main conclusion", { x: X0, y: 1.5, w: 12, h: 0.45, fontSize: 18, bold: true, color: ACC, objectName: "a1-h" });
-    s.addShape(pres.shapes.RECTANGLE, { x: X0, y: 2.3, w: 0.06, h: 0.65, fill: { color: ACC }, line: { color: ACC, width: 0 }, objectName: "a1-bar" });
-    txt(s, "A standard AAS per asset can carry everything a digital twin needs to build itself at runtime and stay in sync with the real line.",
-      { x: X0 + 0.3, y: 2.3, w: CW - 0.3, h: 0.65, fontSize: 17, italic: true, fit: "none", wrap: false, valign: "middle", objectName: "a1-t" });
+    s.addShape(pres.shapes.RECTANGLE, { x: X0, y: 2.3, w: 0.06, h: 1.0, fill: { color: ACC }, line: { color: ACC, width: 0 }, objectName: "a1-bar" });
+    txt(s, "Standard AASs can replace manual simulation rebuilds: the twin assembles itself from them and stays in sync with the real line.",
+      { x: X0 + 0.3, y: 2.3, w: CW - 0.3, h: 1.0, fontSize: 17, italic: true, fit: "none", valign: "middle", objectName: "a1-t" });
     txt(s, "Contributions", { x: X0, y: 3.6, w: 6, h: 0.45, fontSize: 18, bold: true, color: ACC, objectName: "a2-h" });
     bullets(s, ["The digital twin is built directly from the AAS", "Scene assembled from the registry, no rebuild",
-      "One model for both VC and the live DT", "Journal article submitted to IEEE OJ-IES"], X0, 4.15, 5.9, { fs: 18, gap: 0.6, anims: ["a2", "a2", "a2", "a2"] });
+      "One model for both simulation and the live DT", "Journal article submitted to IEEE OJ-IES"], X0, 4.15, 5.9, { fs: 18, gap: 0.6, anims: ["a2", "a2", "a2", "a2"] });
     txt(s, "Future work", { x: 7.0, y: 3.6, w: 5.7, h: 0.45, fontSize: 18, bold: true, color: ACC, objectName: "a3-h" });
-    bullets(s, ["OPC UA and other PLCs", "Usability study with engineers", "Robots and other complex assets", "Incremental or parallel startup"],
+    bullets(s, ["Other communication protocols and PLCs", "Usability study with engineers", "Robots and other complex assets", "Incremental or parallel startup"],
       7.0, 4.15, 5.7, { fs: 18, gap: 0.6, anims: ["a3", "a3", "a3", "a3"] });
   }
 
@@ -739,7 +707,7 @@ Perguntas prováveis (ver backup e preparacao_defesa.txt):
 - Porquê não OPC UA?
 - Como se compara com Siemens NX MCD / Process Simulate?
 - O que acontece se o BaSyx cair durante a execução?
-- Porque não usar os templates IDTA (02026, AID)? Ver slide de backup.`, "cover");
+- Porque não usar os templates IDTA (02026, 02017)? Ver slide de backup.`, "cover");
     txt(s, "THANK YOU", { x: X0, y: 2.6, w: 11, h: 1.0, fontSize: 44, color: "FFFFFF" });
     hline(s, X0, 3.7, 6.4, "x", "FFFFFF", 1.5);
     txt(s, "Automatic Generation of Simulation-Based Digital Twins from Asset Administration Shells", { x: X0, y: 3.95, w: 11, h: 0.45, fontSize: 18, color: "DCE6F4" });
@@ -800,14 +768,14 @@ Para voltar aqui, escrever ${IDX} e Enter durante a apresentação.`);
   {
     const s = bslide("My submodels vs. existing IDTA templates",
 `Slide de backup, só se perguntarem pelos templates IDTA.
-O meu esquema antecede ou complementa estes templates. O que já está coberto, o 3D pelo 02026, a rede pelo AID e AIMC e a identidade pelo Nameplate, pode ser migrado.
+O meu esquema antecede ou complementa estes templates. O que já está coberto, o 3D pelo 02026, a rede pelos templates 02017 e 02027 e a identidade pelo Nameplate, pode ser migrado.
 O que falta propor à IDTA é a cinemática, os volumes de sensor e a lógica.`);
     table(s, ["My submodel", "Closest IDTA template", "Coverage"], [
       ["VisualStructure", "02026 Provision of 3D Models", "3D file: yes. Pivots and sensor volumes: no"],
-      ["BehaviorMapping", `02005 Simulation Models (FMU) ${cite("IDTA02005")}`, "No: an FMU is a black box"],
-      ["VirtualPins", "02017 AID + 02027 AIMC", "Partial: interfaces, not linked to 3D"],
+      ["BehaviorMapping", `02005 Simulation Models ${cite("IDTA02005")}`, "No: closed models, a black box"],
+      ["VirtualPins", "02017 Asset Interfaces + 02027 Interface Mapping", "Partial: interfaces, not linked to 3D"],
       ["ControlLogic", "02020 Capability Description", "No"],
-      ["NetworkEndpoint", "02017 AID", "Almost fully"],
+      ["NetworkEndpoint", "02017 Asset Interfaces Description", "Almost fully"],
       ["(identity)", "02006 Digital Nameplate", "Yes: should be adopted"]],
       X0, 1.6, [2.9, 4.4, 4.8], { fs: 16, rowH: 0.62 });
   }
@@ -838,10 +806,10 @@ E como as camadas estão desacopladas, o Unity é substituível: só a camada 3 
 O PLC é um ATmega2560 com um W5500: tem 8 KB de RAM. Um servidor OPC UA completo não cabe aí.
 O firmware usa FreeRTOS para separar tarefas: rede, leitura de I/O e execução de skills, com tempos previsíveis.
 O protocolo é mínimo: os comandos de atuação vão por um endpoint HTTP REST no PLC, e a telemetria dos sensores vem num stream TCP de baixa latência.
-OPC UA e o AID (IDTA 02017) são o passo seguinte: o NetworkEndpoint já guarda o protocolo, por isso trocar o transporte não muda o resto da arquitetura.`,
+Outras formas de comunicar, como o OPC UA, são o passo seguinte: o NetworkEndpoint já guarda o protocolo, por isso trocar o transporte não muda o resto da arquitetura.`,
     IMG + "arduino_freertos_sequence.drawio.png",
     [["ATmega2560 + W5500", "8 KB of RAM: not enough for a full OPC UA server"], ["FreeRTOS tasks", "Network, I/O and skills, with predictable timing"],
-     ["Minimal protocol", "Commands via HTTP REST, sensor telemetry via a TCP stream"], ["Replaceable", "NetworkEndpoint stores the protocol, and OPC UA or AID is the next step"]]);
+     ["Minimal protocol", "Commands via HTTP REST, sensor telemetry via a TCP stream"], ["Replaceable", "NetworkEndpoint stores the protocol, so other ways of communicating can be added"]]);
 
   // =================== 32. TWIN OU SHADOW ===================
   {
@@ -852,7 +820,7 @@ Quem ganha quando discordam? Hoje o físico, através do snapping. Não há arbi
 Em modo DT a lógica corre no PLC. Em modo VC a ControlLogic corre localmente, no rule engine, a cada 100 ms.`);
     qa(s, [
       ["Is it really bidirectional?", "Yes. The twin requests skills from the PLC (1036 requests in 2 h) and receives every input transition (4736, none lost)."],
-      ["Who executes the logic?", "In DT mode, the PLC, for safety. In VC mode, the ControlLogic rule engine, every 100 ms."],
+      ["Who executes the logic?", "In DT mode, the PLC, for safety. In simulation mode, the ControlLogic rule engine, every 100 ms."],
       ["Who wins when they disagree?", "The physical side. Snapping moves the virtual part when the real sensor fires."],
       ["Limitation", "There is no formal arbitration yet. It would be needed before use on equipment with safety risk."]]);
   }
@@ -978,15 +946,15 @@ Limitação honesta: os módulos são quase todos iguais, com um punção a cada
     const s = bslide("Does it generalize?",
 `Funciona noutros casos?
 Robô de 6 eixos: ainda não. O BehaviorMapping só tem movimentos simples, lineares e rotativos, sem cadeias cinemáticas. Teria de evoluir, ou ligar-se a um URDF ou ao 02026.
-Outros PLCs: basta respeitar o protocolo do NetworkEndpoint. Com OPC UA ou AID seria genérico.
+Outros PLCs: basta respeitar o protocolo do NetworkEndpoint. Com um protocolo normalizado seria genérico.
 Quem cria o AAS na vida real? Idealmente o fabricante entrega o AASX com a máquina e o integrador só o publica.
-Processos contínuos: fora do âmbito, a física de corpos rígidos não os representa. Exigiriam co-simulação FMI, via IDTA 02005.
+Processos contínuos: fora do âmbito, a física de corpos rígidos não os representa. Exigiriam co-simulação com modelos próprios do processo.
 Segurança: TCP e HTTP sem cifra nem autenticação. Trabalho futuro.`);
     qa(s, [
       ["6-axis robots?", "Not yet: only linear and rotary motions, no kinematic chains. BehaviorMapping would need to be extended, or linked to URDF / 02026."],
-      ["Other PLCs (Siemens, Beckhoff)?", "Any PLC that speaks the NetworkEndpoint protocol. With OPC UA / AID it becomes generic."],
+      ["Other PLCs (Siemens, Beckhoff)?", "Any PLC that speaks the NetworkEndpoint protocol. With a standard protocol it becomes generic."],
       ["Who writes the AAS?", "Ideally the vendor ships the AASX with the machine and the integrator only publishes it."],
-      ["Continuous processes?", "Out of scope for rigid-body physics. They would need FMI co-simulation (IDTA 02005)."],
+      ["Continuous processes?", "Out of scope for rigid-body physics. They would need co-simulation with dedicated process models."],
       ["Security?", "TCP and HTTP are neither encrypted nor authenticated. Future work."],
       ["Browser / cloud?", "The layers are decoupled: L3 could be another engine, e.g. WebGL."]], 3, 1.55, 2.6);
   }
