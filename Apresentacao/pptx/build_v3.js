@@ -329,20 +329,20 @@ Vejamos com mais detalhe os mais próximos.`);
     const s = slide("The closest works are strong, but none keeps the AAS live",
 `Os três trabalhos mais próximos merecem mais detalhe.
 [CLIQUE 1] O Alexopoulos gera a cena a partir de CAD e de AutomationML, ou AML, que é um formato XML normalizado para trocar dados de engenharia de uma fábrica entre ferramentas: a topologia, as ligações aos ficheiros CAD. Depois sincroniza a cena com a fábrica através de um middleware, uma camada de software intermédia. Mas o AML é traduzido para o simulador e a aplicação é compilada antes de correr.
-[CLIQUE 2] O Schaper parte de AAS e AML e gera modelos de comportamento para co-simulação: cada modelo é uma espécie de caixa fechada que recebe entradas e devolve saídas, e um orquestrador corre vários em conjunto. Mas serve só para virtual commissioning offline, sem hardware real.
+[CLIQUE 2] O Pajpach é o mais parecido em espírito: um AAS por ativo, com os modelos CAD guardados no AAS, e um gémeo em Unity ligado ao PLC por OPC UA. Chega a dizer que o repositório de AAS permite construir a linha virtual "on the fly". Mas é um paper de desenho, sem implementação dessa parte nem avaliação, e só a geometria viria do AAS: o comportamento, o I/O e a lógica continuam em scripts Unity, no OPC UA e no PLC.
 [CLIQUE 3] O Chowdhury extrai a cinemática diretamente do CAD para um motor de jogo. Mas depende de scripts de editor e funciona offline.
-Nestas partes, geração a partir de CAD e AML e co-simulação, são mais fortes do que o meu trabalho, e reconheço-o.
+Nestas partes, geração a partir de CAD e AML e integração com OPC UA, são mais fortes do que o meu trabalho, e reconheço-o.
 A diferença está noutro ponto, e é a lacuna que vem a seguir: aqui o AAS continua a ser a fonte de verdade em runtime, a cena é montada em memória sem compilar, e o mesmo modelo serve virtual commissioning e digital twin.`);
     const W3 = (CW - 2 * 0.4) / 3;
     [[`Alexopoulos et al. ${cite("Alexopoulos2025")}`, "Alexopoulos2025", "rel_alexopoulos.png", "Scene from CAD + AutomationML, live sync.", "AML is translated and the build is compiled."],
-     [`Schaper et al. ${cite("Schaper2025")}`, "Schaper2025", "rel_schaper.png", "Behavior models from engineering data, for co-simulation.", "Offline simulation only, no live hardware."],
+     [`Pajpach et al. ${cite("Pajpach2023")}`, "Pajpach2023", "rel_pajpach.png", "One AAS per asset, CAD in the AAS, Unity twin linked to the PLC.", "Design only, no evaluation. Behavior and I/O stay in Unity, OPC UA and the PLC."],
      [`Chowdhury et al. ${cite("Chowdhury2025")}`, "Chowdhury2025", "rel_chowdhury.png", "Kinematics from CAD into a game engine.", "Editor scripts, offline."]].forEach(([h, key, file, plus, minus], i) => {
       const x = X0 + i * (W3 + 0.4), a = "a" + (i + 1);
       txt(s, h, { x, y: 1.45, w: W3, h: 0.4, fontSize: 18, bold: true, objectName: a + "-h" });
       hline(s, x, 1.9, W3, a + "-l");
       if (file) {
         img(s, IMG + file, x, 2.0, W3, 1.75, a);
-        txt(s, `Figure from ${cite(key)}. © 2025 IEEE`, { x, y: 3.78, w: W3, h: 0.25, fontSize: 10, color: MUTED, italic: true, align: "center", objectName: a + "-c" });
+        txt(s, `Figure from ${cite(key)}. © ${key.slice(-4)} IEEE`, { x, y: 3.78, w: W3, h: 0.25, fontSize: 10, color: MUTED, italic: true, align: "center", objectName: a + "-c" });
       }
       const ty = file ? 4.1 : 2.05;  // sem figura, o texto sobe
       txt(s, rich("Strength: ", plus), { x, y: ty, w: W3, h: 0.65, fontSize: 15, objectName: a + "-p" });
@@ -361,7 +361,7 @@ A diferença está noutro ponto, e é a lacuna que vem a seguir: aqui o AAS cont
 Repare-se que todas têm a mesma raiz: falta uma descrição única e normalizada de cada ativo, que o simulador use diretamente.`);
     numbered(s, [
       ["Fragmentation. ", `Tools that handle geometry and kinematics ignore I/O and logic. Semantic tools ignore 3D.`],
-      ["Lost source of truth. ", `The standard model is translated into simulator objects and is no longer used afterwards.`],
+      ["Standard not used at runtime. ", `The standard model is translated into simulator objects and is no longer used afterwards.`],
       ["Compiled scenes. ", `Adding an asset requires rebuilding the application.`],
       ["Simulation and DT are separate. ", `Offline simulation and the live twin use different models and drivers.`]],
       X0, 1.6, 11.8, { fs: 18, gap: 0.95, anims: ["a1", "a2", "a3", "a4"], labels: ["G1", "G2", "G3", "G4"] });
@@ -619,11 +619,10 @@ E mesmo o 1% de piores frames fica muito acima dos 60.
 `Teste 2, sincronização, e o teste mais importante: duas horas ligado à bancada real, sem ninguém tocar.
 [CLIQUE 1] 888 transferências de peça, zero falhas.
 Zero desconexões TCP.
-O runtime só acrescenta 2,5 milissegundos, e 6,4 no percentil 99, ou seja, 99% das mensagens demoram menos do que isso.
 [CLIQUE 2] O gráfico mostra o desfasamento entre o evento real e o virtual: à direita do zero o virtual chegou mais tarde, à esquerda foi o físico. Os fins de curso estão alinhados a menos de 110 ms. Nos sensores de peça há mais desvio, porque a física do Unity não é igual à realidade. É aí que entra o snapping, que corrige a posição da peça quando o sensor real dispara.`);
     rowsTable(s, ["Metric", "Value"], [
-      ["Part transfers", "888 (0 failures)"], ["TCP disconnections", "0"], ["Runtime delay", "2.5 ms (P99: 6.4 ms)"]],
-      X0, 1.7, [2.4, 2.3], { fs: 16, rowH: 0.7, anims: Array(3).fill("a1") });
+      ["Part transfers", "888 (0 failures)"], ["TCP disconnections", "0"]],
+      X0, 1.7, [2.4, 2.3], { fs: 16, rowH: 0.7, anims: Array(2).fill("a1") });
     img(s, FIG + "dt_sync_offsets.png", 6.2, 1.75, 5.9, 5.15, "a2");
     txt(s, "← Physical later", { x: 8.0, y: 1.38, w: 1.95, h: 0.35, fontSize: 13, bold: true, color: "4E79A7", align: "right", objectName: "a2-lblL" });
     txt(s, "Virtual later →", { x: 10.06, y: 1.38, w: 2.04, h: 0.35, fontSize: 13, bold: true, color: "E1732D", align: "left", objectName: "a2-lblR" });
@@ -647,14 +646,14 @@ Conclusão: tempo real estável até 250 módulos.`);
     const s = slide("Seven of the eight requirements are fully met",
 `Juntando os três resultados com a demonstração, verifico os requisitos que apresentei no início.
 [CLIQUE 1] Os funcionais: novos ativos sem recompilar, tudo num só AAS, cena procedural, e sincronização com correção de drift, ou seja, do desvio que se acumula entre o virtual e o real. Todos cumpridos.
-[CLIQUE 2] Os não funcionais: baixa latência e camadas desacopladas, cumpridos. A escala está garantida até 250 módulos.
+[CLIQUE 2] Os não funcionais: baixa latência e camadas desacopladas, cumpridos. Na latência, a demo e o teste de duas horas mostram o gémeo a acompanhar a bancada em tempo real. A escala está garantida até 250 módulos.
 E o "sem programar" é parcial: só foi demonstrado por mim, não testado com utilizadores.`);
     rowsTable(s, ["ID", "Requirement", "Status", "Evidence"], [
       ["FR1", "New assets without recompiling", "Met", "Demo: asset added through the registry"],
       ["FR2", "Everything described in standard AASs", "Met", "Five submodels per asset"],
       ["FR3", "Procedural scene from the registry", "Met", "Bench scene built in 2.79 s"],
       ["FR4", "Synchronization with drift correction", "Met", "Snapping, 0 lost transitions in 2 h"],
-      ["NFR1", "Low latency", "Met", "2.5 ms runtime delay (P99 6.4 ms)"],
+      ["NFR1", "Low latency", "Met", "Twin follows the real bench live"],
       ["NFR2", "Scalability", "Met", "Real time up to 250 modules"],
       ["NFR3", "Decoupled layers", "Met", "Layers interact only via files and APIs"],
       ["NFR4", "No programming needed", "Partially", "Shown by the author only, no user study"]],
@@ -682,12 +681,12 @@ E acima de 250 módulos o arranque cresce mais do que linearmente.`);
   {
     const s = slide("Conclusions",
 `Volto então à pergunta do início.
-[CLIQUE 1] A principal conclusão é que um AAS normalizado por asset consegue conter tudo o que um digital twin precisa para se montar sozinho em runtime e manter-se sincronizado com a linha real. Isto foi demonstrado para módulos de corpo rígido, como conveyors e estações.
+[CLIQUE 1] A principal conclusão é que um digital twin consegue montar-se sozinho em runtime a partir de um AAS normalizado por asset e manter-se sincronizado com o sistema físico. Isto foi demonstrado para módulos de corpo rígido, como conveyors e estações.
 [CLIQUE 2] O que este trabalho acrescenta: o digital twin é construído diretamente a partir do AAS, a cena monta-se a partir do registo e o mesmo modelo serve para virtual commissioning e para o digital twin ligado à fábrica. Este trabalho foi também submetido como artigo ao IEEE Open Journal of the Industrial Electronics Society.
 [CLIQUE 3] Como trabalho futuro: outras formas de comunicação e outros PLCs, um estudo de usabilidade, ativos mais complexos como robôs, e um arranque incremental ou paralelo.`);
     txt(s, "Main conclusion", { x: X0, y: 1.5, w: 12, h: 0.45, fontSize: 18, bold: true, color: ACC, objectName: "a1-h" });
     s.addShape(pres.shapes.RECTANGLE, { x: X0, y: 2.3, w: 0.06, h: 1.0, fill: { color: ACC }, line: { color: ACC, width: 0 }, objectName: "a1-bar" });
-    txt(s, "Standard AASs can replace manual simulation rebuilds: the twin assembles itself from them and stays in sync with the real line.",
+    txt(s, "A digital twin can build itself at runtime from one standard AAS per asset and stay in sync with the physical system.",
       { x: X0 + 0.3, y: 2.3, w: CW - 0.3, h: 1.0, fontSize: 17, italic: true, fit: "none", valign: "middle", objectName: "a1-t" });
     txt(s, "Contributions", { x: X0, y: 3.6, w: 6, h: 0.45, fontSize: 18, bold: true, color: ACC, objectName: "a2-h" });
     bullets(s, ["The digital twin is built directly from the AAS", "Scene assembled from the registry, no rebuild",
@@ -909,12 +908,10 @@ E se o BaSyx cair a meio? O runtime continua com o que já carregou, porque a ce
   {
     const s = bslide("How things were measured",
 `Como foram feitas as medições.
-Latência: tudo carimbado no relógio do PC. Por isso os 2,5 ms são o atraso do runtime, entre receber a mensagem e despachá-la. A rede não está isolada. Medir one-way com relógios sincronizados é trabalho futuro.
 Zero transições perdidas: comparei a sequência esperada de inputs, dada pelo circuito, com a recebida.
 Os 12,7%: fração do tempo em que pelo menos um pino virtual difere do físico. A maioria são transientes curtos, e só 13 duraram 3 s ou mais.
 Hardware: ter de cor CPU, GPU, RAM, versão do Unity e do BaSyx.`);
     qa(s, [
-      ["Latency: 2.5 ms (P99 6.4 ms)", "All timestamps on the PC clock: runtime delay from reception to dispatch. The network share is not isolated. One-way latency with synced clocks is future work."],
       ["0 lost transitions", "The expected input sequence of the closed loop was compared with the received one: 4736 transitions, none missing."],
       ["12.7 % misaligned", "Share of time with at least one pin differing. Mostly short transients, only 13 lasted 3 s or more."],
       ["Startup σ = 0.04 s", "100 cold starts, BaSyx on the same machine/LAN. A real network would add variance."]]);

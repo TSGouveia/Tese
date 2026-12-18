@@ -46,10 +46,10 @@ Os três trabalhos mais próximos merecem mais detalhe.
 
 **[CLIQUE 1]** O Alexopoulos gera a cena a partir de CAD e de AutomationML, ou AML, que é um formato XML normalizado para trocar dados de engenharia de uma fábrica entre ferramentas: a topologia, as ligações aos ficheiros CAD. Depois sincroniza a cena com a fábrica através de um middleware, uma camada de software intermédia. Mas o AML é traduzido para o simulador e a aplicação é compilada antes de correr.
 
-**[CLIQUE 2]** O Schaper parte de AAS e AML e gera modelos de comportamento para co-simulação: cada modelo é uma espécie de caixa fechada que recebe entradas e devolve saídas, e um orquestrador corre vários em conjunto. Mas serve só para virtual commissioning offline, sem hardware real.
+**[CLIQUE 2]** O Pajpach é o mais parecido em espírito: um AAS por ativo, com os modelos CAD guardados no AAS, e um gémeo em Unity ligado ao PLC por OPC UA. Chega a dizer que o repositório de AAS permite construir a linha virtual "on the fly". Mas é um paper de desenho, sem implementação dessa parte nem avaliação, e só a geometria viria do AAS: o comportamento, o I/O e a lógica continuam em scripts Unity, no OPC UA e no PLC.
 
 **[CLIQUE 3]** O Chowdhury extrai a cinemática diretamente do CAD para um motor de jogo. Mas depende de scripts de editor e funciona offline.
-Nestas partes, geração a partir de CAD e AML e co-simulação, são mais fortes do que o meu trabalho, e reconheço-o.
+Nestas partes, geração a partir de CAD e AML e integração com OPC UA, são mais fortes do que o meu trabalho, e reconheço-o.
 A diferença está noutro ponto, e é a lacuna que vem a seguir: aqui o AAS continua a ser a fonte de verdade em runtime, a cena é montada em memória sem compilar, e o mesmo modelo serve virtual commissioning e digital twin.
 
 ## Slide 6: Four gaps remain, and they share one cause
@@ -200,7 +200,6 @@ Teste 2, sincronização, e o teste mais importante: duas horas ligado à bancad
 
 **[CLIQUE 1]** 888 transferências de peça, zero falhas.
 Zero desconexões TCP.
-O runtime só acrescenta 2,5 milissegundos, e 6,4 no percentil 99, ou seja, 99% das mensagens demoram menos do que isso.
 
 **[CLIQUE 2]** O gráfico mostra o desfasamento entre o evento real e o virtual: à direita do zero o virtual chegou mais tarde, à esquerda foi o físico. Os fins de curso estão alinhados a menos de 110 ms. Nos sensores de peça há mais desvio, porque a física do Unity não é igual à realidade. É aí que entra o snapping, que corrige a posição da peça quando o sensor real dispara.
 
@@ -219,7 +218,7 @@ Juntando os três resultados com a demonstração, verifico os requisitos que ap
 
 **[CLIQUE 1]** Os funcionais: novos ativos sem recompilar, tudo num só AAS, cena procedural, e sincronização com correção de drift, ou seja, do desvio que se acumula entre o virtual e o real. Todos cumpridos.
 
-**[CLIQUE 2]** Os não funcionais: baixa latência e camadas desacopladas, cumpridos. A escala está garantida até 250 módulos.
+**[CLIQUE 2]** Os não funcionais: baixa latência e camadas desacopladas, cumpridos. Na latência, a demo e o teste de duas horas mostram o gémeo a acompanhar a bancada em tempo real. A escala está garantida até 250 módulos.
 E o "sem programar" é parcial: só foi demonstrado por mim, não testado com utilizadores.
 
 ## Slide 23: Validated on one bench, with three limitations
@@ -234,7 +233,7 @@ E acima de 250 módulos o arranque cresce mais do que linearmente.
 
 Volto então à pergunta do início.
 
-**[CLIQUE 1]** A principal conclusão é que um AAS normalizado por asset consegue conter tudo o que um digital twin precisa para se montar sozinho em runtime e manter-se sincronizado com a linha real. Isto foi demonstrado para módulos de corpo rígido, como conveyors e estações.
+**[CLIQUE 1]** A principal conclusão é que um digital twin consegue montar-se sozinho em runtime a partir de um AAS normalizado por asset e manter-se sincronizado com o sistema físico. Isto foi demonstrado para módulos de corpo rígido, como conveyors e estações.
 
 **[CLIQUE 2]** O que este trabalho acrescenta: o digital twin é construído diretamente a partir do AAS, a cena monta-se a partir do registo e o mesmo modelo serve para virtual commissioning e para o digital twin ligado à fábrica. Este trabalho foi também submetido como artigo ao IEEE Open Journal of the Industrial Electronics Society.
 
@@ -328,7 +327,6 @@ E se o BaSyx cair a meio? O runtime continua com o que já carregou, porque a ce
 ## Slide 37: How things were measured
 
 Como foram feitas as medições.
-Latência: tudo carimbado no relógio do PC. Por isso os 2,5 ms são o atraso do runtime, entre receber a mensagem e despachá-la. A rede não está isolada. Medir one-way com relógios sincronizados é trabalho futuro.
 Zero transições perdidas: comparei a sequência esperada de inputs, dada pelo circuito, com a recebida.
 Os 12,7%: fração do tempo em que pelo menos um pino virtual difere do físico. A maioria são transientes curtos, e só 13 duraram 3 s ou mais.
 Hardware: ter de cor CPU, GPU, RAM, versão do Unity e do BaSyx.
